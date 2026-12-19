@@ -104,9 +104,9 @@
   /* LOCAL */
   #s6 { background: var(--cr); }
   .flag { position: absolute; top: 0; width: 360px; height: 1920px; }
-  #bk1 { left: 250px; top: 760px; font-size: 40px; font-weight: 600; color: var(--ink); }
-  #bk2 { left: 240px; top: 820px; font-size: 230px; color: var(--ink); }
-  #bk3 { left: 250px; top: 1110px; font-size: 44px; font-weight: 600; color: var(--ink); width: 760px; line-height: 1.25; }
+  #bk1 { left: 250px; top: 560px; font-size: 42px; font-weight: 600; color: var(--ink); }
+  #bk2 { left: 240px; top: 670px; font-size: 175px; color: var(--ink); line-height: 1; }
+  #bk3 { left: 242px; top: 1070px; font-size: 118px; color: var(--or); line-height: 1; }
   #wipe { left: 0; top: 0; width: 1080px; height: 1920px; background: var(--ink); transform-origin: 0 50%; }
 
   /* FIN */
@@ -204,9 +204,9 @@
     <div class="flag" id="f1" style="left:0; background:#F77F00"></div>
     <div class="flag" id="f2" style="left:360px; background:#FFFFFF"></div>
     <div class="flag" id="f3" style="left:720px; background:#009E60"></div>
-    <div class="abs" id="bk1">Basé à</div>
-    <div class="abs anton" id="bk2"><span class="clip"><span id="bk2In">Bouaké</span></span></div>
-    <div class="abs" id="bk3">Au service des PME de Côte d'Ivoire.</div>
+    <div class="abs" id="bk1">Depuis la</div>
+    <div class="abs anton" id="bk2"><span class="clip"><span class="bkL">Côte</span></span><br><span class="clip"><span class="bkL">d'Ivoire</span></span></div>
+    <div class="abs anton" id="bk3"><span class="clip"><span class="bk3L">jusqu'au bout</span></span><br><span class="clip"><span class="bk3L">du monde.</span></span></div>
     <div class="abs" id="wipe" style="transform:scaleX(0)"></div>
   </div>
 
@@ -395,8 +395,8 @@ show("#s6", b(17));
 tl.from(".flag", { yPercent: i => (i % 2 ? 100 : -100), duration: .5, stagger: .08, ease: "expo.out" }, b(17))
   .to(".flag", { scaleX: .17, transformOrigin: "0 50%", x: i => -i * 300, duration: .5, ease: "expo.inOut" }, b(18))
   .from("#bk1", { opacity: 0, x: -30, duration: .3 }, b(18) + .2)
-  .from("#bk2In", { yPercent: 160, duration: .45 }, b(18) + .3)
-  .from("#bk3", { opacity: 0, y: 20, duration: .4 }, b(19))
+  .from(".bkL", { yPercent: 160, duration: .45, stagger: .08 }, b(18) + .3)
+  .from(".bk3L", { yPercent: 160, duration: .4, stagger: .08 }, b(19))
   .to("#wipe", { scaleX: 1, duration: .3, ease: "expo.in" }, b(20) - .3);
 gsap.set(".flag", { x: 0 });
 hide("#s6", b(20));
