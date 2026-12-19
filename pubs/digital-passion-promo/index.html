@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Digital Passion — promo motion design</title>
+<style>
+  @font-face { font-family: Anton; src: url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: InterW; font-weight: 400; src: url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: InterW; font-weight: 600; src: url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: InterW; font-weight: 800; src: url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2) format("woff2"); }
+  :root { --ink: #0E0E16; --or: #FF5A1F; --vi: #6B4EFF; --cr: #F6F1E7; --li: #C6FF3A; }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); font-family: InterW, sans-serif; }
+  .scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+  .abs { position: absolute; }
+  .anton { font-family: Anton, sans-serif; text-transform: uppercase; line-height: 1; }
+  .clip { display: inline-block; overflow: hidden; padding: .18em .02em .06em; margin-top: -.18em; vertical-align: top; }
+  .clip > span { display: inline-block; }
+  .micro { font-weight: 600; font-size: 19px; letter-spacing: .22em; text-transform: uppercase; }
+  .h { font-weight: 800; letter-spacing: -.02em; line-height: 1.02; }
+
+  #hud { position: absolute; inset: 0; pointer-events: none; color: rgba(246,241,231,.8); z-index: 50; mix-blend-mode: difference; }
+  #hud .micro { position: absolute; }
+  #grain { position: absolute; inset: -200px; background: url(assets/img/grain.png); opacity: .45; mix-blend-mode: overlay; z-index: 60; pointer-events: none; }
+  #fadeout { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 70; }
+
+  /* INTRO */
+  #sI { background: var(--ink); visibility: visible; }
+  #typed { left: 80px; top: 800px; font-size: 76px; color: var(--cr); white-space: pre; }
+  #typed .inv { color: var(--or); }
+  #cursor { display: inline-block; width: 34px; height: 76px; background: var(--or); vertical-align: -12px; margin-left: 6px; }
+  #bigCursor { left: 0; top: 0; width: 1080px; height: 1920px; background: var(--or); transform-origin: 0 0; }
+
+  /* DROP */
+  #s1 { background: var(--or); }
+  #c1 { left: 420px; top: 560px; width: 620px; height: 620px; border-radius: 50%; background: var(--vi); }
+  #sq1 { left: 120px; top: 1330px; width: 120px; height: 120px; background: var(--li); }
+  #dp1 { left: 80px; top: 660px; font-size: 250px; color: var(--ink); }
+  #dp2 { left: 80px; top: 920px; font-size: 250px; color: var(--cr); }
+  .ltr { display: inline-block; }
+  #s1micro { left: 90px; top: 1290px; color: var(--ink); font-size: 24px; }
+  .stripe { position: absolute; left: -200px; height: 18px; width: 1500px; background: var(--ink); }
+
+  /* SERVICES */
+  #s2 { background: var(--vi); }
+  #shapeWrap { left: 240px; top: 330px; width: 600px; height: 600px; }
+  #shape { position: absolute; inset: 0; background: var(--li); display: flex; align-items: center; justify-content: center; }
+  #glyph { font-size: 200px; color: var(--ink); }
+  #svcWord { left: 0; right: 0; top: 1150px; text-align: center; font-size: 190px; color: var(--cr); }
+  #svcNum { left: 90px; top: 1450px; color: var(--cr); font-size: 26px; }
+  #svcSub { left: 0; right: 0; top: 1390px; text-align: center; font-size: 40px; font-weight: 600; color: var(--cr); }
+
+  /* SITE WEB */
+  #s3 { background: var(--cr); }
+  #browser { left: 90px; top: 300px; width: 900px; height: 1080px; }
+  #win { position: absolute; inset: 0; border-radius: 34px; overflow: hidden; background: #fff; }
+  #frameSvg { position: absolute; inset: 0; }
+  .bdot { position: absolute; top: 30px; width: 22px; height: 22px; border-radius: 50%; }
+  #bar { position: absolute; left: 150px; top: 24px; width: 600px; height: 34px; border-radius: 17px; background: #EEE9DF; }
+  #hero { position: absolute; left: 40px; top: 100px; width: 820px; height: 420px; border-radius: 24px; background: var(--or); overflow: hidden; }
+  #heroT { position: absolute; left: 44px; top: 70px; font-size: 76px; color: #fff; }
+  #heroBtn { position: absolute; left: 44px; top: 300px; padding: 20px 40px; border-radius: 40px; background: var(--li); font-weight: 800; font-size: 36px; color: var(--ink); }
+  #heroBlob { position: absolute; right: -80px; top: -60px; width: 360px; height: 360px; border-radius: 50%; background: var(--vi); }
+  .card { position: absolute; top: 560px; width: 250px; height: 300px; border-radius: 22px; background: #F2EEE6; }
+  .card i { position: absolute; left: 22px; right: 22px; height: 16px; border-radius: 8px; background: #DAD3C6; }
+  .card b { position: absolute; left: 22px; top: 22px; width: 206px; height: 130px; border-radius: 14px; }
+  #footBar { position: absolute; left: 40px; top: 900px; width: 820px; height: 120px; border-radius: 22px; background: var(--ink); }
+  #ripple { position: absolute; left: 0; top: 0; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 6px solid var(--ink); opacity: 0; }
+  #arrow { left: 900px; top: 1500px; width: 70px; height: 90px; }
+  #s3T { left: 90px; top: 1500px; font-size: 120px; color: var(--ink); }
+  #s3T2 { left: 90px; top: 1630px; font-size: 120px; color: var(--or); }
+
+  /* RESEAUX */
+  #s4 { background: var(--ink); }
+  #phone { left: 250px; top: 250px; width: 580px; height: 1140px; border-radius: 70px; background: #1C1C28; }
+  #screen { position: absolute; left: 22px; top: 22px; right: 22px; bottom: 22px; border-radius: 52px; background: #fff; overflow: hidden; }
+  #avatar { position: absolute; left: 34px; top: 80px; width: 80px; height: 80px; border-radius: 50%; background: var(--or); color: #fff; font-weight: 800; font-size: 32px; display: flex; align-items: center; justify-content: center; }
+  #pname { position: absolute; left: 134px; top: 92px; font-weight: 800; font-size: 30px; color: var(--ink); }
+  #ploc { position: absolute; left: 134px; top: 130px; font-size: 22px; color: #888; }
+  #post { position: absolute; left: 0; right: 0; top: 190px; height: 560px; background: linear-gradient(140deg, var(--vi), #3A20D8); overflow: hidden; }
+  #postT { position: absolute; left: 40px; top: 160px; font-size: 120px; color: #fff; }
+  #postS { position: absolute; left: 44px; top: 300px; font-size: 34px; font-weight: 600; color: var(--li); }
+  #postC { position: absolute; right: -70px; bottom: -70px; width: 300px; height: 300px; border-radius: 50%; background: var(--or); }
+  #heart { position: absolute; left: 34px; top: 780px; width: 64px; height: 64px; }
+  #likes { position: absolute; left: 118px; top: 788px; font-weight: 800; font-size: 40px; color: var(--ink); }
+  #likesL { position: absolute; left: 34px; top: 860px; font-size: 24px; color: #888; }
+  .fh { position: absolute; width: 44px; height: 44px; }
+  .notif { position: absolute; right: 50px; width: 440px; height: 110px; border-radius: 28px; background: var(--cr); display: flex; align-items: center; gap: 18px; padding: 0 26px; box-sizing: border-box; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+  .notif .d { width: 54px; height: 54px; border-radius: 50%; flex: none; }
+  .notif .t { font-weight: 800; font-size: 30px; color: var(--ink); }
+  #s4T { left: 90px; top: 1490px; font-size: 120px; color: var(--cr); }
+  #s4T2 { left: 90px; top: 1620px; font-size: 120px; color: var(--li); }
+  #s4ex { left: 0; right: 0; top: 1415px; text-align: center; color: rgba(246,241,231,.45); font-size: 16px; }
+
+  /* CROISSANCE */
+  #s5 { background: var(--vi); }
+  .gbar { position: absolute; bottom: 640px; width: 150px; background: var(--cr); border-radius: 18px 18px 0 0; transform-origin: 50% 100%; }
+  #gline { left: 0; top: 0; width: 1080px; height: 1920px; }
+  #gbase { left: 120px; top: 1280px; width: 840px; height: 6px; background: var(--cr); }
+  #s5T { left: 90px; top: 1440px; font-size: 130px; color: var(--cr); }
+  #s5T2 { left: 90px; top: 1580px; font-size: 130px; color: var(--li); }
+  #s5micro { left: 90px; top: 200px; color: var(--cr); font-size: 24px; }
+
+  /* LOCAL */
+  #s6 { background: var(--cr); }
+  .flag { position: absolute; top: 0; width: 360px; height: 1920px; }
+  #bk1 { left: 250px; top: 560px; font-size: 42px; font-weight: 600; color: var(--ink); }
+  #bk2 { left: 240px; top: 670px; font-size: 175px; color: var(--ink); line-height: 1; }
+  #bk3 { left: 242px; top: 1070px; font-size: 118px; color: var(--or); line-height: 1; }
+  #wipe { left: 0; top: 0; width: 1080px; height: 1920px; background: var(--ink); transform-origin: 0 50%; }
+
+  /* FIN */
+  #s7 { background: var(--ink); }
+  #endDot { left: 500px; top: 560px; width: 80px; height: 80px; border-radius: 50%; background: var(--or); }
+  #end1 { left: 0; right: 0; top: 700px; text-align: center; font-size: 230px; color: var(--cr); }
+  #end2 { left: 0; right: 0; top: 930px; text-align: center; font-size: 230px; color: var(--or); }
+  #endTag { left: 0; right: 0; top: 1220px; text-align: center; font-size: 44px; font-weight: 600; color: var(--cr); }
+  #cta { left: 190px; top: 1380px; width: 700px; height: 130px; border-radius: 65px; background: var(--li); display: flex; align-items: center; justify-content: center; gap: 22px; }
+  #cta span { font-weight: 800; font-size: 42px; color: var(--ink); }
+  #svcRow { left: 0; right: 0; top: 1600px; text-align: center; color: rgba(246,241,231,.7); font-size: 22px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- INTRO : question tapee au clavier -->
+  <div class="scene" id="sI">
+    <div class="abs h" id="typed"><span id="typedTxt"></span><span id="cursor"></span></div>
+    <div class="abs" id="bigCursor" style="transform:scale(0)"></div>
+  </div>
+
+  <!-- DROP : la marque -->
+  <div class="scene" id="s1">
+    <div class="abs" id="c1"></div>
+    <div class="abs" id="sq1"></div>
+    <div class="stripe" style="top:540px"></div><div class="stripe" style="top:1240px"></div>
+    <div class="abs anton" id="dp1"></div>
+    <div class="abs anton" id="dp2"></div>
+    <div class="abs micro" id="s1micro">Agence digitale · Bouaké</div>
+  </div>
+
+  <!-- SERVICES : 4 temps -->
+  <div class="scene" id="s2">
+    <div class="abs" id="shapeWrap"><div id="shape"><span class="anton" id="glyph">&lt;/&gt;</span></div></div>
+    <div class="abs anton" id="svcWord"><span class="clip"><span id="svcWordIn">Sites web</span></span></div>
+    <div class="abs" id="svcSub">Rapides, beaux, faits pour vendre</div>
+    <div class="abs micro" id="svcNum">01 / 04</div>
+  </div>
+
+  <!-- SITE WEB -->
+  <div class="scene" id="s3">
+    <div class="abs" id="browser">
+      <div id="win">
+        <div class="bdot" style="left:34px;background:var(--or)"></div><div class="bdot" style="left:66px;background:var(--li)"></div><div class="bdot" style="left:98px;background:var(--vi)"></div>
+        <div id="bar"></div>
+        <div id="hero"><div id="heroBlob"></div><div class="h" id="heroT">Votre PME,<br>en ligne.</div><div id="heroBtn">Commander</div></div>
+        <div class="card" style="left:40px"><b style="background:var(--vi)"></b><i style="top:180px"></i><i style="top:212px;right:80px"></i></div>
+        <div class="card" style="left:325px"><b style="background:var(--or)"></b><i style="top:180px"></i><i style="top:212px;right:80px"></i></div>
+        <div class="card" style="left:610px"><b style="background:var(--li)"></b><i style="top:180px"></i><i style="top:212px;right:80px"></i></div>
+        <div id="footBar"></div>
+        <div id="ripple"></div>
+      </div>
+      <svg id="frameSvg" viewBox="0 0 900 1080"><rect id="frameRect" x="3" y="3" width="894" height="1074" rx="34" fill="none" stroke="#0E0E16" stroke-width="6"/></svg>
+    </div>
+    <svg class="abs" id="arrow" viewBox="0 0 70 90"><path d="M4 4 L4 74 L22 58 L34 86 L46 80 L34 54 L58 54 Z" fill="#0E0E16" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+    <div class="abs anton" id="s3T"><span class="clip"><span id="s3TIn">Des sites</span></span></div>
+    <div class="abs anton" id="s3T2"><span class="clip"><span id="s3T2In">qui vendent.</span></span></div>
+  </div>
+
+  <!-- RESEAUX SOCIAUX -->
+  <div class="scene" id="s4">
+    <div class="abs" id="phone"><div id="screen">
+      <div id="avatar">DP</div><div id="pname">Votre marque</div><div id="ploc">Bouaké, Côte d'Ivoire</div>
+      <div id="post"><div id="postC"></div><div class="anton" id="postT">-20 %</div><div id="postS">Offre de la semaine</div></div>
+      <svg id="heart" viewBox="0 0 24 24"><path id="heartP" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.2 5.3 3.2 1.8-2 3.2-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="#0E0E16" stroke-width="2"/></svg>
+      <div id="likes">0</div><div id="likesL">J'aime · commentaires · partages</div>
+    </div></div>
+    <div id="hearts"></div>
+    <div class="notif" id="n1" style="top:420px"><div class="d" style="background:var(--or)"></div><div class="t">+ 32 abonnés</div></div>
+    <div class="notif" id="n2" style="top:560px"><div class="d" style="background:var(--li)"></div><div class="t">Nouveau message</div></div>
+    <div class="abs micro" id="s4ex">Exemple illustratif</div>
+    <div class="abs anton" id="s4T"><span class="clip"><span id="s4TIn">Des réseaux</span></span></div>
+    <div class="abs anton" id="s4T2"><span class="clip"><span id="s4T2In">qui engagent.</span></span></div>
+  </div>
+
+  <!-- CROISSANCE -->
+  <div class="scene" id="s5">
+    <div class="abs micro" id="s5micro">Visibilité · Messages · Ventes</div>
+    <div class="abs" id="gbase"></div>
+    <div class="gbar" style="left:150px; height:180px"></div>
+    <div class="gbar" style="left:350px; height:300px"></div>
+    <div class="gbar" style="left:550px; height:450px"></div>
+    <div class="gbar" style="left:750px; height:640px; background:var(--li)"></div>
+    <svg class="abs" id="gline" viewBox="0 0 1080 1920">
+      <path id="gpath" d="M140 1180 C 300 1150, 380 1040, 470 990 S 640 860, 720 760 S 860 560, 930 470" fill="none" stroke="#0E0E16" stroke-width="14" stroke-linecap="round"/>
+      <path id="ghead" d="M890 470 L940 455 L930 510" fill="none" stroke="#0E0E16" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="abs anton" id="s5T"><span class="clip"><span id="s5TIn">Plus visible.</span></span></div>
+    <div class="abs anton" id="s5T2"><span class="clip"><span id="s5T2In">Plus de clients.</span></span></div>
+  </div>
+
+  <!-- LOCAL -->
+  <div class="scene" id="s6">
+    <div class="flag" id="f1" style="left:0; background:#F77F00"></div>
+    <div class="flag" id="f2" style="left:360px; background:#FFFFFF"></div>
+    <div class="flag" id="f3" style="left:720px; background:#009E60"></div>
+    <div class="abs" id="bk1">Depuis la</div>
+    <div class="abs anton" id="bk2"><span class="clip"><span class="bkL">Côte</span></span><br><span class="clip"><span class="bkL">d'Ivoire</span></span></div>
+    <div class="abs anton" id="bk3"><span class="clip"><span class="bk3L">jusqu'au bout</span></span><br><span class="clip"><span class="bk3L">du monde.</span></span></div>
+    <div class="abs" id="wipe" style="transform:scaleX(0)"></div>
+  </div>
+
+  <!-- FIN -->
+  <div class="scene" id="s7">
+    <div class="abs" id="endDot"></div>
+    <div class="abs anton" id="end1"><span class="clip"><span id="end1In">Digital</span></span></div>
+    <div class="abs anton" id="end2"><span class="clip"><span id="end2In">Passion</span></span></div>
+    <div class="abs" id="endTag">Ton business, en ligne et en mouvement.</div>
+    <div class="abs" id="cta">
+      <svg width="54" height="54" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="#0E0E16"/></svg>
+      <span>Écris-nous sur WhatsApp</span>
+    </div>
+    <div class="abs micro" id="svcRow">Sites web · Applications · Marketing · Vidéo</div>
+  </div>
+
+  <div id="hud">
+    <div class="micro" style="left:70px; top:52px">Digital Passion</div>
+    <div class="micro" style="right:70px; top:52px">Bouaké · CI</div>
+    <div class="micro" style="left:70px; bottom:40px">Agence digitale</div>
+    <div class="micro" style="right:70px; bottom:40px" id="tc">00:00:00:00</div>
+  </div>
+  <div id="grain"></div>
+  <div id="fadeout"></div>
+</div>
+
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+/* ===== grille musicale : drop a 2.0 s, 117.2 BPM ===== */
+const D = 2.0, B = 60 / 117.2, b = k => D + k * B, FPS = 30;
+
+/* ===== texte tape ===== */
+const TYPE = "Ta PME est\ninvisible en ligne ?", T0 = 0.12, T1 = 0.98;
+window.TYPE_TIMES = [...TYPE].map((c, i) => [c, T0 + i * (T1 - T0) / TYPE.length]);
+
+/* ===== formes (morph par points) ===== */
+const NP = 48;
+const polar = rf => Array.from({ length: NP }, (_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / NP, r = rf(a); return [50 + r * Math.cos(a), 50 + r * Math.sin(a)]; });
+function resample(v) { const s = v.map((p, i) => { const q = v[(i + 1) % v.length]; return [p, q, Math.hypot(q[0] - p[0], q[1] - p[1])]; });
+  const L = s.reduce((a, x) => a + x[2], 0), o = [];
+  for (let i = 0; i < NP; i++) { let d = i * L / NP; for (const [p, q, l] of s) { if (d <= l) { o.push([p[0] + (q[0] - p[0]) * d / l, p[1] + (q[1] - p[1]) * d / l]); break; } d -= l; } } return o; }
+const SHAPES = [
+  polar(() => 48),
+  polar(a => 42 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a)))),
+  polar(a => { const s = 2 * Math.PI / 3, t = ((a + Math.PI / 2) % s + s) % s - s / 2; return 31 / Math.cos(t); }),
+  resample(Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 23 : 50; return [50 + r * Math.cos(a), 50 + r * Math.sin(a)]; })),
+];
+const toStr = pts => "polygon(" + pts.map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`).join(",") + ")";
+const morph = m => { const i = Math.min(2, Math.floor(m)), f = m - i; return toStr(SHAPES[i].map((p, j) => [p[0] + (SHAPES[i + 1][j][0] - p[0]) * f, p[1] + (SHAPES[i + 1][j][1] - p[1]) * f])); };
+
+/* ===== lettres de la marque ===== */
+const split = (id, txt) => document.getElementById(id).innerHTML = [...txt].map(c => `<span class="clip"><span class="ltr">${c}</span></span>`).join("");
+split("dp1", "Digital"); split("dp2", "Passion");
+
+/* ===== coeurs flottants ===== */
+const hearts = document.getElementById("hearts");
+for (let i = 0; i < 18; i++) hearts.insertAdjacentHTML("beforeend",
+  `<svg class="fh" viewBox="0 0 24 24" style="left:${300 + (i * 37) % 120}px; top:1060px"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.2 5.3 3.2 1.8-2 3.2-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="${["#FF5A1F", "#6B4EFF", "#C6FF3A"][i % 3]}"/></svg>`);
+
+/* ===== etat rendu a chaque image ===== */
+const S = { t: 0, type: 0, m: 0, likes: 0 };
+function render() {
+  const f = Math.round(S.t * FPS);
+  document.getElementById("tc").textContent = `00:00:${String(Math.floor(f / FPS)).padStart(2, "0")}:${String(f % FPS).padStart(2, "0")}`;
+  document.getElementById("grain").style.transform = `translate(${(f * 73) % 200 - 100}px, ${(f * 131) % 200 - 100}px)`;
+  const n = Math.floor(S.type), txt = TYPE.slice(0, n).replace("invisible", '<span class="inv">invisible</span>');
+  document.getElementById("typedTxt").innerHTML = txt.replace("\n", "<br>");
+  document.getElementById("cursor").style.opacity = (S.t > T1 && S.t < 1.75 && Math.floor(S.t * 4) % 2) ? 0 : 1;
+  document.getElementById("shape").style.clipPath = morph(S.m);
+  document.getElementById("likes").textContent = Math.round(S.likes).toLocaleString("fr-FR");
+}
+
+gsap.defaults({ ease: "expo.out", duration: .5 });
+const tl = gsap.timeline({ paused: true, onUpdate: render });
+tl.to(S, { t: 15, duration: 15, ease: "none" }, 0);
+const show = (id, at) => tl.set(id, { visibility: "visible" }, at), hide = (id, at) => tl.set(id, { visibility: "hidden" }, at);
+
+/* ===== INTRO (0 -> 2) ===== */
+tl.to(S, { type: TYPE.length, duration: T1 - T0, ease: "none" }, T0)
+  .to("#typed", { x: 10, duration: .04, yoyo: true, repeat: 3, ease: "none" }, 1.05)
+  .to("#typedTxt", { opacity: 0, filter: "blur(10px)", duration: .25, ease: "power2.in" }, 1.6)
+  .to("#bigCursor", { scale: 1, duration: .28, ease: "expo.in" }, D - .28);
+gsap.set("#bigCursor", { x: 0, y: 0 });
+// le grand curseur part de la position du petit curseur
+tl.set("#bigCursor", { transformOrigin: "90% 48%" }, 0);
+hide("#sI", D);
+
+/* ===== DROP : la marque (b0 -> b2) ===== */
+show("#s1", D);
+tl.from("#dp1 .ltr", { yPercent: 160, duration: .45, stagger: .03 }, D)
+  .from("#dp2 .ltr", { yPercent: -160, duration: .45, stagger: .03 }, D + .06)
+  .from("#c1", { scale: 0, duration: .5, ease: "back.out(1.6)" }, D)
+  .from("#sq1", { scale: 0, rotation: -180, duration: .5, ease: "back.out(2)" }, D + .1)
+  .to("#sq1", { rotation: 90, duration: 2 * B, ease: "none" }, D + .4)
+  .from(".stripe", { xPercent: i => (i ? 100 : -100), duration: .4, ease: "expo.out" }, b(1))
+  .from("#s1micro", { opacity: 0, x: -30, duration: .3 }, b(1))
+  .fromTo(["#dp1", "#dp2"], { scale: 1.07 }, { scale: 1, duration: .3, ease: "power3.out", immediateRender: false }, b(1))
+  .to("#c1", { x: 120, duration: .3, ease: "expo.out" }, b(1));
+hide("#s1", b(2));
+
+/* ===== SERVICES (b2 -> b6) ===== */
+show("#s2", b(2));
+const SV = [["Sites web", "Rapides, beaux, faits pour vendre", "</>", "#6B4EFF", "#C6FF3A", "#F6F1E7"],
+            ["Applications", "Mobile et web, sur mesure", "APP", "#0E0E16", "#FF5A1F", "#F6F1E7"],
+            ["Marketing", "Facebook, Instagram, TikTok", "#", "#C6FF3A", "#6B4EFF", "#0E0E16"],
+            ["Vidéos", "Pubs, reels, motion design", "▶", "#F6F1E7", "#FF5A1F", "#0E0E16"]];
+tl.from("#shapeWrap", { scale: 0, rotation: -90, duration: .45, ease: "back.out(1.6)" }, b(2))
+  .from("#svcWordIn", { yPercent: 160, duration: .35 }, b(2))
+  .from("#svcSub", { opacity: 0, y: 20, duration: .3 }, b(2) + .1);
+SV.forEach(([w, sub, g, bg, sh, fg], k) => {
+  const at = b(2 + k);
+  tl.set("#s2", { backgroundColor: bg }, at).set("#shape", { backgroundColor: sh }, at)
+    .set("#glyph", { textContent: g, color: bg }, at)
+    .set(["#svcWord", "#svcSub", "#svcNum"], { color: fg }, at)
+    .set("#svcSub", { textContent: sub }, at).set("#svcNum", { textContent: `0${k + 1} / 04` }, at);
+  if (k > 0) tl.set("#svcWordIn", { textContent: w }, at)
+    .fromTo("#svcWordIn", { yPercent: 160 }, { yPercent: 0, duration: .3, immediateRender: false }, at)
+    .to(S, { m: k, duration: .32 }, at)
+    .to("#shapeWrap", { rotation: k * 45, duration: .32 }, at)
+    .fromTo("#shapeWrap", { scale: .85 }, { scale: 1, duration: .35, ease: "back.out(2)", immediateRender: false }, at)
+    .fromTo("#glyph", { scale: 0 }, { scale: 1, duration: .3, ease: "back.out(2.5)", immediateRender: false }, at + .04);
+});
+tl.to("#shapeWrap", { scale: 4, duration: .25, ease: "power3.in" }, b(6) - .25);
+hide("#s2", b(6));
+
+/* ===== SITE WEB (b6 -> b10) ===== */
+show("#s3", b(6));
+const fr = document.getElementById("frameRect"), FL = fr.getTotalLength();
+gsap.set(fr, { strokeDasharray: FL, strokeDashoffset: FL });
+gsap.set("#win", { opacity: 0 }); gsap.set("#arrow", { opacity: 0 });
+tl.to(fr, { strokeDashoffset: 0, duration: .5, ease: "power2.inOut" }, b(6))
+  .to("#win", { opacity: 1, duration: .2 }, b(6) + .35)
+  .from(".bdot", { scale: 0, duration: .25, stagger: .05, ease: "back.out(3)" }, b(6) + .45)
+  .from("#hero", { yPercent: 30, opacity: 0, duration: .4 }, b(7))
+  .from("#heroT", { y: 60, opacity: 0, duration: .4 }, b(7) + .08)
+  .from(".card", { y: 160, opacity: 0, duration: .4, stagger: .08 }, b(7) + .25)
+  .from("#footBar", { scaleX: 0, transformOrigin: "0 50%", duration: .35 }, b(7) + .5)
+  .from("#heroBtn", { scale: 0, duration: .3, ease: "back.out(2.5)" }, b(8))
+  .from("#s3TIn", { yPercent: 160, duration: .4 }, b(6) + .2)
+  .from("#s3T2In", { yPercent: 160, duration: .4 }, b(7))
+  .fromTo("#arrow", { x: 0, y: 0, opacity: 0 }, { x: -650, y: -800, opacity: 1, duration: .75, ease: "power3.inOut", immediateRender: false }, b(8) + .1)
+  .to("#heroBtn", { scale: .9, duration: .08, yoyo: true, repeat: 1, ease: "power2.out" }, b(9))
+  .to("#arrow", { scale: .85, duration: .08, yoyo: true, repeat: 1 }, b(9))
+  .set("#ripple", { left: 180, top: 430, opacity: 1 }, b(9))
+  .fromTo("#ripple", { scale: .2 }, { scale: 4, opacity: 0, duration: .45, ease: "power2.out", immediateRender: false }, b(9))
+  .to("#hero", { backgroundColor: "#0E0E16", duration: .25 }, b(9) + .05)
+  .to("#browser", { scale: .2, y: -200, opacity: 0, duration: .3, ease: "power3.in" }, b(10) - .3);
+hide("#s3", b(10));
+
+/* ===== RESEAUX (b10 -> b14) ===== */
+show("#s4", b(10));
+tl.from("#phone", { y: 1400, rotation: 10, duration: .55, ease: "expo.out" }, b(10))
+  .from("#post", { scale: 1.3, opacity: 0, duration: .45 }, b(10) + .2)
+  .from("#s4TIn", { yPercent: 160, duration: .4 }, b(10) + .15)
+  .from("#s4T2In", { yPercent: 160, duration: .4 }, b(11))
+  .to(S, { likes: 1248, duration: 2 * B, ease: "power2.out" }, b(11))
+  .set("#heartP", { attr: { fill: "#FF5A1F", stroke: "#FF5A1F" } }, b(11))
+  .fromTo("#heart", { scale: .4 }, { scale: 1, duration: .35, ease: "back.out(3)", immediateRender: false }, b(11))
+  .from("#n1", { x: 600, duration: .4 }, b(12))
+  .from("#n2", { x: 600, duration: .4 }, b(13))
+  .from("#s4ex", { opacity: 0, duration: .3 }, b(11));
+document.querySelectorAll(".fh").forEach((h, i) => {
+  const at = b(11 + (i % 3)) + Math.floor(i / 3) * .05;
+  tl.fromTo(h, { y: 0, x: 0, scale: 0, opacity: 1 }, { y: -500 - (i % 4) * 120, x: ((i * 53) % 160) - 80, scale: 1.2, opacity: 0, duration: 1, ease: "power2.out", immediateRender: false }, at);
+});
+gsap.set(".fh", { scale: 0 });
+tl.to(["#phone", ".notif"], { x: -1200, duration: .3, ease: "power3.in" }, b(14) - .3);
+hide("#s4", b(14));
+
+/* ===== CROISSANCE (b14 -> b17) ===== */
+show("#s5", b(14));
+const gp = document.getElementById("gpath"), GL = gp.getTotalLength();
+gsap.set(gp, { strokeDasharray: GL, strokeDashoffset: GL }); gsap.set("#ghead", { opacity: 0 });
+tl.from("#gbase", { scaleX: 0, transformOrigin: "0 50%", duration: .35 }, b(14))
+  .from(".gbar", { scaleY: 0, duration: .35, stagger: B / 2, ease: "back.out(1.6)" }, b(14))
+  .to(gp, { strokeDashoffset: 0, duration: B * 1.5, ease: "power2.inOut" }, b(15))
+  .to("#ghead", { opacity: 1, duration: .1 }, b(16) + .2)
+  .from("#ghead", { scale: 0, transformOrigin: "50% 50%", duration: .3, ease: "back.out(3)" }, b(16) + .2)
+  .from("#s5micro", { opacity: 0, duration: .3 }, b(14))
+  .from("#s5TIn", { yPercent: 160, duration: .4 }, b(15))
+  .from("#s5T2In", { yPercent: 160, duration: .4 }, b(16));
+hide("#s5", b(17));
+
+/* ===== LOCAL (b17 -> b20) : respiration de la musique ===== */
+show("#s6", b(17));
+tl.from(".flag", { yPercent: i => (i % 2 ? 100 : -100), duration: .5, stagger: .08, ease: "expo.out" }, b(17))
+  .to(".flag", { scaleX: .17, transformOrigin: "0 50%", x: i => -i * 300, duration: .5, ease: "expo.inOut" }, b(18))
+  .from("#bk1", { opacity: 0, x: -30, duration: .3 }, b(18) + .2)
+  .from(".bkL", { yPercent: 160, duration: .45, stagger: .08 }, b(18) + .3)
+  .from(".bk3L", { yPercent: 160, duration: .4, stagger: .08 }, b(19))
+  .to("#wipe", { scaleX: 1, duration: .3, ease: "expo.in" }, b(20) - .3);
+gsap.set(".flag", { x: 0 });
+hide("#s6", b(20));
+
+/* ===== FIN (b20 -> 15) ===== */
+show("#s7", b(20));
+tl.from("#endDot", { scale: 0, duration: .4, ease: "back.out(3)" }, b(20))
+  .from("#end1In", { yPercent: 160, duration: .45 }, b(20))
+  .from("#end2In", { yPercent: -160, duration: .45 }, b(20) + .08)
+  .from("#endTag", { opacity: 0, y: 30, duration: .4 }, b(21))
+  .from("#cta", { scale: 0, duration: .45, ease: "back.out(1.8)" }, b(22))
+  .to("#cta", { scale: 1.06, duration: .12, yoyo: true, repeat: 1, ease: "power2.out" }, b(24))
+  .to("#cta", { scale: 1.06, duration: .12, yoyo: true, repeat: 1, ease: "power2.out" }, b(25))
+  .from("#svcRow", { opacity: 0, duration: .4 }, b(23))
+  .to("#endDot", { y: -20, duration: .25, yoyo: true, repeat: 3, ease: "sine.inOut" }, b(21))
+  .to("#fadeout", { opacity: 1, duration: .35, ease: "power1.in" }, 14.65);
+
+window.DURATION = 15; window.FPS = FPS; window.B = B;
+window.seekTo = t => { tl.seek(t, false); render(); };
+render();
+if (!/capture/.test(location.hash)) document.fonts.ready.then(() => tl.play());
+</script>
+</body>
+</html>
