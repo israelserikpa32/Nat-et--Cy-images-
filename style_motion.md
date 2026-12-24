@@ -18,3 +18,16 @@ Idées issues des références envoyées (à piocher selon l'activité) :
 - Rythme régulier avec beaucoup de basses, départ sans longue introduction.
 - Musique sous la voix, effets sur chaque changement de produit.
 - Bamy Shop v4 : morceau Mixkit 113, 123 BPM.
+
+## Dynamisme et transitions (préférence exprimée le 24/12/2026)
+- Vidéos dynamiques, avec des transitions visibles et de la musique sur toute la durée.
+- Chaque transition tombe sur un temps fort de la musique (à 123 BPM : un temps = 0,49 s).
+- Changement d'image toutes les 1 à 2 s (soit 2 à 4 temps).
+- Musique : banque libre de droits, usage commercial vérifié avant livraison.
+
+## Modèles Pinterest retenus (inspiration seulement, vidéos d'autrui)
+- Looks rapides sur fond blanc, coupés par de grandes lettres : vêtements.
+- Défilé horizontal, prix sous chaque tenue : collections.
+- Personne détourée sur texte promo répété : soldes, affiches des fêtes.
+- Accessoires qui apparaissent autour de chaque sac : sacs et bijoux.
+- Curseur qui range les objets dans un sac : accessoires.
