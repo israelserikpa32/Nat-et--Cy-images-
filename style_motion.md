@@ -12,3 +12,9 @@ Idées issues des références envoyées (à piocher selon l'activité) :
 - balayage vertical qui change la tenue, un gros mot au centre ;
 - cartes produits qui glissent ;
 - une pièce vedette avec un mot géant derrière elle.
+
+## Musique (mesurée sur les références envoyées)
+- Tempo visé : 120 à 126 BPM (3 références sur 5 ; les deux autres : 82 et 101).
+- Rythme régulier avec beaucoup de basses, départ sans longue introduction.
+- Musique sous la voix, effets sur chaque changement de produit.
+- Bamy Shop v4 : morceau Mixkit 113, 123 BPM.
