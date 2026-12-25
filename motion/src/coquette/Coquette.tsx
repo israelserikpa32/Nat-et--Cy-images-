@@ -1,0 +1,301 @@
+import React from 'react';
+import {AbsoluteFill, Audio, Img, staticFile} from 'remotion';
+import {loadFont} from '@remotion/fonts';
+import TL from './timeline.json';
+import WORDS from './words.json';
+import LOGO from './logo.json';
+import {C, K, Move, SANS, SERIF, Words, eIO, eIn, eOut, mix, prog, spr, useT} from './lib';
+
+const f = (n: string) => staticFile(`coquette/${n}`);
+loadFont({family: SANS, url: f('geist-latin-wght-normal.woff2'), weight: '100 900'});
+loadFont({family: SERIF, url: f('young-serif-latin-400-normal.woff2')});
+
+const k = TL.k;
+const T = {looks: K(k.looks), shoes: K(k.shoes), bags: K(k.bags), tag: K(k.tag), end: K(k.end)};
+const vo = Object.fromEntries(TL.vo as [string, number][]);
+const said = (id: keyof typeof WORDS): [string, number][] => {
+  const out: [string, number][] = [];
+  for (const [w, a] of WORDS[id] as [string, number][]) {
+    if (w === '!') out[out.length - 1][0] += '\u00a0!';
+    else out.push([w, a + vo[id]]);
+  }
+  return out;
+};
+
+/* ---------- briques ---------- */
+const Bg: React.FC<{color: string; glow: string; seed?: number}> = ({color, glow, seed = 0}) => {
+  const t = useT();
+  const x = 50 + 22 * Math.sin(t * 0.7 + seed), y = 42 + 16 * Math.cos(t * 0.55 + seed);
+  return (
+    <AbsoluteFill style={{background: `radial-gradient(900px 900px at ${x}% ${y}%, ${glow}, transparent 75%), radial-gradient(700px 800px at ${100 - x}% ${115 - y}%, ${glow}, transparent 70%), ${color}`}} />
+  );
+};
+
+/** Logo redessiné d'après l'enseigne. Repère d'origine : 1410 × 1740, centre (665, 920). */
+const Mark: React.FC<{c?: string; b?: string; bo?: number; cr?: number}> = ({c = C.cyan, b = C.royal, bo = 1, cr = 0}) => (
+  <svg width={1410} height={1740} viewBox="0 0 1410 1740" style={{overflow: 'visible', display: 'block'}}>
+    <path d={LOGO.b} fill={b} opacity={bo} />
+    <path d={LOGO.c} fill={c} transform={`rotate(${cr} 665 870)`} />
+  </svg>
+);
+const MarkAt: React.FC<{x: number; y: number; s: number; r?: number} & React.ComponentProps<typeof Mark>> = ({x, y, s, r = 0, ...m}) => (
+  <div style={{position: 'absolute', left: 0, top: 0, transformOrigin: '665px 920px', transform: `translate(${x - 665}px, ${y - 920}px) scale(${s}) rotate(${r}deg)`}}>
+    <Mark {...m} />
+  </div>
+);
+
+const Iris: React.FC<{from: number; dur?: number; x: number; y: number; r0?: number; children: React.ReactNode}> = ({from, dur = 0.55, x, y, r0 = 0, children}) => {
+  const t = useT();
+  if (t < from) return null;
+  const p = prog(t, from, from + dur, eIO);
+  return <AbsoluteFill style={{clipPath: p < 1 ? `circle(${mix(r0, 2300, p)}px at ${x}px ${y}px)` : undefined}}>{children}</AbsoluteFill>;
+};
+
+/* ---------- 0. façade réelle → logo ---------- */
+const LOGO_VID = {x: 191.8, y: 602.9, s: 0.28846};
+const zoomIn = (t: number) => prog(t, 1.72, TL.drop + 0.02, eIO);
+const Hook: React.FC = () => {
+  const t = useT();
+  const i = Math.min(53, Math.floor(t * 30));
+  const z = zoomIn(t), s = mix(1, 2.15, z);
+  const x = LOGO_VID.x * s, y = mix(LOGO_VID.y, 800, z);
+  return (
+    <AbsoluteFill style={{background: C.haze}}>
+      <Img src={f(`hook/${String(i).padStart(2, '0')}.jpg`)} style={{position: 'absolute', width: 1080, height: 1925, transformOrigin: '0 0',
+        transform: `translate(${x - LOGO_VID.x * s}px, ${y - LOGO_VID.y * s}px) scale(${s})`}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 560, background: `linear-gradient(${C.navy}cc, transparent)`, opacity: 1 - z}} />
+      <Words id="h" y={170} size={104} color={C.white} words={[['Regarde', 0.0 - 0.4], ['bien', -0.35], ['l’enseigne…', 0.45]]} out={1.6} />
+    </AbsoluteFill>
+  );
+};
+
+/** Le logo quitte l'enseigne, se redresse, puis son croissant s'ouvre sur la scène suivante. */
+const LogoFlight: React.FC = () => {
+  const t = useT();
+  if (t < 1.95 || t > T.looks + 0.5) return null;
+  const z = zoomIn(t), g = prog(t, TL.drop, TL.drop + 0.7, eOut), out = prog(t, T.looks - 0.42, T.looks + 0.3, eIO);
+  const s = mix(mix(LOGO_VID.s, LOGO_VID.s * 2.15, z), 0.43, g) * mix(1, 11, out ** 2) * (1 + 0.05 * Math.sin(Math.PI * prog(t, TL.drop, TL.drop + 0.35)));
+  const x = mix(LOGO_VID.x * mix(1, 2.15, z), 540, g), y = mix(mix(LOGO_VID.y, 800, z), 720, g);
+  return (
+    <div style={{opacity: prog(t, 1.95, 2.3, (v) => v)}}>
+      <MarkAt x={x} y={y} s={s} r={out * 40 + 2.5 * Math.sin((t - TL.drop) * 2.4) * g} bo={1 - prog(t, T.looks - 0.4, T.looks - 0.1)} cr={360 * prog(t, TL.drop, TL.drop + 1.25, eOut)} />
+    </div>
+  );
+};
+const NameScene: React.FC = () => (
+  <Iris from={TL.drop - 0.1} x={412} y={800} r0={0}>
+    <Bg color={C.haze} glow="#bfe0f3" />
+    <Words id="n" y={1180} size={186} font={SERIF} weight={400} ls="-0.03em" lh={1.0} color={C.ink} words={said('L1').map(([w, a]) => [w.replace(/\u00a0!/, ''), a - 0.05])} out={T.looks - 0.38} width={1000} />
+  </Iris>
+);
+
+/* ---------- 1. tenues ---------- */
+const LOOKS = [
+  {img: '2005355', word: 'Unique', bg: C.navy, glow: '#1c4f96', fg: C.white, big: '#2a69b8', h: 1120, dx: 0},
+  {img: '16169342', word: 'Royale', bg: C.haze, glow: '#bfe0f3', fg: C.ink, big: '#7dbfe4', h: 1120, dx: 30},
+  {img: '818992', word: 'Libre', bg: C.cyan, glow: '#9bdcf3', fg: C.ink, big: '#ffffff', h: 1150, dx: 0},
+  {img: '14452579', word: 'Élégante', bg: C.royal, glow: '#63aef0', fg: C.white, big: '#a9d6f8', h: 1140, dx: 0},
+];
+const camX = (t: number) => k.look.slice(1).reduce((s, b) => s + prog(t, K(b) - 0.26, K(b) + 0.3, eIO), 0);
+const Looks: React.FC = () => {
+  const t = useT();
+  const cam = camX(t);
+  const cur = LOOKS[Math.min(3, Math.round(cam))];
+  return (
+    <Iris from={T.looks - 0.32} x={540} y={735} dur={0.6}>
+      {LOOKS.map((l, i) => {
+        if (Math.abs(i - cam) > 1.05) return null;
+        const t0 = K(k.look[i]);
+        const fs = {Unique: 318, Royale: 318, Libre: 400, Élégante: 246}[l.word];
+        return (
+          <div key={l.img} style={{position: 'absolute', inset: 0, transform: `translateX(${(i - cam) * 1080}px)`, overflow: 'hidden'}}>
+            <Bg color={l.bg} glow={l.glow} seed={i} />
+            <Move id={`w${i}`} f={(u) => ({x: (i - camX(u)) * -620, s: 1 + 0.03 * (u - t0)})} style={{width: 1080, top: 110, height: 460}}>
+              <div style={{textAlign: 'center', lineHeight: '460px', fontFamily: SANS, fontWeight: 850, letterSpacing: '-0.06em', fontSize: fs, color: l.big, whiteSpace: 'nowrap'}}>{l.word}</div>
+            </Move>
+            <div style={{position: 'absolute', left: 300, top: 1478, width: 480, height: 46, borderRadius: '50%', background: 'rgba(4,14,34,.42)', filter: 'blur(20px)'}} />
+          </div>
+        );
+      })}
+      {LOOKS.map((l, i) => (
+        Math.abs(i - cam) > 1.05 ? null : (
+          <Move key={l.img} id={`m${i}`} blur={0.8} origin="50% 100%"
+            f={(u) => ({x: (i - camX(u)) * 1350 + l.dx, y: i === 0 ? 900 * (1 - prog(u, T.looks - 0.12, T.looks + 0.55)) : 0, s: 1 + 0.028 * (u - K(k.look[i])), r: (i - camX(u)) * 5})}
+            style={{width: 1080, top: 1505 - l.h, height: l.h}}>
+            <Img src={f(`${l.img}.png`)} style={{height: '100%', display: 'block', margin: '0 auto', filter: 'drop-shadow(0 24px 34px rgba(4,14,34,.28))'}} />
+          </Move>
+        )
+      ))}
+      <Words id="l2" y={1545} size={76} color={cur.fg} words={said('L2')} out={T.shoes - 0.4} />
+    </Iris>
+  );
+};
+
+/* ---------- 2. chaussures ---------- */
+const SHOES = [{img: 'mule', w: 760}, {img: '38417952', w: 640}, {img: 'botte', w: 700}];
+const Shoes: React.FC = () => {
+  const t = useT();
+  const turn = k.shoe.reduce((s, b) => s + prog(t, K(b) - 0.25, K(b) + 0.5, eIO), 0) + 0.02 * t;
+  const trio = K(k.trio);
+  const gather = prog(t, trio - 0.25, trio + 0.4, eIO);
+  // La scène descend quand la caméra monte vers le portant des sacs.
+  const lift = (u: number) => 1920 * prog(u, T.bags - 0.3, T.bags + 0.25, eIO);
+  return (
+    <Iris from={T.shoes - 0.2} x={540} y={1640} dur={0.55}>
+      <Bg color={C.haze} glow="#cfe6f6" seed={2} />
+      <Move id="shoes" f={(u) => ({y: lift(u)})} style={{width: 1080, height: 1920}}>
+        <MarkAt x={540} y={900} s={mix(0.74, 0.8, gather)} r={turn * 120} bo={0} c="#8fcfe9" />
+        {SHOES.map((s, i) => {
+          const a = K(k.shoe[i]), b = i < 2 ? K(k.shoe[i + 1]) : trio;
+          const slot = [{x: 0, y: -340}, {x: 0, y: 30}, {x: 0, y: 385}][i];
+          return (
+            <Move key={s.img} id={`s${i}`} style={{left: 540 - s.w / 2, top: 900 - 380, width: s.w, height: 760}}
+              f={(u) => {
+                const inn = spr(u, a - 0.18, 12, 0.6), out = i < 2 ? prog(u, b - 0.28, b, eIn) : 0, g = prog(u, trio - 0.2 + i * 0.05, trio + 0.45 + i * 0.05);
+                const back = i < 2 && u > trio - 0.3;
+                const idle = Math.sin(u * 1.8 + i) * 10;
+                if (back) return {x: mix(i ? 1300 : -1300, slot.x + (i ? 170 : -170), g), y: slot.y + idle, s: 0.56, r: mix(i ? 40 : -40, -6, g)};
+                return {x: mix(0, i === 2 ? -170 : 0, i === 2 ? g : 0) - 1250 * out, y: mix(-1500, 0, inn) + idle + slot.y * (i === 2 ? g : 0), s: mix(1, 0.56, i === 2 ? g : 0) * (1 + 0.03 * Math.max(0, u - a)), r: mix(-50, -8, inn) - 45 * out};
+              }}>
+              <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                <Img src={f(`${s.img}.png`)} style={{maxWidth: '100%', maxHeight: '100%', filter: 'drop-shadow(0 40px 36px rgba(11,31,66,.32))'}} />
+              </div>
+            </Move>
+          );
+        })}
+        <Words id="l3" y={1545} size={76} color={C.ink} words={said('L3')} out={T.bags - 0.28} />
+      </Move>
+    </Iris>
+  );
+};
+
+/* ---------- 3. sacs sur un portant ---------- */
+const BAGS = [{img: '36356649', w: 560, hook: 0.45}, {img: '10919291', w: 640, hook: 0.53}, {img: '23223838', w: 660, hook: 0.5}];
+const GAP = 1000;
+const railX = (t: number) => -GAP * (prog(t, K(k.bag[1]) - 0.35, K(k.bag[1]) + 0.35, eIO) + prog(t, K(k.bag[2]) - 0.35, K(k.bag[2]) + 0.35, eIO) - (1 - prog(t, T.bags - 0.1, T.bags + 0.6, eOut)) * 1.2) - 1500 * prog(t, T.tag - 0.4, T.tag, eIn);
+/** Balancement : réponse d'un pendule amorti à l'accélération du portant. */
+const swing = (t: number) => {
+  let a = 0, v = 0; const h = 1 / 120, t0 = T.bags - 0.4;
+  for (let u = t0; u < t; u += h) {
+    const acc = (railX(u + h) - 2 * railX(u) + railX(u - h)) / (h * h);
+    v += (-46 * a - 3.4 * v - acc * 0.0011) * h; a += v * h;
+  }
+  return Math.max(-26, Math.min(26, a * 57.3));
+};
+const Bags: React.FC = () => {
+  const t = useT();
+  if (t < T.bags - 0.32) return null;
+  const y = -1920 * (1 - prog(t, T.bags - 0.3, T.bags + 0.25, eIO));
+  const ang = swing(t);
+  return (
+    <AbsoluteFill style={{transform: `translateY(${y}px)`}}>
+      <Bg color={C.royal} glow="#58a6ee" seed={4} />
+      {BAGS.map((b, i) => (
+        <Move key={b.img} id={`b${i}`} f={(u) => ({x: 540 - b.w / 2 + i * GAP + railX(u)})} blur={0.7} style={{top: 430, width: b.w, height: 1000}}>
+          <div style={{transformOrigin: `${b.hook * 100}% 0`, transform: `rotate(${ang * (1 + i * 0.06)}deg)`, width: '100%'}}>
+            <svg width={60} height={150} viewBox="0 0 60 150" style={{position: 'absolute', left: b.w * b.hook - 30, top: -26, overflow: 'visible'}}>
+              <path d="M12 26 A18 18 0 1 1 30 46 L30 150 a16 16 0 0 0 32 0" fill="none" stroke="#eaf6ff" strokeWidth={9} strokeLinecap="round" />
+            </svg>
+            <Img src={f(`${b.img}.png`)} style={{position: 'absolute', top: 112, width: b.w, filter: 'drop-shadow(0 50px 40px rgba(5,24,66,.42))'}} />
+          </div>
+        </Move>
+      ))}
+      <Words id="l4" y={1545} size={76} color={C.white} words={said('L4')} out={T.tag - 0.35} />
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- 4. slogan ---------- */
+const Tag: React.FC = () => {
+  const t = useT();
+  if (t < T.tag - 0.35) return null;
+  const w = said('L5');
+  return (
+    <AbsoluteFill style={{opacity: prog(t, T.tag - 0.32, T.tag - 0.1, (v) => v)}}>
+      <Bg color={C.navy} glow="#17488f" seed={6} />
+      <Words id="t1" y={300} size={172} font={SERIF} weight={400} ls="-0.03em" color={C.white} words={w.slice(0, 2)} out={T.end - 0.35} width={1040} />
+      <Words id="t2" y={500} size={172} font={SERIF} weight={400} ls="-0.03em" color={C.white} words={w.slice(2)} out={T.end - 0.32} width={1040} accent="style" accentColor={C.cyan} />
+      {['16169342', '818992', '2005355', '14452579'].map((n, i) => (
+        <Move key={n} id={`t${i}`} origin="50% 100%" style={{left: [-70, 190, 470, 690][i], top: 960, width: 460, height: 1000, zIndex: [1, 3, 4, 2][i]}}
+          f={(u) => ({y: 1100 * (1 - spr(u, T.tag - 0.5 + i * 0.1, 9, 0.75)) + 1200 * prog(u, T.end - 0.42 + i * 0.03, T.end - 0.02 + i * 0.03, eIn), s: 1 + 0.015 * (u - T.tag)})}>
+          <Img src={f(`${n}.png`)} style={{height: '100%', display: 'block', margin: '0 auto', filter: 'drop-shadow(0 10px 30px rgba(0,0,0,.45))'}} />
+        </Move>
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- 5. fin ---------- */
+const End: React.FC = () => {
+  const t = useT();
+  if (t < T.end - 0.3) return null;
+  const ph = K(k.phone);
+  const tap = (a: number) => Math.exp(-6 * Math.max(0, t - a)) * (t > a ? 1 : 0);
+  const press = tap(K(k.tap)) + tap(K(k.tap + 3));
+  const ring = (a: number) => prog(t, a, a + 0.8);
+  return (
+    <Iris from={T.end - 0.3} x={540} y={815} dur={0.6}>
+      <Bg color={C.haze} glow="#bfe0f3" seed={1} />
+      <MarkAt x={540} y={300} s={0.2 * spr(t, T.end + 0.05, 11, 0.6)} cr={360 * prog(t, T.end + 0.05, T.end + 1.3)} />
+      <Words id="e1" y={470} size={112} font={SERIF} weight={400} ls="-0.03em" color={C.ink} words={[['Coquette', T.end + 0.2], ['Boutique', T.end + 0.32]]} out={99} width={1060} />
+      <Words id="e2" y={1330} size={52} weight={650} color={C.ink} words={said('L6')} out={99} width={1060} ls="-0.03em" />
+      <Move id="parade" f={(u) => ({x: -40 - 70 * (u - T.end), y: 420 * (1 - spr(u, ph + 0.35, 9, 0.7))})} style={{top: 1660, width: 2000, height: 220}} blur={0.6}>
+        <div style={{display: 'flex', gap: 70, alignItems: 'center', height: 220}}>
+          {['mule', '10919291', '38417952', '36356649', 'botte', '23223838', 'mule'].map((n, i) => (
+            <Img key={i} src={f(`${n}.png`)} style={{maxHeight: 200, maxWidth: 230, transform: `rotate(${5 * Math.sin(t * 2.2 + i)}deg)`, filter: 'drop-shadow(0 14px 14px rgba(11,31,66,.25))'}} />
+          ))}
+        </div>
+      </Move>
+      {t > ph - 0.1 && (
+        <div style={{position: 'absolute', left: 90, top: 1432, width: 900, height: 178, transform: `scale(${spr(t, ph - 0.08, 13, 0.55) * (1 - 0.06 * press)})`}}>
+          {[k.tap, k.tap + 3].map((a) => t > K(a) && (
+            <div key={a} style={{position: 'absolute', inset: -46 * ring(K(a)), borderRadius: 160, border: `6px solid ${C.cyan}`, opacity: 1 - ring(K(a))}} />
+          ))}
+          <div style={{position: 'absolute', inset: 0, borderRadius: 100, background: `linear-gradient(100deg, ${C.royal}, #1559a8)`, boxShadow: '0 26px 50px rgba(21,89,168,.38)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 30}}>
+            <svg width={82} height={82} viewBox="0 0 24 24" style={{transform: `rotate(${press * 22 * Math.sin(t * 48)}deg)`}}>
+              <path fill="#fff" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.500.6 3.600.1.3 0 .7-.2 1z" />
+            </svg>
+            <div style={{fontFamily: SANS, fontWeight: 750, fontSize: 92, letterSpacing: '-0.03em', color: '#fff', display: 'flex', gap: 22, fontVariantNumeric: 'tabular-nums'}}>
+              {'07 09 60 90 36'.split(' ').map((d, i) => {
+                const p = prog(t, ph + 0.08 + i * 0.09, ph + 0.6 + i * 0.09);
+                return <span key={d} style={{display: 'inline-block', overflow: 'hidden', height: 120, lineHeight: '120px'}}><span style={{display: 'inline-block', transform: `translateY(${(1 - p) * 110}%)`}}>{d}</span></span>;
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+    </Iris>
+  );
+};
+
+/** Un seul objet : portant des sacs → soulignement du slogan → carte de la façade. */
+const Rail: React.FC = () => {
+  const t = useT();
+  if (t < T.bags - 0.32) return null;
+  const y0 = -1920 * (1 - prog(t, T.bags - 0.3, T.bags + 0.25, eIO));
+  const a = prog(t, T.tag - 0.15, T.tag + 0.5, eIO), b = prog(t, T.end - 0.25, T.end + 0.5, eIO);
+  const m = (r: number, u: number, c: number) => mix(mix(r, u, a), c, b);
+  const w = m(1240, 640, 940), h = m(12, 12, 637), x = m(-80, 220, 70), y = m(418, 738, 655) + y0;
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: mix(6, 52, b), overflow: 'hidden',
+      background: a > 0.5 ? C.cyan : '#eaf6ff', boxShadow: `0 ${mix(6, 34, b)}px ${mix(12, 70, b)}px rgba(8,23,48,${mix(0.25, 0.3, b)})`}}>
+      <Img src={f('facade.jpg')} style={{position: 'absolute', width: 940, left: 0, top: 0, opacity: prog(t, T.end - 0.05, T.end + 0.3),
+        transform: `scale(${mix(1.25, 1, prog(t, T.end - 0.1, T.end + 1.6))})`, transformOrigin: '30% 25%'}} />
+    </div>
+  );
+};
+
+export const Coquette: React.FC<{audio: boolean}> = ({audio}) => (
+  <AbsoluteFill style={{background: C.haze}}>
+    <Hook />
+    <NameScene />
+    <Looks />
+    <LogoFlight />
+    <Shoes />
+    <Bags />
+    <Tag />
+    <End />
+    <Rail />
+    {audio && <Audio src={f('mix.wav')} />}
+  </AbsoluteFill>
+);
