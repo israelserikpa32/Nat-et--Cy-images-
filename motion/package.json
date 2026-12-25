@@ -3,7 +3,11 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts Test out/test.mp4"
+    "render": "remotion render src/index.ts Test out/test.mp4",
+    "draft": "remotion render src/index.ts Test out/draft.mp4 --scale=0.5 --crf=28",
+    "sheet": "node scripts/sheet.mjs",
+    "sfx": "node scripts/py.mjs -m sfx sfx/cues/test.py",
+    "wave": "node scripts/wave.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.551",
