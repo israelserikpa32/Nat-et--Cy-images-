@@ -7,7 +7,7 @@ Ce dépôt contient les publicités vidéo des clients. Outil : Remotion, dans `
 La session principale est chef d'équipe. Elle utilise ces agents (`.claude/agents/`) à chaque nouvelle vidéo et à chaque nouvelle scène :
 
 1. **Brief.** Créer `<client>/brief.md` à partir de `modeles/brief.md`, avec ce que l'utilisateur a donné. Demander ce qui manque, ne rien inventer.
-2. **directeur-artistique** écrit `<client>/storyboard.md`. Montrer le storyboard à l'utilisateur et **attendre sa validation** : aucun code avant.
+2. **directeur-artistique** écrit `<client>/storyboard.md` et `<client>/scenario/scenario.html`, le **scénario illustré** : une image de chaque scène avec sa description juste à côté. La session principale le convertit (`node motion/scripts/scenario.mjs <client>/scenario/scenario.html`), regarde les pages, envoie le PDF à l'utilisateur et **attend sa validation** : aucun code d'animation avant. Un storyboard en texte seul ne suffit pas.
 3. **animateur** code une scène, puis exporte ses captures dans `<client>/captures/`.
 4. **critique** écrit son verdict dans `<client>/critique.md`.
 5. Retour à l'animateur si « À corriger », 3 tours au maximum par scène. Ensuite, présenter les défauts restants à l'utilisateur, qui décide.

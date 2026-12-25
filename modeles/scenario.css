@@ -1,0 +1,15 @@
+/* Scénario illustré : image à gauche, description à droite. Pages de 1080 px de large, lisibles sur téléphone. */
+*{box-sizing:border-box;margin:0}
+body{width:1080px;background:#dfe5ec;font-family:Geist;color:#0B1F42}
+.page{width:1080px;padding:44px 40px;background:#f7f9fc}
+header{padding:0 0 36px} h1{font:400 76px/1.05 "Young Serif"} header p{font-size:31px;line-height:1.35;margin-top:14px;color:#3b4c68}
+.row{display:flex;gap:40px;padding:28px 0}
+.row+.row{border-top:2px solid #d3dce7;margin-top:14px;padding-top:42px}
+.ph{flex:none;width:432px;height:768px;border-radius:30px;overflow:hidden;box-shadow:0 14px 36px #0b1f4230}
+.frame{position:relative;width:1080px;height:1920px;transform:scale(.4);transform-origin:0 0;overflow:hidden}
+.a{position:absolute;max-width:none}.frame .sh{filter:drop-shadow(0 26px 30px #04102248)}
+.tm{font-size:27px;font-weight:700;color:#1F6FC4}.tm span{margin-left:16px;font-weight:500;color:#5b6b84}
+h2{font:400 50px/1.1 "Young Serif";margin:8px 0 16px}
+.desc p{font-size:31px;line-height:1.34}
+dl{margin-top:18px}dt{font-size:25px;font-weight:700;color:#5b6b84;margin-top:15px}dt.n{color:#1F6FC4}dd{margin:2px 0 0;font-size:29px;line-height:1.32}
+.end{border-top:2px solid #d3dce7;margin-top:24px;padding-top:36px}.end p,.end li{font-size:31px;line-height:1.4}.end p{margin-bottom:12px}.end ul{padding-left:36px}

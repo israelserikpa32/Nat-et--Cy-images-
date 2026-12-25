@@ -167,7 +167,7 @@ Corrige les 7 points du critique (Tour 1) et ajoute le texte approuvé « Vêtem
 
 | Élément | Position et taille | v2 |
 |---|---|---|
-| Logo | centre (540, 280), échelle 0,17, soit y ≈ 162 à 398 | centre y = 300, échelle 0,20 |
+| Logo | centre (540, 260), échelle 0,148, soit y ≈ 157 à 363 | centre y = 300, échelle 0,20 |
 | `Coquette Boutique` | une ligne, Young Serif 112 px, #0B1F42, bloc à y = 395, lettres ≈ 412 à 515 | bloc à y = 470 |
 | Carte façade | x = 70, y = 545, 940 × **460** px, coins 52 px, finit à 1005 | y = 655, 637 px de haut |
 | Appel | deux lignes, Geist 650, **68 px**, interligne 75 px, #0B1F42, de y = 1045 à 1195 | une ligne, 52 px |
@@ -187,7 +187,7 @@ Corrige les 7 points du critique (Tour 1) et ajoute le texte approuvé « Vêtem
 - **Son :** impact à 20,00 = K(36). Le bouton s'enfonce et émet un anneau à 22,20 = K(40,5) et 23,66 = K(43,5).
 - **Lecture :** logo, nom, appel et numéro immobiles de 22,5 à 25,35 s, soit 2,8 s, hors pulsation du bouton. Aucune sortie.
 - **Sous y = 1710 :** fond seul, place laissée à la légende TikTok.
-- **Ce qui change par rapport à la v2 :** tout est remonté, carte plus basse, logo réduit de 15 %, appel 30 % plus grand sur deux lignes (point 2).
+- **Ce qui change par rapport à la v2 :** tout est remonté, carte plus basse, logo réduit d’un quart, appel 30 % plus grand sur deux lignes (point 2).
 
 ## 6. Suivi des 7 points du critique
 
@@ -202,7 +202,7 @@ Corrige les 7 points du critique (Tour 1) et ajoute le texte approuvé « Vêtem
 | 7 | scene-04 | Ensemble à 90 %, recentré, 80 px au moins au-dessus du texte |
 
 ## 7. Propositions à valider (non intégrées)
-1. **Montrer un article dès l'ouverture.** Une tenue, une chaussure et un sac apparaîtraient chacun avec son mot dans scene-01. L'offre serait comprise même sans lire.
+1. **Montrer un article dès l'ouverture.** (Dessinée dans le scénario illustré : trois lignes, mot à gauche en 104 px, carte de 270 px à droite à x = 720, y = 850, 1150 et 1450. Si elle est validée, elle remplace le texte centré de scene-01.) Une tenue, une chaussure et un sac apparaîtraient chacun avec son mot dans scene-01. L'offre serait comprise même sans lire.
 2. **Ajouter le lieu et WhatsApp dans scene-07**, dès que le client a répondu aux questions 2 et 3.
 3. **Foncer « Royale »** de #7DBFE4 à #49AFD6 : ce mot reste pâle sur le fond clair.
 

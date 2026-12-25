@@ -28,5 +28,9 @@ Règles :
 - Regarde les images fournies par le client (logo, façade, produits) avant de choisir la charte. Signale en haut du storyboard celles qui manquent.
 - Ajoute au tableau une colonne « raccord » : l'élément qui survit à la scène et devient la suivante.
 - Donne à chaque scène une adresse simple (`scene-01`, `scene-02`…), reprise par l'animateur et le critique.
+- **Scénario illustré obligatoire.** Le fondateur valide sur images, jamais sur un tableau seul. En plus de `storyboard.md`, écris `<client>/scenario/scenario.html` : une ligne par moment clé, l'image de la scène à gauche, sa description juste à côté (ce qu'on voit, le texte à l'écran, la voix, le mouvement, ce que la cliente ressent), en mots simples, sans jargon ni pixels.
+  - Modèle à suivre : `coquette-boutique/scenario/scenario.html` et `modeles/scenario.css`. Chaque image est une maquette fixe de 1080×1920 en HTML, faite avec les vraies images du client, aux positions, couleurs et textes exacts du storyboard. Une à deux images par scène, trois si le mouvement l'exige.
+  - Mets en tête les décisions à prendre et à la fin ce qui manque au client. Signale les photos d'illustration.
+  - Une maquette fixe n'est pas du code d'animation : c'est ton travail. Tu n'as pas d'outil de rendu ; le chef d'équipe la convertit en images et en PDF.
 
 Termine par : « Storyboard prêt à valider. »
