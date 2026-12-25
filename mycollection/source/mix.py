@@ -15,5 +15,5 @@ for i,(_,t) in enumerate(vo):g.append(f'[{i+1}:a]{S},adelay={int(t*1000)}:all=1[
 g.append(''.join(f'[v{i}]' for i in range(N))+f'amix=inputs={N}:normalize=0,apad=whole_dur={D},volume=1.6,asplit=2[vo][key]')
 g.append('[mu][key]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=220[dk]')
 for i,(_,t,v,d) in enumerate(fx):g.append(f'[{N+1+i}:a]{S},atrim=0:{d},afade=t=out:st={d*.7}:d={d*.3},volume={v},adelay={int(t*1000)}:all=1[f{i}]')
-g.append('[vo][dk][hk]'+''.join(f'[f{i}]' for i in range(len(fx)))+f'amix=inputs={len(fx)+3}:normalize=0,atrim=0:{D},loudnorm=I=-14:TP=-1.5:LRA=11,volume=1dB,alimiter=limit=0.7:level=disabled[a]')
+g.append('[vo][dk][hk]'+''.join(f'[f{i}]' for i in range(len(fx)))+f'amix=inputs={len(fx)+3}:normalize=0,atrim=0:{D},loudnorm=I=-14:TP=-1.5:LRA=11,volume=1dB,alimiter=limit=0.6:level=disabled[a]')
 subprocess.run(c+['-filter_complex',';'.join(g),'-map','[a]','-ar','44100','mix.wav'],check=True)
