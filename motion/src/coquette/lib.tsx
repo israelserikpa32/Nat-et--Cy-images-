@@ -63,16 +63,18 @@ export const Move: React.FC<{
 export const Words: React.FC<{
   id: string; words: [string, number][]; out: number; size: number; color: string; y: number;
   font?: string; weight?: number; accent?: string; accentColor?: string; width?: number; lh?: number; ls?: string;
-}> = ({id, words, out, size, color, y, font = SANS, weight = 750, accent, accentColor, width = 900, lh = 1.12, ls = '-0.035em'}) => {
+  /** Début (par rapport à l'instant du mot), durée d'entrée et durée de sortie. */
+  lead?: number; dur?: number; exit?: number;
+}> = ({id, words, out, size, color, y, font = SANS, weight = 750, accent, accentColor, width = 900, lh = 1.12, ls = '-0.035em', lead = 0.08, dur = 0.5, exit = 0.3}) => {
   const t = useT();
   if (t < words[0][1] - 0.2 || t > out + 0.4) return null;
-  const q = prog(t, out, out + 0.3, eIn);
+  const q = prog(t, out, out + exit, eIn);
   return (
     <div style={{position: 'absolute', left: (1080 - width) / 2, width, top: y, textAlign: 'center', textWrap: 'balance', fontFamily: font,
       fontWeight: weight, fontSize: size, lineHeight: lh, letterSpacing: ls, color, opacity: 1 - q,
       transform: `translateY(${-60 * q}px)`, filter: q > 0.02 ? `blur(${q * 10}px)` : undefined}}>
       {words.map(([w, a], i) => {
-        const p = prog(t, a - 0.08, a + 0.42);
+        const p = prog(t, a - lead, a - lead + dur);
         return (
           <React.Fragment key={id + i}>
             <span style={{display: 'inline-block', overflow: 'hidden', padding: '0.06em 0.05em 0.2em', margin: '-0.06em -0.05em -0.2em', verticalAlign: 'top'}}>

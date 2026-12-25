@@ -35,3 +35,8 @@ Idées issues des références envoyées (à piocher selon l'activité) :
 ## Logo dessiné au pinceau (demandé le 25/12/2026)
 - Un pinceau peint le logo lettre par lettre, puis la peinture sèche et le nom apparaît.
 - Code réutilisable : `motion/src/coquette/Brush.tsx`. Pour un autre client : changer les tracés du logo et les lignes médianes.
+
+## Son (demandé le 25/12/2026)
+- Vrais sons, réalistes et actuels, comme ceux des motion designers professionnels (style CapCut). Rien de généré.
+- Peu d'effets, chacun lié à un geste : talon, tissu, cintre, papier, clic. Repère : 22 effets pour 25 s.
+- Une seule vidéo livrée, pour TikTok, Facebook et WhatsApp.

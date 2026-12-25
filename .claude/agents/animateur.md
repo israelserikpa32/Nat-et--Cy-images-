@@ -17,13 +17,13 @@ Méthode :
 Règles :
 - Pas d'image, de musique ou de police dont la licence n'est pas claire. Pas de copie d'animation trouvée en ligne.
 - Le texte ne sort jamais de l'écran ni de la zone sûre (garde 8 % de marge en haut et en bas, à cause de l'interface TikTok et WhatsApp).
-- Le fichier final pèse moins de 16 Mo si possible, pour passer facilement sur WhatsApp.
+- Un seul fichier final, commun à TikTok, Facebook et WhatsApp, de moins de 16 Mo. Jamais deux versions.
 
 ## Dans ce dépôt
 - La techno est choisie : Remotion, dans `motion/`. Le code d'un client va dans `motion/src/<client>/scenes/`, ses images dans `motion/public/<client>/`, ses sons dans `motion/<client>-audio/`. Exemple complet : `motion/src/coquette/`.
 - Lis d'abord `.claude/skills/motion-design/SKILL.md` et `.claude/skills/remotion-best-practices/SKILL.md`.
 - Réutilise `motion/src/coquette/lib.tsx` (courbes, ressorts, flou de vitesse, texte mot à mot) et `Brush.tsx` (logo peint au pinceau). Tous les temps viennent d'un seul `timeline.json`, lu par l'image et par le son.
-- Sons : banques existantes (Mixkit), aucun son synthétisé. Transitions sur les temps de la musique.
+- Sons : vrais sons de banques utilisées par les motion designers (Mixkit, Pixabay), réalistes et variés, jamais générés par code ou par IA. Un même fichier : 3 emplois au plus. Après chaque mixage, refais le dossier son du Critique : `python3 scripts/son.py out/stems public/<client>/mix.wav ../<client>/captures` (modèle de mixage qui exporte les pistes : `coquette-audio/mix.py`). Transitions sur les temps de la musique.
 - `storyboard.md`, `brief.md`, `critique.md`, `captures/` et le MP4 final sont dans le dossier du client.
 - Rendu : `npx remotion render src/index.ts <Composition> <sortie> --browser-executable=$(ls -d /opt/pw-browsers/chromium_headless_shell-*/*/chrome-headless-shell | head -1)`. Brouillon : `--scale=0.5`, et `--frames=a-b` pour une seule scène.
 - Des images fixes ne montrent pas le mouvement. Ajoute donc pour chaque scène `scene-02-planche.png`, une planche à 0,1 s d'écart : `node scripts/sheet.mjs --video <brouillon> --from a --to b --every 0.1 --cols 8 --name scene-02`, à copier depuis `motion/out/sheets/`.

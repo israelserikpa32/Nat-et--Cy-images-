@@ -19,3 +19,5 @@ Règles :
 - Les agents ne parlent pas à l'utilisateur et ne voient pas la conversation : leur donner le dossier du client, le numéro de scène et le tour, et rapporter leurs questions.
 - Une petite retouche demandée sur une scène existante passe directement par l'animateur puis le critique, sans nouveau storyboard, sauf si elle change le message ou le déroulé.
 - Photos d'illustration : toujours signaler qu'elles doivent être remplacées par les vrais articles avant publication.
+- **Une seule vidéo livrée par client**, la même pour TikTok, Facebook et WhatsApp : 1080×1920, 30 images/s, H.264, moins de 16 Mo. Pas de version « WhatsApp » séparée.
+- **Son critiqué comme l'image.** Avant le rendu final, l'animateur produit le dossier son et le critique juge musique, voix et effets (réalisme, variété, calage, volume), au niveau d'une pub télé. Vrais sons de banques professionnelles uniquement, aucun son généré. Le critique n'entend pas : demander une écoute à l'utilisateur avant livraison.

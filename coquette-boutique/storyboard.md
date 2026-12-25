@@ -2,9 +2,11 @@
 
 Corrige les 7 points du critique (Tour 1) et ajoute le texte approuvé « Vêtements, chaussures, sacs ». Le message, l'ordre des scènes, la durée et le son ne changent pas.
 
-## À savoir avant de valider
+**Validé par l'utilisateur le 25/12/2026**, sur le scénario illustré (`scenario/scenario.pdf`), qui fait foi pour la composition.
 
-**Trois choix à approuver**
+## Choix approuvés
+
+**Approuvés**
 1. **« Regarde bien l’enseigne… » est retiré.** En 2,4 s, on ne peut pas lire deux textes. L'offre reste seule et l'enseigne se voit mieux. Le point 5 du critique (texte illisible sur le ciel) disparaît avec ce texte.
 2. **Le slogan arrive plus tôt que ne le demandait le critique** : complet à 18,60 s au lieu de 18,80 s, pour rester lisible 1,2 s. L'écran devance la voix de 0,1 à 0,6 s.
 3. **Les quatre modèles sont un peu réduits** (1 080 px de haut, contre 1 120 à 1 150). Sans cela, remonter les grands mots les ferait sortir de la zone sûre.
@@ -64,15 +66,15 @@ Corrige les 7 points du critique (Tour 1) et ajoute le texte approuvé « Vêtem
 **Émotion :** « Je connais ce genre de boutique, et je sais tout de suite ce qu'on y vend. »
 
 - **Image :** même panoramique et même zoom que la v2. Le zoom va de 1,72 à 2,46 s, ease-in-out.
-- **Texte :** trois lignes centrées, Geist 750, 140 px, interligne 157 px, blanc. Le bloc occupe y = 970 à 1441, sur la vitrine.
-  - Ligne 1 : `Vêtements,`
-  - Ligne 2 : `chaussures,`
-  - Ligne 3 : `sacs`
-- **Voile :** #081730 derrière le texte, sur toute la largeur. Opacité 0 à y = 840, 72 % de y = 960 à 1480, 0 à y = 1700. Présent dès la première image. L'enseigne n'est pas assombrie.
-- **Entrées** (montée dans un masque, ease-out) :
-  - `Vêtements,` est déjà posé à 0,00 s : la première image sert de couverture.
-  - `chaussures,` : 0,19 → 0,49, posé sur K(−4).
-  - `sacs` : 0,43 → 0,73, posé avec la montée sonore.
+- **Texte et articles :** trois lignes. Mot à gauche (x = 74), Geist 750, 104 px, blanc ; carte de 270 × 270 px à droite (x = 720), coins 52 px. Lignes à y = 850, 1150 et 1450, mot centré en hauteur sur sa carte.
+  - `Vêtements,` : modèle 818992 cadré en buste, carte #49AFD6.
+  - `chaussures,` : mule, carte #EAF1F8.
+  - `sacs` : sac camel 10919291, carte #1F6FC4.
+- **Voile :** #081730 sur toute la largeur, transparent à y = 740, environ 80 % de y = 905 à 1660, transparent à y = 1920. Présent dès la première image. L'enseigne n'est pas assombrie.
+- **Entrées** (mot dans un masque, ease-out ; carte à ressort léger, en même temps que son mot) :
+  - Ligne 1 déjà posée à 0,00 s : la première image sert de couverture.
+  - Ligne 2 : 0,19 → 0,49, posée sur K(−4).
+  - Ligne 3 : 0,43 → 0,73, posée avec la montée sonore.
 - **Lecture :** offre complète de 0,73 à 1,95 s, soit 1,2 s.
 - **Sortie :** les trois lignes ensemble, 1,95 → 2,15, ease-in, 60 px vers le haut avec fondu. Départ sur K(−1). Le voile s'efface de 1,95 à 2,25.
 - **Raccord :** le cercle clair s'ouvre depuis le logo à (412, 800), 2,34 → 2,89, ease-in-out. Inchangé.
@@ -202,7 +204,7 @@ Corrige les 7 points du critique (Tour 1) et ajoute le texte approuvé « Vêtem
 | 7 | scene-04 | Ensemble à 90 %, recentré, 80 px au moins au-dessus du texte |
 
 ## 7. Propositions à valider (non intégrées)
-1. **Montrer un article dès l'ouverture.** (Dessinée dans le scénario illustré : trois lignes, mot à gauche en 104 px, carte de 270 px à droite à x = 720, y = 850, 1150 et 1450. Si elle est validée, elle remplace le texte centré de scene-01.) Une tenue, une chaussure et un sac apparaîtraient chacun avec son mot dans scene-01. L'offre serait comprise même sans lire.
+1. Montrer un article dès l'ouverture : **approuvé et intégré à scene-01**.
 2. **Ajouter le lieu et WhatsApp dans scene-07**, dès que le client a répondu aux questions 2 et 3.
 3. **Foncer « Royale »** de #7DBFE4 à #49AFD6 : ce mot reste pâle sur le fond clair.
 
