@@ -4,6 +4,7 @@ import {loadFont} from '@remotion/fonts';
 import TL from './timeline.json';
 import WORDS from './words.json';
 import LOGO from './logo.json';
+import {PaintedMark} from './Brush';
 import {C, K, Move, SANS, SERIF, Words, eIO, eIn, eOut, mix, prog, spr, useT} from './lib';
 
 const f = (n: string) => staticFile(`coquette/${n}`);
@@ -69,23 +70,22 @@ const Hook: React.FC = () => {
   );
 };
 
-/** Le logo quitte l'enseigne, se redresse, puis son croissant s'ouvre sur la scène suivante. */
-const LogoFlight: React.FC = () => {
+/** Un pinceau peint le logo, puis son croissant s'ouvre sur la scène suivante. */
+const LogoPaint: React.FC = () => {
   const t = useT();
-  if (t < 1.95 || t > T.looks + 0.5) return null;
-  const z = zoomIn(t), g = prog(t, TL.drop, TL.drop + 0.7, eOut), out = prog(t, T.looks - 0.42, T.looks + 0.3, eIO);
-  const s = mix(mix(LOGO_VID.s, LOGO_VID.s * 2.15, z), 0.43, g) * mix(1, 11, out ** 2) * (1 + 0.05 * Math.sin(Math.PI * prog(t, TL.drop, TL.drop + 0.35)));
-  const x = mix(LOGO_VID.x * mix(1, 2.15, z), 540, g), y = mix(mix(LOGO_VID.y, 800, z), 720, g);
+  if (t < TL.drop || t > T.looks + 0.5) return null;
+  const out = prog(t, T.looks - 0.42, T.looks + 0.3, eIO), set = prog(t, K(k.paint[3]) - 0.25, K(k.paint[3]) + 0.45, eIO);
+  const s = mix(0.58, 0.47, set) * mix(1, 11, out ** 2), y = mix(860, 720, set);
   return (
-    <div style={{opacity: prog(t, 1.95, 2.3, (v) => v)}}>
-      <MarkAt x={x} y={y} s={s} r={out * 40 + 2.5 * Math.sin((t - TL.drop) * 2.4) * g} bo={1 - prog(t, T.looks - 0.4, T.looks - 0.1)} cr={360 * prog(t, TL.drop, TL.drop + 1.25, eOut)} />
+    <div style={{position: 'absolute', left: 0, top: 0, transformOrigin: '665px 920px', transform: `translate(${540 - 665}px, ${y - 920}px) scale(${s}) rotate(${out * 40}deg)`}}>
+      <PaintedMark beats={k.paint} bo={1 - prog(t, T.looks - 0.4, T.looks - 0.1)} />
     </div>
   );
 };
 const NameScene: React.FC = () => (
   <Iris from={TL.drop - 0.1} x={412} y={800} r0={0}>
     <Bg color={C.haze} glow="#bfe0f3" />
-    <Words id="n" y={1180} size={186} font={SERIF} weight={400} ls="-0.03em" lh={1.0} color={C.ink} words={said('L1').map(([w, a]) => [w.replace(/\u00a0!/, ''), a - 0.05])} out={T.looks - 0.38} width={1000} />
+    <Words id="n" y={1180} size={186} font={SERIF} weight={400} ls="-0.03em" lh={1.0} color={C.ink} words={said('L1').map(([w, a]) => [w.replace(/\u00a0!/, ''), a - 0.1])} out={T.looks - 0.38} width={1000} />
   </Iris>
 );
 
@@ -236,7 +236,9 @@ const End: React.FC = () => {
   return (
     <Iris from={T.end - 0.3} x={540} y={815} dur={0.6}>
       <Bg color={C.haze} glow="#bfe0f3" seed={1} />
-      <MarkAt x={540} y={300} s={0.2 * spr(t, T.end + 0.05, 11, 0.6)} cr={360 * prog(t, T.end + 0.05, T.end + 1.3)} />
+      <div style={{position: 'absolute', left: 0, top: 0, transformOrigin: '665px 920px', transform: `translate(${540 - 665}px, ${300 - 920}px) scale(0.2)`}}>
+        <PaintedMark brush={false} beats={[k.end + 0.1, k.end + 1.5, k.end + 0.9, k.end + 2.2]} />
+      </div>
       <Words id="e1" y={470} size={112} font={SERIF} weight={400} ls="-0.03em" color={C.ink} words={[['Coquette', T.end + 0.2], ['Boutique', T.end + 0.32]]} out={99} width={1060} />
       <Words id="e2" y={1330} size={52} weight={650} color={C.ink} words={said('L6')} out={99} width={1060} ls="-0.03em" />
       <Move id="parade" f={(u) => ({x: -40 - 70 * (u - T.end), y: 420 * (1 - spr(u, ph + 0.35, 9, 0.7))})} style={{top: 1660, width: 2000, height: 220}} blur={0.6}>
@@ -290,7 +292,7 @@ export const Coquette: React.FC<{audio: boolean}> = ({audio}) => (
     <Hook />
     <NameScene />
     <Looks />
-    <LogoFlight />
+    <LogoPaint />
     <Shoes />
     <Bags />
     <Tag />

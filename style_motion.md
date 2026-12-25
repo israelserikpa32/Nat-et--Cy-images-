@@ -31,3 +31,7 @@ Idées issues des références envoyées (à piocher selon l'activité) :
 - Personne détourée sur texte promo répété : soldes, affiches des fêtes.
 - Accessoires qui apparaissent autour de chaque sac : sacs et bijoux.
 - Curseur qui range les objets dans un sac : accessoires.
+
+## Logo dessiné au pinceau (demandé le 25/12/2026)
+- Un pinceau peint le logo lettre par lettre, puis la peinture sèche et le nom apparaît.
+- Code réutilisable : `motion/src/coquette/Brush.tsx`. Pour un autre client : changer les tracés du logo et les lignes médianes.
