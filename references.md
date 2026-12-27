@@ -197,3 +197,13 @@ Chaque seuil part des valeurs lues ci-dessus. Quand il est plus strict que les r
 - Le son, la voix et le calage sur la musique : à vérifier à l'oreille par quelqu'un d'autre.
 - La fluidité entre deux images : une planche montre des positions, pas le mouvement réel.
 - L'efficacité commerciale : aucune donnée de vues ou de ventes n'accompagne ces références.
+
+## ref-demark (TikTok, envoyée le 27/12/2026 ; 34 s, 576×1024, 123 BPM, voix continue)
+Demandée comme niveau de dynamisme pour Esther Shop. Principes à retenir, sans reproduire ses formes :
+- fond vif uni, texte foncé, très peu de couleurs ;
+- grands rubans courbes (3 bandes) qui balaient l'écran à chaque changement d'idée, environ toutes les 4 s ;
+- mots construits lettre par lettre avec un écho de couleur décalé, boucles tracées à la main autour du mot clé ;
+- chiffres en relief qui basculent, petites icônes qui éclosent autour ;
+- personnes détourées souriantes avec des sacs, en grand, en bas ;
+- un seul message par écran, quelque chose bouge toutes les 0,25 à 0,5 s.
+À ne pas reprendre : 1re seconde sans message, 8 dernières secondes presque immobiles.
