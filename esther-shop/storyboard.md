@@ -1,19 +1,34 @@
-# Storyboard : Esther Shop, « Le mètre ruban » (version 2)
+# Storyboard : Esther Shop, « Le mètre ruban » (version 3, avec plans vidéo IA)
+
+## À savoir avant de valider
+- **Les vêtements des plans générés par IA sont indicatifs** : ce ne sont pas les articles de la boutique.
+- **À la publication, marquer la vidéo « contenu IA » sur TikTok.**
+- Les photos restantes sont des photos d'illustration (Pexels), à remplacer par les vrais articles.
 
 ## Questions au client (à régler avant publication)
-1. Que vendez-vous vraiment : robes, tenues en pagne, costumes, boubous brodés, enfants ? Les mots affichés en dépendent.
+1. Vendez-vous bien ces quatre tenues : robe en pagne, robe chic, costume, grand boubou brodé ?
 2. Avez-vous un prix ou une offre en FCFA ? Sans réponse, aucun prix n'apparaît.
-3. Pouvez-vous envoyer des photos de vos vrais articles (3 femme, 3 homme, en entier) et de clients avec vos sacs ?
+3. Pouvez-vous envoyer des photos de vos vrais articles (en entier) et de clients avec vos sacs ?
 4. Le 07 48 71 34 11 est-il sur WhatsApp ? Faut-il aussi le fixe 27 35 97 77 62 ?
 5. Ville et quartier ?
 6. Avez-vous un fichier de logo ?
 7. Qui enregistre la voix ? Y a-t-il quelque chose que vous ne voulez pas voir ?
 
+## Plans IA (Google Flow, prompts dans `esther-shop/prompts-ia.md`)
+| Plan | Temps (s) | Contenu | Repli si le plan est raté (photo, zoom lent 100 à 108 %) |
+|---|---|---|---|
+| IA 1 | 0,00 à 2,93 | Femme avec deux sacs, petit tour joyeux | `16385784` |
+| IA 2 | 6,34 à 8,78 | Robe longue en pagne, demi-tour | `20423009` |
+| IA 3 | 8,78 à 11,22 | Robe chic qui tourne | `28649427` |
+| IA 4 | 11,22 à 13,42 | Costume bleu nuit, il boutonne sa veste | `9512950` |
+| IA 5 | 13,42 à 15,62 | Grand boubou pêche brodé or, il ouvre les bras | `34974189` (coupé aux genoux, collé au bas du cadre) |
+
+- Les plans sont **muets** (piste son de Flow supprimée) : voix, musique et effets sont les nôtres.
+- De chaque clip, on garde le meilleur passage à la durée indiquée.
+- À refuser (et passer au repli) : mains, visage ou tissu déformés, texte ou logo parasite, tête ou pieds coupés, personne qui change en cours de plan.
+
 ## Images
-- **Toutes les personnes sont des photos d'illustration (Pexels), à remplacer avant publication.**
-- `16385784` (femme, deux sacs) et `4173175` (homme au grand sac) : ouverture, nom, fin. `4173175` reste collé au bord droit et au bas de l'écran (bras coupé).
-- Tenues : `20423009`, `28649427`, `15957898`, `9512950`, `37283126`, `34974189`. Les deux détourages coupés (`15957898`, `34974189`) restent collés au bas de l'écran.
-- Manquent : vrais articles, logo, sacs au nom de la boutique.
+- Photos encore utilisées : `4173175` (nom, fin, collé à droite et en bas, bras coupé), `16385784` (fin), `9512950`, `28649427`, `34974189` (scène 5), et les replis ci-dessus.
 
 ## 1. Message et action
 - Message : chez Esther Shop, des vêtements pour elle et pour lui.
@@ -25,30 +40,31 @@
 - Voix continue, vraie voix souriante, musique baissée dessous.
 
 ## 3. Charte
-- Fond turquoise vif tiré de l'enseigne : `#2ED3C6`, halo plus clair `#7FEBE0`. Texte bleu pétrole très foncé `#06323D`. Blanc `#FFFFFF`. Accent chaud orange `#FF6B2C` (échos, ruban, pastilles).
-- Polices : Montserrat très grasse (`bamy-shop/source/fonts/mont.woff2`) ; manuscrite (`script.woff2`, même dossier) pour « Un style de vie ». À copier dans `motion/public/esther/`, rendu et accents à vérifier.
-- Signature : **le mètre ruban de couturière**. Trois rubans (orange gradué, blanc cousu, pétrole cousu) balaient en diagonale, du bas à gauche vers le haut à droite, à chaque changement d'idée.
-- Typographie : mots lettre par lettre, écho orange décalé, traits dessinés à la main autour du mot clé, pastilles cintre, sac et étiquette.
+- Fond turquoise vif : `#2ED3C6`, halo `#7FEBE0`. Texte pétrole très foncé `#06323D`. Blanc `#FFFFFF`. Accent orange `#FF6B2C`.
+- Polices : Montserrat très grasse (`bamy-shop/source/fonts/mont.woff2`) ; manuscrite (`script.woff2`) pour « Un style de vie ». À copier dans `motion/public/esther/`, rendu et accents à vérifier.
+- Signature : **le mètre ruban** (orange gradué, blanc cousu, pétrole cousu), en diagonale du bas à gauche vers le haut à droite, à chaque changement d'idée.
+- Objet de raccord : **le cadre arrondi bordé de blanc** (bord 18, coins 56). Il contient les plans IA : leur fond turquoise n'aura pas la teinte exacte, la bordure en fait une fenêtre voulue. Largeur 832 (77 %), format 9:16 entier, sans recadrage.
+- Titres au-dessus du cadre ; pastilles à cheval sur son bord haut ; icônes sur les côtés. **Jamais rien sur un visage.** Si une tête monte sous la pastille, descendre légèrement le plan dans le cadre.
 - Interdits : fond sombre, ruban seul à l'écran, prix inventé, logo WhatsApp non confirmé, enfants, enseigne « Yeli Fashion ».
 
 ## 4. Règles de mouvement
-- Entrées ease-out 0,3 s ; sorties ease-in 0,2 s ; déplacements ease-in-out ; rien de linéaire (sauf la graduation du ruban, qui suit le ruban).
-- Passage de ruban : 0,6 s, à cheval sur le temps (0,3 avant, 0,3 après). La scène suivante se découvre derrière le bord du ruban, personne et titre déjà en place : jamais d'écran vide.
-- Aucune partie immobile de plus de 1,5 s : les personnes respirent (100 à 103 %, balancement de 1 degré sur 4 temps), les pastilles se trémoussent tous les 2 temps, l'écho orange bat sur le temps fort. Un texte en cours de lecture reste net.
+- Entrées ease-out 0,3 s ; sorties ease-in 0,2 s ; déplacements ease-in-out ; rien de linéaire (sauf la graduation du ruban).
+- Passage de ruban : 0,6 s, à cheval sur le temps. La scène suivante est déjà en place derrière : jamais d'écran vide.
+- Aucune partie immobile de plus de 1,5 s : plan IA en mouvement, pastilles qui se trémoussent tous les 2 temps, écho orange qui bat. Un texte en cours de lecture reste net.
 
 ## 5. Scènes
 
 | Adresse | Temps (s) | Ce qu'on voit | Texte à l'écran | Voix (mot pour mot) | Mouvement | Son et temps | Raccord |
 |---|---|---|---|---|---|---|---|
-| scene-01 | 0,00 à 2,93 | Femme ravie avec deux sacs, en très grand. | « VÊTEMENTS » puis « pour elle et lui » | « Des vêtements pour elle et pour lui ! » | « VÊTEMENTS » et la femme présents dès 0,00 ; les lettres font une vague (0 à 0,6). Pastille « pour elle et lui » éclot à 0,49. Trait à la main autour du titre à 0,98. Cintre, sac, étiquette éclosent à 1,46, 1,71, 1,95. | « Pop » aux temps 1, 3, 4 ; trait de feutre au temps 2 | Le ruban passe (2,63 à 3,23) |
-| scene-02 | 2,93 à 6,34 | Homme ravi qui tend un grand sac, collé en bas à droite. Le nom au-dessus. | « ESTHER SHOP » / « Un style de vie » | « Bienvenue chez Esther Shop, un style de vie. » | Nom lettre par lettre (2,93 à 3,66), écho orange. L'homme pousse son sac vers la caméra à 3,90 (0,35 s). Slogan écrit de 4,39 à 5,10. Soulignement à 5,37. | Tissu qui file au temps 6 ; froissement de sac au temps 8 ; trait au temps 11 | Le ruban (6,04 à 6,64) |
-| scene-03 | 6,34 à 11,22 | Trois tenues femme, une à la fois, même place, rond de couleur derrière (blanc, orange, pétrole). | « Pour elle » + « Robes longues », « Robes chic », « En pagne » | « Pour elle : des robes longues, des robes chic, et du beau pagne. » | Changements à 7,81 (temps 16) et 9,27 (temps 19) : la tenue sort par la gauche, la suivante arrive par la droite (0,3 s), le rond rebondit, la pastille bascule. | Ruban au temps 13 ; « swish » aux temps 16 et 19 ; talon au temps 20 | Le ruban (10,92 à 11,52) |
-| scene-04 | 11,22 à 15,62 | Trois tenues homme, mêmes places : costume, grand boubou rayé, boubou rose brodé. | « Pour lui » + « Costumes », « Boubous », « Broderies » | « Pour lui : le costume, le boubou et la belle broderie. » | Changements à 12,68 (temps 26) et 14,15 (temps 29), même geste dans l'autre sens. Flèche dessinée à la main vers la broderie à 14,4. | Ruban au temps 23 ; « swish » aux temps 26 et 29 ; trait au temps 30 | Le ruban (15,32 à 15,92) |
-| scene-05 | 15,62 à 18,06 | Trois silhouettes réunies. | « Au travail » / « comme à la fête » | « Au travail comme à la fête ! » | Les trois sautent en place l'un après l'autre (0,12 s d'écart). Mot « fête » entouré à la main à 16,59, confettis orange et blancs. | Ruban au temps 32 ; petit éclat au temps 34 | Le ruban (17,76 à 18,36) |
-| scene-06 | 18,06 à 24,40 | Nom, numéro géant dans une pastille blanche, les deux personnes aux sacs en bas. | « ESTHER SHOP » / « Appelez-nous » / « 07 48 71 34 11 » / « et passez à la boutique » | « Appelez le zéro sept, quarante-huit, soixante et onze, trente-quatre, onze, et passez à la boutique ! » | Numéro posé par groupes de 2 chiffres (18,55 à 19,52). Ensuite immobile et lisible jusqu'à la fin ; autour : pastilles qui tournent, personnes qui respirent, contour dessiné tous les 4 temps, sacs qui se balancent. | Ruban au temps 37 ; 5 « tocs » doux pour les chiffres ; clic au temps 42 ; final sur le temps 50 | Fin |
+| scene-01 | 0,00 à 2,93 | **IA 1** dans le cadre : femme ravie avec deux sacs. | « VÊTEMENTS » puis « pour elle et lui » | « Des vêtements pour elle et pour lui ! » | Titre et cadre présents dès 0,00 ; vague des lettres (0 à 0,6). Pastille à 0,49. Trait à la main autour du titre à 0,98. Cintre, sac, étiquette à 1,46, 1,71, 1,95. | « Pop » aux temps 1, 3, 4 ; feutre au temps 2 | Le cadre glisse vers le bas à droite sous le ruban (2,63 à 3,23) |
+| scene-02 | 2,93 à 6,34 | Le cadre, collé en bas à droite, avec l'homme au grand sac. Le nom au-dessus. | « ESTHER SHOP » / « Un style de vie » | « Bienvenue chez Esther Shop, un style de vie. » | Nom lettre par lettre (2,93 à 3,66). L'homme pousse son sac vers la caméra à 3,90 (0,35 s). Slogan écrit de 4,39 à 5,10, souligné à 5,37. | Tissu au temps 6 ; froissement de sac au temps 8 ; trait au temps 11 | Le cadre se redresse au centre sous le ruban (6,04 à 6,64) |
+| scene-03 | 6,34 à 11,22 | **IA 2** (robe en pagne) puis **IA 3** (robe chic) dans le cadre. | « Pour elle » + « Robe en pagne », puis « Robe chic » | « Pour elle : la robe en pagne et la robe chic. » | À 8,78 (temps 18), dans le cadre fixe, IA 3 pousse IA 2 vers la gauche (0,3 s) ; la pastille bascule ; le cadre rebondit de 100 à 103 %. | Ruban au temps 13 ; « swish » au temps 18 ; talon au temps 20 | Le cadre reste ; le ruban passe (10,92 à 11,52) |
+| scene-04 | 11,22 à 15,62 | **IA 4** (costume) puis **IA 5** (grand boubou) dans le cadre. | « Pour lui » + « Costume », puis « Grand boubou » | « Pour lui : le costume et le grand boubou brodé. » | À 13,42 (demi-temps 27,5, coup de caisse claire), IA 5 pousse IA 4 vers la droite (0,3 s). Flèche dessinée vers la broderie à 14,15 (temps 29), sur le côté, loin du visage. | Ruban au temps 23 ; « swish » à 13,42 ; feutre au temps 29 | Le cadre s'élargit (15,32 à 15,92) |
+| scene-05 | 15,62 à 18,06 | Le cadre élargi (1020) réunit costume, robe chic et boubou brodé (photos). | « Au travail » / « comme à la fête » | « Au travail comme à la fête ! » | Les trois sautent en place l'un après l'autre (0,12 s d'écart). « fête » entouré à la main à 16,59, confettis. | Ruban au temps 32 ; éclat au temps 34 | Le cadre se resserre et devient la pastille blanche du numéro (17,76 à 18,36) |
+| scene-06 | 18,06 à 24,40 | Nom, numéro géant dans la pastille, les deux personnes aux sacs en bas. | « ESTHER SHOP » / « Appelez-nous » / « 07 48 71 34 11 » / « et passez à la boutique » | « Appelez le zéro sept, quarante-huit, soixante et onze, trente-quatre, onze, et passez à la boutique ! » | Numéro posé par groupes de 2 chiffres (18,55 à 19,52), puis immobile et lisible ; autour : pastilles qui tournent, personnes qui respirent, contour redessiné tous les 4 temps. | Ruban au temps 37 ; 5 « tocs » ; clic au temps 42 ; final au temps 50 | Fin |
 
 ### Variante prix ou offre (scene-05, seulement si le client en donne un)
-Elle remplace « Au travail comme à la fête ». Texte : « [offre du client] » / « à partir de [prix] FCFA », étiquette géante qui se balance. Voix : « Et à partir de [prix] francs ! ». Aucun prix n'est inventé ; sans réponse, cet écran n'existe pas.
+Texte : « [offre du client] » / « à partir de [prix] FCFA », étiquette géante qui se balance. Voix : « Et à partir de [prix] francs ! ». Sans réponse, cet écran n'existe pas.
 
 Zone sûre : tout texte entre y 154 et 1766 ; la pastille du numéro finit au-dessus de y 1450.
 

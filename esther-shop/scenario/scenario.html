@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><title>Scénario Esther Shop v2</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Scénario Esther Shop v3</title>
 <link rel="stylesheet" href="../../modeles/scenario.css">
 <style>
 @font-face{font-family:Geist;src:url(../../motion/public/coquette/geist-latin-wght-normal.woff2);font-weight:100 900}
@@ -9,11 +9,11 @@
 .t{position:absolute;left:0;width:1080px;text-align:center;font-family:Mont;font-weight:900;color:#06323D;white-space:nowrap;line-height:1.1;z-index:3;text-shadow:8px 9px 0 #FF6B2C}
 .w{color:#fff;text-shadow:7px 8px 0 #06323D}
 .s{font-family:Manus;font-weight:400;text-shadow:none}
-.chip{position:absolute;font:900 62px/1 Mont;color:#06323D;background:#fff;padding:26px 46px;border-radius:70px;white-space:nowrap;box-shadow:0 14px 0 #06323D33;z-index:3}
+.chip{position:absolute;left:50%;transform:translateX(-50%);top:345px;font:900 56px/1 Mont;color:#06323D;background:#fff;padding:24px 46px;border-radius:70px;white-space:nowrap;box-shadow:0 14px 0 #06323D33;z-index:4}
 .p{position:absolute;max-width:none;transform:translateX(-50%)}
-.disc{position:absolute;left:100px;top:700px;width:880px;height:880px;border-radius:50%}
-svg.a{left:0;top:0;width:1080px;height:1920px;z-index:2;overflow:visible}
-svg.rib{z-index:5}
+.cad{position:absolute;left:124px;top:420px;width:832px;height:1480px;border:18px solid #fff;border-radius:56px;overflow:hidden;background:#3bd0c4;box-shadow:0 30px 60px #06323D55}
+.ia{position:absolute;left:28px;bottom:28px;font:900 34px/1 Mont;color:#fff;background:#06323D;padding:16px 26px;border-radius:40px;z-index:4}
+svg.a{left:0;top:0;width:1080px;height:1920px;z-index:5;overflow:visible}
 </style>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -29,72 +29,63 @@ svg.rib{z-index:5}
 </defs></svg>
 
 <section class="page">
-<header><h1>Esther Shop</h1><p>Scénario de la pub, version 2 : « Le mètre ruban ». 24 secondes, format vertical. Fond vif, rubans qui balaient l’écran, lettres qui sautent. Les images sont des arrêts sur image : dans la vidéo, tout bouge sur le rythme.</p></header>
-<div class="end" style="margin:0 0 20px"><h2>À décider</h2><ul>
-<li>Le turquoise vif avec l’orange te plaît ?</li>
-<li>Vends-tu bien ces tenues : robes, pagne, costumes, boubous, broderies ?</li>
-<li>As-tu un prix ou une offre ? Sinon, aucun prix n’apparaît.</li>
-<li>Toutes les personnes sont des <b>photos d’illustration</b>, à remplacer.</li></ul></div>
+<header><h1>Esther Shop</h1><p>Scénario version 3 : « Le mètre ruban » avec 5 vidéos faites par IA. 24 secondes, format vertical. Les vidéos IA passent dans un cadre blanc. Ici, chaque cadre contient une photo provisoire.</p></header>
+<div class="end" style="margin:0 0 20px"><h2>Important</h2><ul>
+<li><b>Les vêtements créés par l’IA sont indicatifs</b> : ce ne sont pas tes articles.</li>
+<li>Sur TikTok, il faudra marquer la vidéo <b>« contenu IA »</b>.</li>
+<li>Vends-tu bien : robe en pagne, robe chic, costume, grand boubou brodé ?</li>
+<li>As-tu un prix ou une offre ? Sinon, aucun prix n’apparaît.</li></ul></div>
 
 <div class="row"><div class="ph"><div class="frame bg">
-<div class="t" style="top:185px;font-size:136px">VÊTEMENTS</div>
-<img class="p sh" src="../../motion/public/esther/16385784.png" style="height:1340px;left:540px;top:540px">
-</div></div><div class="desc"><div class="tm">Scène 1<span>0 s</span></div><h2>Dès la première image</h2><p>Une femme ravie avec ses sacs et le mot « Vêtements ».</p><dl><dt>Voix</dt><dd>« Des vêtements pour elle et pour lui ! »</dd><dt>Ce qui bouge</dt><dd>Les lettres font une vague. La femme avance vers toi.</dd><dt>La cliente ressent</dt><dd>La joie d’un bon achat.</dd></dl></div></div>
+<div class="t" style="top:175px;font-size:136px">VÊTEMENTS</div><div class="chip">pour elle et lui</div>
+<div class="cad"><img class="p sh" src="../../motion/public/esther/16385784.png" style="height:1340px;left:50%;top:80px"><div class="ia">Vidéo IA 1</div></div>
+<svg class="a"><use href="#hanger" transform="translate(100 760) rotate(-12) scale(1.2)"/><use href="#bag" transform="translate(975 850) rotate(10) scale(1.2)"/><use href="#tag" transform="translate(110 1300) rotate(8)"/></svg>
+</div></div><div class="desc"><div class="tm">Scène 1<span>0 à 2,9 s</span></div><h2>L’accroche</h2><p>Une femme ravie avec ses sacs, en vidéo. Le mot « Vêtements » est là dès la première image.</p><dl><dt>Voix</dt><dd>« Des vêtements pour elle et pour lui ! »</dd><dt>Ce qui bouge</dt><dd>Elle avance, lève ses sacs et tourne. La pastille saute, les petits dessins éclosent.</dd><dt>La cliente ressent</dt><dd>La joie d’un bon achat.</dd></dl></div></div>
 
 <div class="row"><div class="ph"><div class="frame bg">
-<div class="t" style="top:185px;font-size:136px">VÊTEMENTS</div>
-<div class="chip" style="left:215px;top:400px">pour elle et lui</div>
-<img class="p sh" src="../../motion/public/esther/16385784.png" style="height:1340px;left:540px;top:540px">
-<svg class="a"><path d="M130 205C420 120 880 140 1010 250C1090 350 800 390 520 375C240 385 40 340 66 270C90 205 250 165 420 160" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
-<use href="#hanger" transform="translate(170 720) rotate(-12) scale(1.3)"/><use href="#bag" transform="translate(920 760) rotate(10) scale(1.2)"/><use href="#tag" transform="translate(190 1250) rotate(8)"/></svg>
-</div></div><div class="desc"><div class="tm">Scène 1<span>0,5 à 2,9 s</span></div><h2>Pour elle et lui</h2><p>On comprend tout sans le son.</p><dl><dt>Ce qui bouge</dt><dd>La pastille saute, un trait se dessine autour du titre, puis le cintre, le sac et l’étiquette éclosent un à un.</dd><dt>Son</dt><dd>Petits « pop » sur la musique.</dd></dl></div></div>
+<div class="t" style="top:175px;font-size:136px">VÊTEMENTS</div><div class="chip">pour elle et lui</div>
+<div class="cad" style="transform:translate(60px,90px) rotate(5deg)"><img class="p sh" src="../../motion/public/esther/16385784.png" style="height:1340px;left:50%;top:80px"><div class="ia">Vidéo IA 1</div></div>
+<svg class="a"><use href="#rib"/></svg>
+</div></div><div class="desc"><div class="tm">Passage<span>2,6 à 3,2 s</span></div><h2>Le mètre ruban passe</h2><p>Les trois rubans de couturière balaient l’écran. Le cadre file avec eux vers la scène suivante.</p><dl><dt>Ce qui bouge</dt><dd>Rubans du bas à gauche vers le haut à droite, en une demi-seconde. Ils reviennent à chaque nouvelle idée.</dd><dt>Son</dt><dd>Un tissu qui file.</dd></dl></div></div>
 </section>
 
 <section class="page">
 <div class="row"><div class="ph"><div class="frame bg">
 <div class="t" style="top:170px;font-size:200px">ESTHER</div><div class="t" style="top:390px;font-size:200px">SHOP</div>
-<img class="a sh" src="../../motion/public/esther/4173175.png" style="width:1080px;right:0;bottom:0">
-<svg class="a rib"><use href="#rib"/></svg>
-</div></div><div class="desc"><div class="tm">Passage<span>2,6 à 3,2 s</span></div><h2>Le mètre ruban passe</h2><p>Notre signature : trois rubans de couturière balaient l’écran. Derrière eux, la scène suivante est déjà là.</p><dl><dt>Ce qui bouge</dt><dd>Les rubans filent du bas à gauche vers le haut à droite, en une demi-seconde. Ils reviennent à chaque nouvelle idée.</dd><dt>Son</dt><dd>Un tissu qui file.</dd></dl></div></div>
+<div class="t s" style="top:635px;font-size:112px">Un style de vie</div>
+<div class="cad" style="left:72px;top:852px;width:1026px;height:1086px"><img class="a sh" src="../../motion/public/esther/4173175.png" style="width:990px;right:0;bottom:0"></div>
+</div></div><div class="desc"><div class="tm">Scène 2<span>2,9 à 6,3 s</span></div><h2>Le nom</h2><p>Le nom en énorme. Dans le cadre, un homme qui te tend son grand sac (photo).</p><dl><dt>Voix</dt><dd>« Bienvenue chez Esther Shop, un style de vie. »</dd><dt>Ce qui bouge</dt><dd>Les lettres tombent une à une, le sac vient vers toi, le slogan s’écrit à la main.</dd><dt>La cliente ressent</dt><dd>« Je retiens le nom. »</dd></dl></div></div>
 
 <div class="row"><div class="ph"><div class="frame bg">
-<div class="t" style="top:170px;font-size:200px">ESTHER</div><div class="t" style="top:390px;font-size:200px">SHOP</div>
-<div class="t s" style="top:640px;font-size:112px">Un style de vie</div>
-<img class="a sh" src="../../motion/public/esther/4173175.png" style="width:1080px;right:0;bottom:0">
-<svg class="a"><path d="M250 800C480 775 700 780 850 765" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></svg>
-</div></div><div class="desc"><div class="tm">Scène 2<span>2,9 à 6,3 s</span></div><h2>Le nom</h2><p>Le nom en énorme, et un homme qui te tend son grand sac.</p><dl><dt>Voix</dt><dd>« Bienvenue chez Esther Shop, un style de vie. »</dd><dt>Ce qui bouge</dt><dd>Les lettres tombent une à une avec un écho orange. Le sac vient vers toi. Le slogan s’écrit à la main puis se souligne.</dd><dt>La cliente ressent</dt><dd>« Je retiens le nom. »</dd></dl></div></div>
+<div class="t" style="top:170px;font-size:150px">Pour elle</div><div class="chip">Robe en pagne</div>
+<div class="cad"><img class="p sh" src="../../motion/public/esther/20423009.png" style="height:1320px;left:50%;top:80px"><div class="ia">Vidéo IA 2</div></div>
+</div></div><div class="desc"><div class="tm">Scène 3<span>6,3 à 8,7 s</span></div><h2>La robe en pagne</h2><p>La longue robe, montrée de face puis de dos.</p><dl><dt>Voix</dt><dd>« Pour elle : la robe en pagne et la robe chic. »</dd><dt>Ce qui bouge</dt><dd>Elle fait deux pas, se tourne et regarde par-dessus l’épaule. La caméra se rapproche.</dd><dt>La cliente ressent</dt><dd>« Je me vois dedans. »</dd></dl></div></div>
 </section>
 
 <section class="page">
 <div class="row"><div class="ph"><div class="frame bg">
-<div class="disc" style="background:#FF6B2C"></div>
-<div class="t" style="top:175px;font-size:170px">Pour elle</div><div class="chip" style="left:290px;top:410px">Robes chic</div>
-<img class="p sh" src="../../motion/public/esther/28649427.png" style="height:1280px;left:540px;top:570px;z-index:1">
-</div></div><div class="desc"><div class="tm">Scène 3<span>6,3 à 11,2 s</span></div><h2>Pour elle</h2><p>Trois tenues : la longue robe, la robe chic (ici), la robe en pagne.</p><dl><dt>Voix</dt><dd>« Pour elle : des robes longues, des robes chic, et du beau pagne. »</dd><dt>Ce qui bouge</dt><dd>Toutes les 1,5 seconde, une tenue file à gauche et la suivante arrive. Le rond change de couleur et rebondit, le mot bascule.</dd><dt>La cliente ressent</dt><dd>« Je me vois dedans. »</dd></dl></div></div>
+<div class="t" style="top:170px;font-size:150px">Pour elle</div><div class="chip">Robe chic</div>
+<div class="cad"><img class="p sh" src="../../motion/public/esther/28649427.png" style="height:1320px;left:50%;top:80px"><div class="ia">Vidéo IA 3</div></div>
+</div></div><div class="desc"><div class="tm">Scène 3<span>8,7 à 11,2 s</span></div><h2>La robe chic qui tourne</h2><p>La robe blanche au haut imprimé.</p><dl><dt>Ce qui bouge</dt><dd>La nouvelle vidéo pousse l’ancienne dans le même cadre. Elle tourne, la jupe s’envole, elle rit.</dd><dt>La cliente ressent</dt><dd>L’envie de la porter.</dd></dl></div></div>
 
 <div class="row"><div class="ph"><div class="frame bg">
-<div class="disc" style="background:#fff"></div>
-<div class="t" style="top:175px;font-size:170px">Pour lui</div><div class="chip" style="left:290px;top:410px">Broderies</div>
-<img class="p sh" src="../../motion/public/esther/34974189.png" style="height:1340px;left:540px;top:580px;z-index:1">
-<svg class="a"><path d="M930 620C1040 760 990 940 790 1030M790 1030l85 -5M790 1030l40 -74" fill="none" stroke="#06323D" stroke-width="13" stroke-linecap="round"/></svg>
-</div></div><div class="desc"><div class="tm">Scène 4<span>11,2 à 15,6 s</span></div><h2>Pour lui</h2><p>Costume, grand boubou, puis le boubou brodé (ici).</p><dl><dt>Voix</dt><dd>« Pour lui : le costume, le boubou et la belle broderie. »</dd><dt>Ce qui bouge</dt><dd>Les tenues défilent dans l’autre sens. Une flèche se dessine vers la broderie.</dd><dt>La cliente ressent</dt><dd>La fierté, l’allure.</dd></dl></div></div>
+<div class="t" style="top:170px;font-size:150px">Pour lui</div><div class="chip">Costume</div>
+<div class="cad"><img class="p sh" src="../../motion/public/esther/9512950.png" style="height:1340px;left:50%;top:80px"><div class="ia">Vidéo IA 4</div></div>
+</div></div><div class="desc"><div class="tm">Scène 4<span>11,2 à 13,4 s</span></div><h2>Le costume</h2><p>Costume bleu nuit et cravate rouge.</p><dl><dt>Voix</dt><dd>« Pour lui : le costume et le grand boubou brodé. »</dd><dt>Ce qui bouge</dt><dd>Il avance, boutonne sa veste, ajuste sa manche. La caméra monte des chaussures au visage.</dd><dt>La cliente ressent</dt><dd>L’allure.</dd></dl></div></div>
 </section>
 
 <section class="page">
+<div class="row"><div class="ph"><div class="frame bg">
+<div class="t" style="top:170px;font-size:150px">Pour lui</div><div class="chip">Grand boubou</div>
+<div class="cad"><img class="p sh" src="../../motion/public/esther/34974189.png" style="height:1340px;left:50%;bottom:0"><div class="ia">Vidéo IA 5</div></div>
+<svg class="a"><path d="M1030 900C1070 1070 990 1180 830 1210M830 1210l80 20M830 1210l55 -62" fill="none" stroke="#06323D" stroke-width="13" stroke-linecap="round"/></svg>
+</div></div><div class="desc"><div class="tm">Scène 4<span>13,4 à 15,6 s</span></div><h2>Le grand boubou</h2><p>Boubou pêche brodé d’or, avec son bonnet.</p><dl><dt>Ce qui bouge</dt><dd>Il ouvre les bras, les larges manches se déploient, la caméra s’approche de la broderie. Une flèche se dessine.</dd><dt>La cliente ressent</dt><dd>La fierté.</dd></dl></div></div>
+
 <div class="row"><div class="ph"><div class="frame bg">
 <div class="t" style="top:185px;font-size:132px">Au travail</div><div class="t" style="top:360px;font-size:104px">comme à la fête</div>
-<img class="p sh" src="../../motion/public/esther/9512950.png" style="height:1180px;left:240px;top:640px">
-<img class="p sh" src="../../motion/public/esther/37283126.png" style="height:1180px;left:820px;top:640px">
-<img class="p sh" src="../../motion/public/esther/28649427.png" style="height:1200px;left:535px;top:680px">
-<svg class="a"><path d="M700 355C840 320 1040 360 1045 430C1040 510 790 505 705 470C640 430 700 370 830 360" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><g stroke-width="18" stroke-linecap="round"><path stroke="#FF6B2C" d="M90 560l40 30M990 640l-30 40M160 90l20 45M880 110l-35 38"/><path stroke="#fff" d="M60 760l45 -5M1010 880l-30 -35M520 100l5 45M400 570l-30 32"/></g></svg>
-</div></div><div class="desc"><div class="tm">Scène 5<span>15,6 à 18,1 s</span></div><h2>Pour chaque occasion</h2><p>Les trois ensemble.</p><dl><dt>Voix</dt><dd>« Au travail comme à la fête ! »</dd><dt>Ce qui bouge</dt><dd>Chacun sautille l’un après l’autre, « fête » est entouré à la main, des confettis jaillissent.</dd></dl></div></div>
-
-<div class="row"><div class="ph"><div class="frame bg">
-<div class="t" style="top:240px;font-size:104px">[ TON OFFRE ]</div>
-<div class="a" style="left:140px;top:560px;width:800px;height:800px;background:#fff;border-radius:70px;transform:rotate(-7deg);border:14px dashed #FF6B2C"></div>
-<div class="a" style="left:500px;top:610px;width:80px;height:80px;border-radius:50%;background:#2ED3C6"></div>
-<div class="t" style="top:760px;font-size:80px">à partir de</div><div class="t" style="top:890px;font-size:170px">_ _ _ _</div><div class="t" style="top:1110px;font-size:120px">FCFA</div>
-</div></div><div class="desc"><div class="tm">Option<span>à la place de la scène 5</span></div><h2>Écran prix ou offre</h2><p><b>Seulement si tu nous donnes un prix ou une offre.</b> Sinon cet écran n’existe pas. Rien n’est inventé.</p><dl><dt>Voix</dt><dd>« Et à partir de [prix] francs ! »</dd><dt>Ce qui bouge</dt><dd>Une grosse étiquette tombe et se balance, les chiffres basculent un à un.</dd></dl></div></div>
+<div class="cad" style="left:30px;top:600px;width:1020px;height:1290px"><img class="p sh" src="../../motion/public/esther/9512950.png" style="height:1150px;left:200px;top:80px"><img class="p sh" src="../../motion/public/esther/34974189.png" style="height:1180px;left:770px;bottom:0"><img class="p sh" src="../../motion/public/esther/28649427.png" style="height:1150px;left:470px;top:110px"></div>
+<svg class="a"><path d="M700 355C840 320 1040 360 1045 430C1040 510 790 505 705 470C640 430 700 370 830 360" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><g stroke-width="18" stroke-linecap="round"><path stroke="#FF6B2C" d="M90 500l40 30M160 90l20 45M880 110l-35 38"/><path stroke="#fff" d="M60 560l45 -5M1010 560l-30 -35M520 100l5 45"/></g></svg>
+</div></div><div class="desc"><div class="tm">Scène 5<span>15,6 à 18,1 s</span></div><h2>Pour chaque occasion</h2><p>Le cadre s’élargit et réunit trois tenues (photos).</p><dl><dt>Voix</dt><dd>« Au travail comme à la fête ! »</dd><dt>Ce qui bouge</dt><dd>Chacun sautille l’un après l’autre, « fête » est entouré à la main, des confettis jaillissent.</dd></dl></div></div>
 </section>
 
 <section class="page">
@@ -106,8 +97,9 @@ svg.rib{z-index:5}
 <img class="a sh" src="../../motion/public/esther/4173175.png" style="width:780px;right:0;bottom:0">
 <img class="a sh" src="../../motion/public/esther/16385784.png" style="height:920px;left:10px;top:970px">
 <svg class="a"><use href="#hanger" transform="translate(130 390) rotate(-12)"/><use href="#bag" transform="translate(950 410) rotate(10)"/><use href="#tag" transform="translate(560 1050) rotate(-8)"/></svg>
-</div></div><div class="desc"><div class="tm">Scène 6<span>18,1 à 24,4 s</span></div><h2>L’appel</h2><p>Le numéro en géant, avec les deux clients et leurs sacs.</p><dl><dt>Voix</dt><dd>« Appelez le zéro sept, quarante-huit, soixante et onze, trente-quatre, onze, et passez à la boutique ! »</dd><dt>Ce qui bouge</dt><dd>Les chiffres se posent deux par deux, puis restent nets. Autour, les pastilles tournent, les sacs se balancent, un contour se redessine.</dd><dt>La cliente ressent</dt><dd>« Je sais qui appeler. »</dd></dl></div></div>
+</div></div><div class="desc"><div class="tm">Scène 6<span>18,1 à 24,4 s</span></div><h2>L’appel</h2><p>Le cadre se resserre et devient le bouton du numéro.</p><dl><dt>Voix</dt><dd>« Appelez le zéro sept, quarante-huit, soixante et onze, trente-quatre, onze, et passez à la boutique ! »</dd><dt>Ce qui bouge</dt><dd>Les chiffres se posent deux par deux, puis restent nets. Autour, les pastilles tournent et les sacs se balancent.</dd><dt>La cliente ressent</dt><dd>« Je sais qui appeler. »</dd></dl></div></div>
 
-<div class="end"><h2>Avant de publier</h2><p>Les personnes montrées sont des photos d’illustration. Il faut les remplacer par tes vrais vêtements et tes vrais sacs.</p><p>À nous envoyer ou confirmer :</p><ul><li>ce que tu vends vraiment</li><li>photos de 3 tenues femme et 3 tenues homme, en entier</li><li>un prix ou une offre en FCFA, si tu en as</li><li>le 07 48 71 34 11 est-il sur WhatsApp ? Faut-il aussi le 27 35 97 77 62 ?</li><li>ville et quartier, logo s’il existe</li><li>qui enregistre la voix, et ce que tu ne veux pas voir</li></ul></div>
+<div class="end"><h2>Si une vidéo IA est ratée</h2><p>On la remplace par la photo, avec un zoom lent. Les vidéos IA sont muettes : le son est le nôtre.</p><h2>Avant de publier</h2><p>Vêtements créés par IA : indicatifs. Marquer « contenu IA » sur TikTok. Les photos sont d’illustration.</p><p>À nous envoyer ou confirmer :</p><ul><li>les tenues que tu vends vraiment, avec photos</li><li>un prix ou une offre en FCFA, si tu en as</li><li>le 07 48 71 34 11 est-il sur WhatsApp ? Faut-il aussi le 27 35 97 77 62 ?</li><li>ville et quartier, logo s’il existe</li><li>qui enregistre la voix, et ce que tu ne veux pas voir</li></ul></div>
 </section>
+<!-- L'écran prix ou offre n'est ajouté que si le client donne un prix (voir storyboard.md). -->
 </body></html>
