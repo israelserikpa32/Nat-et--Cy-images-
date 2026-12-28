@@ -177,3 +177,19 @@ Son nom, sa photo, son numéro et les boutons ressortent bien. Le milieu est le 
 
 ### Captures à fournir au tour 2
 f342, f354, f366, f376, f379, f384, f390, f413, f449.
+
+## Tour 2 - Scène 3
+
+**Verdict : OK - Validé**
+
+Jugé sur 9 captures fixes, contre les demandes du Tour 1 et l'Avenant 2. La fluidité réelle et le son ne sont pas vérifiés.
+
+| Point | État | Constat |
+|---|---|---|
+| Bloc du milieu | Corrigé | Quatre lignes en trois groupes, positions conformes au tableau. « Coiffure » une seule fois. « San Pedro » se rattache au nom. |
+| Textes avancés de 6 images | Corrigé | Monogramme et nom presque posés à f342, numéro lisible à f376, tout posé à f384. |
+| Reflet du cadre | Corrigé | Trait lisse, sans marches (f354, f366, f413). |
+| Boutons | Conforme | Frappe lettre par lettre (f376, f379), WHATSAPP enfoncé à 95 % à f413, revenu à f449. |
+| Numéro | Conforme | +225 07 69 34 67 41, exact à f376, f384, f390, f413 et f449. |
+
+Aucune finition demandée. Les trois scènes sont validées sur images fixes. Avant l'envoi, regarder la vidéo entière une fois, avec le son, sur un téléphone.
