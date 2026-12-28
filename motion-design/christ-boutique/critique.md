@@ -109,3 +109,71 @@ Jugé sur 24 captures fixes : la fluidité réelle et le son ne sont pas vérifi
 
 ### Captures à fournir au tour 2
 f187 et f200 pour les baskets. f227, f267 et f307 pour les articles 4 à 6 au plus grand, qui ne sont sur aucune capture.
+
+## Tour 2 - Scène 2
+
+**Verdict : OK**
+
+Jugé sur 8 captures fixes (f107, f147, f187, f200, f227, f240, f267, f307). La fluidité réelle et le son ne sont pas vérifiés.
+
+| Point du Tour 1 | État | Constat |
+|---|---|---|
+| Baskets trouées | Corrigé | Panneau gris rétabli sur les deux chaussures, languettes propres (f187, f200). |
+| Tache blanche de l'ensemble vert | Corrigé | Le fond or passe entre le cintre et le col (f227, f240). |
+| Cintre du pantalon | Corrigé | Tiges métalliques rétablies, la barre ne flotte plus. |
+| Robes trop serrées | Corrigé | Environ 38 px d'air en haut et en bas (f107, f147). |
+
+Articles 3 à 6 au plus grand : aucun ne touche ni ne dépasse le cadre. Aucune finition demandée.
+
+## Tour 1 - Scène 3
+
+**Verdict : À corriger** (un seul point : la disposition des textes de la fiche, qui vient du storyboard)
+
+Jugé sur 12 captures fixes. Non vérifiés, faute de capture : la fluidité, le son, l'arrivée inclinée et la frappe des boutons (f376-f389), l'enfoncement du bouton WHATSAPP (f411-f415).
+
+### Textes contrôlés
+- Numéro lu chiffre par chiffre à f390, f420 et f449 : +225 07 69 34 67 41. Exact.
+- « Christ Boutique », « Mode & Coiffure », « Enfants », « Femmes », « Hommes », « Coiffure », « San Pedro », « Prix sur WhatsApp », « COMMANDER », « WHATSAPP » : sans faute. Aucun prix chiffré.
+
+### Ce que voit le propriétaire à f449
+Son nom, sa photo, son numéro et les boutons ressortent bien. Le milieu est le point faible.
+
+### Défaut à corriger
+
+**1. Le bloc du milieu est tassé et se répète (f390 à f449, image finale).**
+- Problème :
+  - Cinq lignes centrées de taille presque égale (56 à 64 px) s'enchaînent sans groupes : l'œil ne sait pas quoi lire.
+  - « Coiffure » apparaît deux fois à 150 px d'écart, ce qui ressemble à une erreur.
+  - « San Pedro », en gris entre les rayons et le prix, se perd.
+  - « Prix sur WhatsApp » est à environ 21 px de l'icône du numéro, alors que 164 px restent vides sous les boutons.
+- Décision : la proposition de l'animateur est retenue. « San Pedro » passe sous « Mode & Coiffure ». « Coiffure » sort de la liste des rayons, qui tient alors sur une ligne. Le bloc fait quatre lignes au lieu de cinq, en trois groupes : qui et où, quoi, comment commander.
+- Disposition exacte (tout centré à x 540, y = centre des capitales) :
+
+| Élément | y centre | Taille et style | Début - posé |
+|---|---|---|---|
+| « Christ Boutique » | inchangé | 110 px, or | inchangé |
+| « Mode & Coiffure », filets de 120 px | 1112 | 64 px, Inter Medium, #BDBDBD | f348-f360 |
+| « San Pedro » | 1187 | 56 px, Inter Medium, #BDBDBD | f354-f366 |
+| « Enfants · Femmes · Hommes » (une ligne, environ 815 px) | 1290 | 60 px, Inter Medium, #F5F1E6, points or | f362-f374 |
+| « Prix sur WhatsApp » | 1408 | 64 px, Inter Bold, #F5F1E6 | f368-f380 |
+| Icône et numéro | 1532 | inchangés | f374-f386 |
+| Boutons | 1640 à 1760 | inchangés | f376-f390 |
+
+- Écarts obtenus : environ 30 px dans le groupe du haut, 60 à 70 px entre les groupes, 36 px entre le prix et l'icône, 56 px entre l'icône et les boutons. Il reste 160 px sous les boutons, la marge de 150 px est tenue.
+
+### Finitions, par effet décroissant
+1. **Moitié basse vide au début (f330-f348).** Sous le cadre, l'écran reste noir environ 0,6 s. Une fois la nouvelle disposition en place, avancer tous les textes et boutons de 6 images, y compris le monogramme et le nom : tout est posé à f384 et le numéro reste lisible 0,2 s de plus.
+2. **Reflet en marches d'escalier (f360, f410).** Le trait blanc s'épaissit par segments visibles. Le découper en au moins 3 fois plus de segments, ou utiliser un trait d'épaisseur constante avec un dégradé d'opacité.
+
+### Contrôlé sans défaut
+- Cadre qui ondule puis se stabilise à f345, nom posé sur la ligne du bas, comme dans la référence.
+- Changement de photo rogné par le cadre (f393, f396), polo net à f410, baskets réparées.
+- Marges : 60 px sur les côtés, 160 px en haut, 170 px en bas.
+- Lueur du numéro visible à f420, encore légère à f449.
+
+### À valider par le chef de projet
+- « Coiffure » retiré de la liste des rayons : c'est un écart avec la décision du 28/12 dans brief.md. Le mot reste affiché dans « Mode & Coiffure ».
+- Téléphone fixe 01 43 99 93 76 : absent de la fiche, alors que brief.md le demande en petit. Avis du critique : ne pas l'ajouter à l'image, le mettre dans la légende de la publication.
+
+### Captures à fournir au tour 2
+f342, f354, f366, f376, f379, f384, f390, f413, f449.

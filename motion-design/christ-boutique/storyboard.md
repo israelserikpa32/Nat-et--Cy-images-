@@ -125,3 +125,8 @@ Storyboard prêt à valider.
 - Les 7 corrections du Tour 1 de critique.md sont acceptées avec leurs valeurs, y compris celles qui modifient le storyboard (timings de sortie du nom et du cadre, arcs, dépassement 104 %, dégradé du négatif, halo #2B2305).
 - La robe rose entre dans le cadre par le bas dès f84 (flou vertical), comme le premier article de la référence ; elle est donc en place au début de la scène 2, puis grandit et revient à sa taille.
 - « Mode & Coiffure » est lisible à partir de f39.
+
+## Avenant 2 (chef de projet, après critique Tour 1 - Scène 3) : prime sur le tableau
+- Disposition et timings de la fiche : tableau du « Tour 1 - Scène 3 » de critique.md, textes et boutons avancés de 6 images. Rayons sur une ligne : « Enfants · Femmes · Hommes » (« Coiffure » reste dans « Mode & Coiffure »).
+- Reflet du cadre : épaisseur constante, dégradé d'opacité lisse.
+- Le téléphone fixe n'est pas affiché ; il ira dans la légende de la publication.

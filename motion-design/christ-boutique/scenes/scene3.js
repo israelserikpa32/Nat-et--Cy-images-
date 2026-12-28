@@ -23,12 +23,12 @@ const scene3 = (() => {
   function ligne(ctx, texte, y, graisse, taille, couleur) {
     police(ctx, graisse, taille); ctx.fillStyle = couleur; ctx.textAlign = 'center'; ctx.fillText(texte, 540, milieu(y, taille));
   }
-  // « A · B » : mots blanc chaud, point median or.
-  function rayons(ctx, a, b, y) {
-    police(ctx, 500, 56); ctx.textAlign = 'left';
-    const morceaux = [[a, col.blanc], [' · ', col.or], [b, col.blanc]], l = morceaux.map(m => ctx.measureText(m[0]).width);
+  // « A · B · C » : mots blanc chaud, points medians or.
+  function rayons(ctx, mots, y, taille) {
+    police(ctx, 500, taille); ctx.textAlign = 'left';
+    const morceaux = mots.flatMap((m, i) => i ? [[' · ', col.or], [m, col.blanc]] : [[m, col.blanc]]), l = morceaux.map(m => ctx.measureText(m[0]).width);
     let x = 540 - l.reduce((p, q) => p + q) / 2;
-    morceaux.forEach(([t, c], i) => { ctx.fillStyle = c; ctx.fillText(t, x, milieu(y, 56)); x += l[i]; });
+    morceaux.forEach(([t, c], i) => { ctx.fillStyle = c; ctx.fillText(t, x, milieu(y, taille)); x += l[i]; });
   }
 
   // --- Cadre : trait or + reflet blanc chaud qui court, ouvert en bas pour laisser passer le nom ---
@@ -36,14 +36,20 @@ const scene3 = (() => {
     const x = C.calque('s3cadre'), n = pts.length;
     x.lineJoin = 'round'; x.strokeStyle = 'rgba(242,183,5,.72)'; x.lineWidth = 4; C.chemin(x, pts); x.stroke();
     // Reflet : un tour en 60 images ; il part de derriere le nom et y revient.
-    const tour = (f - 330) / 60, tete = eInOut(tour % 1) * n, L = Math.round(n * .2);
-    const r = C.calque('s3reflet'); r.strokeStyle = col.blanc; r.lineCap = 'butt';
-    for (let i = 0; i < L; i += 3) {
-      const k = Math.sin(Math.PI * i / L) ** 1.5, p = j => pts[((Math.floor(tete) - L / 2 + j | 0) % n + n) % n];
-      r.globalAlpha = k; r.lineWidth = 3 + 5 * k; r.beginPath(); r.moveTo(...p(i)); for (let j = 1; j <= 3; j++) r.lineTo(...p(i + j)); r.stroke();
+    // Epaisseur constante ; l'opacite suit un degrade conique continu, cale sur le contour : aucun segment visible.
+    const tete = eInOut(((f - 330) / 60) % 1) * n, L = n * .2, cx = 540, cy = 575;
+    const angle = j => {
+      const q = ((tete - L / 2 + j) % n + n) % n, i = Math.floor(q), t = q - i, [xa, ya] = pts[i], [xb, yb] = pts[(i + 1) % n];
+      return Math.atan2(ya + (yb - ya) * t - cy, xa + (xb - xa) * t - cx);
+    };
+    const r = C.calque('s3reflet'), a0 = angle(0), gr = r.createConicGradient(a0, cx, cy), PAS = 48;
+    for (let i = 0; i <= PAS; i++) {
+      const e = ((angle(L * i / PAS) - a0) / (2 * Math.PI) + 1) % 1;
+      gr.addColorStop(i ? e : 0, `rgba(245,241,230,${Math.sin(Math.PI * i / PAS) ** 1.5})`);
     }
-    r.globalAlpha = 1;
-    const o = anim(f, 340, 352, eOut) * (demiNom + 26);
+    gr.addColorStop(1, 'rgba(245,241,230,0)');
+    r.strokeStyle = gr; r.lineWidth = 6; r.lineJoin = 'round'; C.chemin(r, pts); r.stroke();
+    const o = anim(f, 334, 346, eOut) * (demiNom + 26);
     if (o > 0) for (const c of [x, r]) {
       const g = c.createLinearGradient(540 - o - 30, 0, 540 + o + 30, 0), b = 30 / (2 * o + 60);
       g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(b, '#000'); g.addColorStop(1 - b, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
@@ -85,15 +91,15 @@ const scene3 = (() => {
     const c = C.calque('s3num');
     police(c, 700, tailleNumero); c.textAlign = 'left'; c.fillStyle = col.blanc;
     const l = ICONE + ECART + c.measureText(NUMERO).width, x = 540 - l / 2;
-    c.fillText(NUMERO, x + ICONE + ECART, milieu(1540, tailleNumero));
+    c.fillText(NUMERO, x + ICONE + ECART, milieu(1532, tailleNumero));
     C.lueur(ctx, c, cles(f, [[410, 0], [416, 1], [425, .45]]), 9, 30);
-    icone(c, x + ICONE / 2, 1540, ICONE); C.poser(ctx, c);
+    icone(c, x + ICONE / 2, 1532, ICONE); C.poser(ctx, c);
   }
 
   function bouton(ctx, f, x0, texte, fond, encre, frappe, ech) {
-    const a = anim(f, 376, 386, eOut); if (a <= 0) return;
-    const c = C.calque('s3bouton'), pli = 1 - anim(f, 376, 386, eOutDoux); // l'inclinaison se redresse plus lentement que le fondu
-    c.translate(x0 + 230, 1690 + 40 * (1 - a)); c.transform(1, 0, -Math.tan(12 * Math.PI / 180) * pli, 1, 0, 0); c.scale(ech, ech);
+    const a = anim(f, 370, 380, eOut); if (a <= 0) return;
+    const c = C.calque('s3bouton'), pli = 1 - anim(f, 370, 380, eOutDoux); // l'inclinaison se redresse plus lentement que le fondu
+    c.translate(x0 + 230, 1700 + 40 * (1 - a)); c.transform(1, 0, -Math.tan(12 * Math.PI / 180) * pli, 1, 0, 0); c.scale(ech, ech);
     c.fillStyle = fond; c.beginPath(); c.roundRect(-230, -60, 460, 120, 30); c.fill();
     ctx.save(); ctx.globalAlpha = a; C.lueur(ctx, c, .4, 8, 26, fond);
     // Le mot se tape a sa place definitive, une lettre par image.
@@ -109,23 +115,23 @@ const scene3 = (() => {
     const pts = C.contour(CADRE, 48, { a: 24 * A, ph: 1 + (1 - A) * 3, coins: [[-22, 46], [18, -40], [-34, 30], [40, -26]].map(p => p.map(v => v * A)) });
     photo(ctx, f, pts); cadre(ctx, f, pts);
 
-    pose(ctx, f, 336, () => C.monogramme(ctx, 172, 272, 140, ctx.globalAlpha));
-    pose(ctx, f, 340, () => {
+    pose(ctx, f, 330, () => C.monogramme(ctx, 172, 272, 140, ctx.globalAlpha));
+    pose(ctx, f, 334, () => {
       const c = C.calque('s3nom'); c.font = '110px Lobster'; c.textAlign = 'center'; c.fillStyle = col.or; c.fillText('Christ Boutique', 540, 1022);
       C.lueur(ctx, c, .9, 10, 28); C.poser(ctx, c);
     });
-    pose(ctx, f, 348, () => {
-      ligne(ctx, 'Mode & Coiffure', 1097, 500, 64, col.gris);
-      const d = ctx.measureText('Mode & Coiffure').width / 2 + 32, l = 120 * anim(f, 348, 360, eOut);
-      ctx.fillStyle = col.or; ctx.fillRect(540 - d - l, 1096, l, 2); ctx.fillRect(540 + d, 1096, l, 2);
+    pose(ctx, f, 342, () => {
+      ligne(ctx, 'Mode & Coiffure', 1112, 500, 64, col.gris);
+      const d = ctx.measureText('Mode & Coiffure').width / 2 + 32, l = 120 * anim(f, 342, 354, eOut);
+      ctx.fillStyle = col.or; ctx.fillRect(540 - d - l, 1111, l, 2); ctx.fillRect(540 + d, 1111, l, 2);
     });
-    pose(ctx, f, 356, () => { rayons(ctx, 'Enfants', 'Femmes', 1180); rayons(ctx, 'Hommes', 'Coiffure', 1248); });
-    pose(ctx, f, 362, () => ligne(ctx, 'San Pedro', 1332, 500, 56, col.gris));
-    pose(ctx, f, 368, () => ligne(ctx, 'Prix sur WhatsApp', 1430, 700, 64, col.blanc));
-    pose(ctx, f, 374, () => numero(ctx, f));
+    pose(ctx, f, 348, () => ligne(ctx, 'San Pedro', 1187, 500, 56, col.gris));
+    pose(ctx, f, 356, () => rayons(ctx, ['Enfants', 'Femmes', 'Hommes'], 1290, 60));
+    pose(ctx, f, 362, () => ligne(ctx, 'Prix sur WhatsApp', 1408, 700, 64, col.blanc));
+    pose(ctx, f, 368, () => numero(ctx, f));
     const appui = f < 413 ? anim(f, 410, 413, eInOut) : 1 - anim(f, 413, 416, eInOut);
-    bouton(ctx, f, 60, 'COMMANDER', col.or, col.fond, 380, 1);
-    bouton(ctx, f, 560, 'WHATSAPP', col.vert, col.blanc, 381, 1 - .05 * appui);
+    bouton(ctx, f, 60, 'COMMANDER', col.or, col.fond, 374, 1);
+    bouton(ctx, f, 560, 'WHATSAPP', col.vert, col.blanc, 375, 1 - .05 * appui);
   }
   return { preparer, dessiner };
 })();
