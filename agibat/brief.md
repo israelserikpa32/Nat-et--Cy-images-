@@ -1,0 +1,19 @@
+# Brief — AGIBAT Sarl
+- Client et activité : AGIBAT - Sarl, « Agence de gestion immobilière, de bâtiment et travaux publics ».
+- Services (texte exact de la bâche, `source/facade.jpg`) :
+  - Gérance de maisons et résidences
+  - Suivi de dossiers et de biens fonciers
+  - Achats, ventes, location de biens immobiliers
+  - Réhabilitation, aménagement et construction
+  - Divers
+- Prix : aucun fourni. N'en afficher aucun.
+- Contacts : +225 01 61 95 85 14 / +225 05 84 40 38 11 ; agibatsarl20@gmail.com ; Facebook « résidences Agibat ».
+- Ville / adresse : non fournie. N'en afficher aucune. Numéro WhatsApp : non précisé, écrire « Appelez » sans logo WhatsApp.
+- Cible (hypothèse) : propriétaires de maisons (y compris ceux qui vivent loin ou à l'étranger), acheteurs de terrain, locataires, personnes qui veulent construire ou rénover.
+- Diffusion : TikTok, statut WhatsApp, Facebook. Une seule vidéo, 1080×1920.
+- Durée : 30 à 35 s (hypothèse, la référence dure 29 s et sa fin est coupée : la nôtre doit avoir une fin complète, contacts immobiles 4 s au moins).
+- Style demandé : la vidéo `source/reference_style.mp4` (pub immobilière « Brands Tailer », Inde). Principes vus : aplats pleins (rouge-orangé, bleu roi, blanc), grandes courbes qui balaient, photos détourées, très gros mots qui zooment et servent de transition, mot clé énorme avec petits mots autour, texte incliné suivant une courbe, mur de vignettes en perspective, photo en carte qui s'agrandit plein écran, logo fixe en haut à gauche, carte finale en blocs (logo, phrase, bouton, contacts). Reprendre les principes, pas les images ni les textes.
+- Logo : pas de fichier. `source/logo_recadre.png` est recadré de la bâche (flou) : le redessiner proprement en SVG (trois maisons, arc, « AGIBAT - Sarl »).
+- Couleurs de la bâche : bleu marine du texte, bleu ciel, rouge-bordeaux des toits.
+- Voix off : discours de pub captivant, naturel, comme une personne qui parle. Demandé explicitement : script complet de la voix off.
+- Images disponibles (illustration Pexels, à signaler) : `source/detoure/` (homme_souriant, homme_costume, cles, megaphone, en PNG transparent), `source/photos/` (villa_moderne, villa_jardin, immeuble, chantier_ouvriers, echafaudage). Ces bâtiments ne sont pas des réalisations d'AGIBAT : ne jamais le laisser croire.
