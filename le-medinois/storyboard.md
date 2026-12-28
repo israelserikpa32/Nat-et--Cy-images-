@@ -1,4 +1,4 @@
-# Storyboard V3 (15 s, voix off) — en attente de validation de Christ
+# Storyboard V3 (15 s, voix off) — validé par Christ, script compris
 Planches : storyboard-1.jpg, storyboard-2.jpg
 
 Message : « Le Medinois meuble votre maison. » Action : appeler, écrire sur WhatsApp ou passer à la boutique.
@@ -13,4 +13,4 @@ Format 9:16, 1080x1920, 30 images/s. Couleurs : #FDF0E3, #941028, #966846, #F078
 | 5 | 8–11 | photo de la façade, zoom lent | enseigne | À San-Pédro, au quartier Lac. |
 | 6 | 11–15 | appel à l'action | 05 07 69 88 44, WhatsApp, Quartier Lac, San-Pédro | Appelez-nous ou écrivez sur WhatsApp. Le Medinois ! |
 
-Voix : ElevenLabs, français, musique baissée sous la voix. Démo : visuels IA « visuels d'illustration » (à valider), filigrane « Démo · Christ Serikpa » (à valider).
+Voix : ElevenLabs, français, musique baissée sous la voix. Démo : visuels IA « visuels d'illustration » (retenu), filigrane « Démo · Christ Serikpa » (retenu).
