@@ -1,0 +1,25 @@
+{
+  "fps": 30,
+  "duration": 24.4,
+  "beat": 0.4878,
+  "scenes": [0, 2.927, 6.341, 11.22, 15.61, 18.05],
+  "ribbon": {"before": 0.3, "after": 0.3},
+  "s1": {
+    "wave": 0, "waveStep": 0.045, "waveDur": 0.42,
+    "chip": 0.4878,
+    "loop": 0.9756, "loopDur": 0.42,
+    "icons": [1.4634, 1.7073, 1.9512],
+    "wave2": 2.0
+  },
+  "s2": {
+    "name": 2.8, "nameStep": 0.048,
+    "bagPeak": 4.02, "say": 4.1,
+    "slogan": 4.39, "sloganDur": 0.71,
+    "line": 5.36, "lineDur": 0.2, "wave": 5.72
+  },
+  "s3": {
+    "name": 6.16, "nameStep": 0.04, "chip": 6.62,
+    "looks": [6.341, 7.805, 9.268], "robe": 7.0, "heel": 8.29, "pagne": 9.756, "push": 10.1, "tilt": 10.73, "wave": 10.3
+  },
+  "s4": {"name": 11.04, "nameStep": 0.04, "chip": 11.5, "looks": [11.22, 12.683, 14.146]}
+}
