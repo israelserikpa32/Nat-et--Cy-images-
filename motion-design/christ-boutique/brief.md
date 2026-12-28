@@ -1,9 +1,9 @@
 # Brief
-- Client et activité : Christ Boutique, Bouaké. Mode & Coiffure (rayons enfants, femmes, hommes, coiffure).
+- Client et activité : Christ Boutique, San Pedro (et non Bouaké). Mode & Coiffure (rayons enfants, femmes, hommes, coiffure).
 - Produit ou offre mis en avant : À CONFIRMER (collection, promo ou présentation de la boutique). Démo de prospection pour l'instant.
 - Prix (FCFA) et conditions : À CONFIRMER. Les prix du storyboard sont des exemples « 00 000 FCFA ».
 - Contact affiché (WhatsApp, lieu) : WhatsApp +225 07 69 34 67 41 · Tél 01 43 99 93 76 · quartier/adresse à confirmer.
-- Cible (qui achète) : familles et jeunes de Bouaké, mode femme, homme, enfant.
+- Cible (qui achète) : familles et jeunes de San Pedro, mode femme, homme, enfant.
 - Où la vidéo sera diffusée : statut WhatsApp / TikTok / Facebook (vertical 9:16)
 - Durée : 15 s (storyboard v4, arrêt à la fiche finale)
 - Couleurs et polices du client : enseigne or/jaune sur noir avec accents verts ; monogramme « cb » dans un cercle. Style visuel de la vidéo ajoutée comme référence (voir references.md).

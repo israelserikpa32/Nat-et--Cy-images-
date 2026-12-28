@@ -4,7 +4,7 @@
 1. Photos : le client veut de vraies photos libres de droits (Pexels) dans les cartes du carrousel et la fiche. Elles ne sont pas fournies. Merci de donner 4 photos verticales, une par rayon (enfants, femmes, hommes, coiffure), et 1 photo pour la fiche, avec leur source et licence. Sans elles, le repli est les pictogrammes dorés dessinés en code. ATTENTION : le brief interdit encore « aucune photo » (ligne Contraintes déjà décidées) ; à mettre à jour dans le brief. La photo de la devanture reste interdite.
 2. Offre mise en avant : collection, promo ou simple présentation ? Cette démo présente la boutique, sans offre.
 3. Prix en FCFA : aucun prix inventé. L'écran affiche « Prix sur WhatsApp ». Donnez les vrais prix pour les remplacer.
-4. Adresse ou quartier à Bouaké : non fourni, rien n'affiché.
+4. Adresse ou quartier à San Pedro : non fourni, rien n'affiché.
 5. Fichier du logo (monogramme « cb ») : non fourni. Redessiné en code, à remplacer par le fichier officiel.
 6. Couleurs exactes de l'enseigne : or #F2B705, vert #1E8E4A, gris #BDBDBD viennent du brief. À valider sur l'enseigne.
 7. Ce que le client ne veut surtout pas : non rempli. Les interdits ci-dessous sont des interdits de base.
@@ -16,7 +16,7 @@
 - Beige, blanc et bleu nuit de la référence remplacés par du noir. On garde la mécanique : carrousel à cadre arrondi et flèches, flou de glissement, fiche lumineuse à 2 boutons.
 
 ## 1. Message et action
-- Message en une phrase : Christ Boutique à Bouaké, c'est la mode enfants, femmes, hommes et la coiffure au même endroit.
+- Message en une phrase : Christ Boutique à San Pedro, c'est la mode enfants, femmes, hommes et la coiffure au même endroit.
 - Action attendue : écrire sur WhatsApp au +225 07 69 34 67 41 pour connaître les prix et commander.
 
 ## 2. Format, durée, son
