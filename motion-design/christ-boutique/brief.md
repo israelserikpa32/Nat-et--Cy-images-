@@ -21,3 +21,6 @@ Source : l'enseigne lumineuse de la boutique.
 - Le fond beige papier, le fond blanc et le bleu nuit de la vidéo de référence sont REMPLACÉS par du noir. De la référence on garde seulement la mécanique : carrousel avec cadre arrondi et flèches, flou de glissement, fiche produit lumineuse avec 2 boutons, barre de recherche finale.
 - Contacts toujours affichés comme sur l'enseigne : WhatsApp +225 07 69 34 67 41 (icône WhatsApp vert), tél 01 43 99 93 76 en petit.
 - Aucune photo de l'enseigne n'est utilisée : le style est redessiné en code.
+
+## Musique et licence
+- Le client souhaite la musique de la vidéo de référence (créateur TikTok tiers). Cette musique n'a pas de licence connue pour une pub commerciale. Elle ne peut servir que dans une version de démonstration privée, jamais dans la vidéo livrée au client. Pour la version livrée : piste libre de droits au même caractère (ambiance, niveau stable, un impact net sur la fiche finale).
