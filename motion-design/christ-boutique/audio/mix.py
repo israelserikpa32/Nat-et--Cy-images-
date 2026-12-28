@@ -30,6 +30,6 @@ def impact():
     return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-s*3.2)+0.35*rng.standard_normal(N)*np.exp(-s*38)
 for k in range(1,6): add(whoosh(),3+k*4/3-0.2,0.55)
 add(whoosh(.4),2.65,0.5); add(whoosh(.5),10.5,0.6); add(impact(),11.0,0.6)
-s=np.arange(int(.05*SR))/SR; add(np.sin(2*np.pi*1900*s)*np.exp(-s*120),14.0,0.25)
+s=np.arange(int(.05*SR))/SR; add(np.sin(2*np.pi*1900*s)*np.exp(-s*120),13.75,0.25)
 out=np.tanh(out); out*=0.89/np.abs(out).max()
 o=wave.open(sys.argv[2],"wb"); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((out*32767).astype(np.int16).tobytes())

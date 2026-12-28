@@ -194,19 +194,22 @@ const C = (() => {
 
   // Nettoie le detourage : l'interieur, un peu translucide par endroits, est rendu opaque (copies empilees),
   // puis le lisere clair du bord est retire par erosion d'environ 2 px (intersection de copies decalees).
-  function affiner(i) {
+  // fins : zones [x, y, l, h] de details plus fins que l'erosion (tiges du cintre), reprises telles quelles.
+  const fins = { 'homme-ensemble-vert': [[386, 84, 20, 40], [608, 84, 20, 40], [400, 108, 216, 12]] };
+  function affiner(i, zones = []) {
     const toile = () => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; return c.getContext('2d'); };
     const plein = toile(), x = toile(), r = Math.max(1, i.width / 270);
     for (let k = 0; k < 4; k++) plein.drawImage(i, 0, 0);
     x.drawImage(plein.canvas, 0, 0); x.globalCompositeOperation = 'destination-in';
     for (let k = 0; k < 8; k++) x.drawImage(plein.canvas, r * Math.cos(k * Math.PI / 4), r * Math.sin(k * Math.PI / 4));
+    x.globalCompositeOperation = 'source-over'; for (const [a, b, l, h] of zones) x.drawImage(i, a, b, l, h, a, b, l, h);
     return x.canvas;
   }
 
   async function charger() {
     const polices = ['100px Lobster', '500 60px InterCB', '700 60px InterCB'];
     for (const p of polices) if (!(await document.fonts.load(p, 'Aé&')).length) throw new Error('Police absente : ' + p);
-    await Promise.all(noms.map(async n => { const i = new Image(); i.src = `../articles/${n}.png`; await i.decode(); img[n] = affiner(i); }));
+    await Promise.all(noms.map(async n => { const i = new Image(); i.src = `../articles/${n}.png`; await i.decode(); img[n] = affiner(i, fins[n]); }));
   }
   return { W, H, col, noms, img, bezier, eOut, eIn, eInOut, eOutDoux, eInDoux, anim, cles, borne, bruit, calque, raz, poser, teinter, tordre, accumuler, flouDir, lueur, contour, chemin, dessinerCadre, fleche, flecheNue, CADRE, rogner, haloCadre, article, arriveeCarrousel, monogramme, charger };
 })();

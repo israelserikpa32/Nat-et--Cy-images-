@@ -82,3 +82,30 @@ Jugé sur 13 captures fixes. Non vérifiés : la fluidité réelle, le son, les 
 
 ### Question pour le chef de projet
 L'étiquette d'une autre marque se lit dans le col de la robe (f89, vers x 540, y 528). La garder ou l'effacer ? À trancher avant la scène 2.
+
+## Tour 1 - Scène 2
+
+**Verdict : À corriger** (un seul défaut bloquant, dans une photo ; l'animation n'est pas à refaire)
+
+Jugé sur 24 captures fixes : la fluidité réelle et le son ne sont pas vérifiés. Les écarts acceptés par le chef de projet et la basse résolution de la robe bordeaux ne sont pas comptés.
+
+### Défaut à corriger
+
+**1. Les baskets sont trouées (f200, article 3, homme-polo-jean).**
+- Problème : le détourage a effacé tout un panneau au milieu des deux chaussures, entre le dessin et le talon. Le fond or passe à travers (vers x 490-550, y 1050-1110 et y 1240-1300). Les chaussures paraissent cassées. Le trou est bien dans articles/homme-polo-jean.png (vers x 285-350, y 545-610 et y 705-770). L'article reste 40 images à l'écran et revient en scène 3 de f392 à f449.
+- Correction : dans le PNG, rendre ces deux zones opaques en reprenant les pixels de la photo d'origine. Vérifier aussi le bord des languettes, effiloché juste à gauche du trou. Ne pas dessiner de matière inventée si la photo d'origine est disponible.
+
+### Finitions, à faire avec la scène 3
+1. **Ensemble vert, reste de fond blanc (f240).** Une tache blanche est restée entre le cintre et le col (x 365-430, y 512-542), plus un petit résidu gris à l'entrejambe (x 685-693, y 903-935). Rendre ces zones transparentes dans le PNG.
+2. **Ensemble vert, cintre du pantalon (f240).** La barre de bois flotte au-dessus des pinces, sans attache (vide de y 510 à y 522). Rétablir les deux tiges métalliques, encore présentes en partie dans le PNG, ou effacer la barre et les pinces.
+3. **Vêtements serrés contre le cadre au plus grand (f107, f147).** Il ne reste qu'environ 20 px en haut et en bas. Limiter le grossissement à 114 % pour les deux robes, soit environ 38 px d'air. Garder 118 % pour les autres articles.
+
+### Contrôlé sans défaut
+- Textes « FEMMES » et « HOMMES » : orthographe, police, taille et position correctes. Pagination juste sur les 6 articles.
+- Glissements : tout est rogné par le cadre, le mot fantôme ne bouge pas, le cadre ondule, les flèches se grisent et la droite se presse, comme dans la référence.
+- Bascule : cadre et vêtement se courbent, flèches éjectées (f324), puis 3 images de glitch or et blanc chaud (f327-f329), sans rouge ni cyan.
+- Coupes des photos de l'ensemble vert et de la veste marron : elles ne se remarquent pas.
+- Robe rose : le résidu sous l'ourlet et le liseré du col signalés au tour précédent ont disparu (f107).
+
+### Captures à fournir au tour 2
+f187 et f200 pour les baskets. f227, f267 et f307 pour les articles 4 à 6 au plus grand, qui ne sont sur aucune capture.

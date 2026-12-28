@@ -16,7 +16,8 @@ const scene2 = (() => {
     }
   }
 
-  const echelle = n => n < 17 ? anim(n, 9, 17, eOutDoux, 1, 1.18) : anim(n, 17, 26, eInOut, 1.18, 1);
+  // Grossissement : 114 % pour les deux robes (plus hautes), 118 % pour les autres.
+  const echelle = (n, i) => { const m = i < 2 ? 1.14 : 1.18; return n < 17 ? anim(n, 9, 17, eOutDoux, 1, m) : anim(n, 17, 26, eInOut, m, 1); };
   const vitesse = p => Math.sin(Math.PI * p);
 
   // Interieur du cadre + cadre + pagination. Sans les fleches, qui partent a part pendant la bascule.
@@ -34,7 +35,7 @@ const scene2 = (() => {
       C.article(ctx, C.noms[i], pts, { dx: PAS * (1 - p), fx: 200 * v });
     } else {
       const monte = i === 0 ? 1 - anim(f, 84, 93, eOutDoux) : 0;
-      C.article(ctx, C.noms[i], pts, { ech: echelle(n), dy: 500 * monte, fy: 70 * monte });
+      C.article(ctx, C.noms[i], pts, { ech: echelle(n, i), dy: 500 * monte, fy: 70 * monte });
     }
     C.dessinerCadre(ctx, pts);
 
