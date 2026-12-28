@@ -124,3 +124,9 @@ Le numéro 05 07 69 88 44 est exact, entier et très lisible. Les textes sont bi
 
 1. **scene-06-debut.png, planche à 0,00 et 0,20 s : un écran presque vide casse l'enchaînement.** Le raccord avec la scène 5 est sans saut, mais le bandeau sans nom et le fond crème nu durent environ 0,2 à 0,3 s en comptant la fin de la scène 5.
    Correction : avancer toutes les entrées de 0,2 s. À t = 0, « LE MEDINOIS » est déjà affiché, « Appelez ou écrivez » arrive et le canapé est déjà visible en bas. La fin reste inchangée, la scène se termine toujours à 15 s.
+
+## Scène 6 — tour 2
+
+Scène 6 : **OK**
+
+L'enchaînement avec la scène 5 ne laisse plus d'écran vide. Le numéro 05 07 69 88 44 est exact et lisible. Aucun défaut bloquant.
