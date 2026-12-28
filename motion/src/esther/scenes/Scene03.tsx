@@ -29,7 +29,7 @@ const LOOKS: Look[] = [
     front: <Burst x={375} y={300} at={S.robe - 0.02} r={62} n={7} a0={-75} a1={60} len={34} w={9} colors={[C.hot, C.ink]} />,
   },
   {
-    img: '28649427-net.png', w: 631, h: 1337, height: 1350, top: 542, x: 560, word: 'Robes chic', chip: 500, disc: C.hot,
+    img: '28649427-net.png', snap: true, w: 631, h: 1337, height: 1350, top: 542, x: 560, word: 'Robes chic', chip: 500, disc: C.hot,
     // La jupe s'ouvre et se referme ; elle s'envole un peu plus à l'appui du talon.
     warp: (t, y) => {
       const k = bump(y, 420, 800, 985), kick = t > S.heel - 0.1 ? Math.exp(-3.2 * Math.max(0, t - S.heel)) : 0;
@@ -44,19 +44,19 @@ const LOOKS: Look[] = [
     ),
     back: (
       <>
-        <HandStroke d="M-20 830C-55 800 -62 760 -44 715" from={S.heel + 0.04} dur={0.25} w={13} />
-        <HandStroke d="M648 800C684 765 690 715 664 668" from={S.heel + 0.1} dur={0.25} w={13} />
+        <HandStroke d="M-20 830C-55 800 -62 760 -44 715" from={S.heel + 0.02} dur={0.2} w={13} />
+        <HandStroke d="M648 800C684 765 690 715 664 668" from={S.heel + 0.06} dur={0.2} w={13} />
       </>
     ),
   },
   {
-    img: '15957898-net.png', w: 642, h: 1455, height: 1580, top: 545, x: 540, word: 'En pagne', chip: 470, disc: C.ink, push: {at: S.push, dur: 0.3, to: 1.1, tilt: S.tilt, deg: 2},
+    img: '15957898-net.png', snap: true, w: 642, h: 1455, height: 1580, top: 545, x: 540, word: 'En pagne', chip: 470, disc: C.ink, push: {at: S.push, dur: 0.3, to: 1.1, tilt: S.tilt, deg: 2},
     // Les manches larges respirent.
     warp: (t, y) => ({sx: 1 + 0.03 * bump(y, 470, 780, 1150) * (1 + Math.sin((t / (2 * B)) * Math.PI * 2))}),
     back: (
       <>
-        <HandStroke d="M95 395C20 460 -30 560 -40 690C-46 760 -20 800 10 770" from={S.pagne} dur={0.34} w={14} color={C.hot} />
-        <HandStroke d="M545 395C625 470 672 570 684 690C690 770 660 850 610 880" from={S.pagne + 0.16} dur={0.34} w={14} color={C.hot} />
+        <HandStroke d="M95 395C20 460 -30 560 -40 690C-46 760 -20 800 10 770" from={S.pagne} dur={0.28} w={14} color={C.hot} />
+        <HandStroke d="M545 395C625 470 672 570 684 690C690 770 660 850 610 880" from={S.pagne + 0.08} dur={0.28} w={14} color={C.hot} />
       </>
     ),
   },

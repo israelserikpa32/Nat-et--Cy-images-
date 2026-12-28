@@ -6,9 +6,9 @@ import {C, mix, useT} from './lib';
 const rnd = (n: number) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 export type Scrap = {x: number; y: number; vx: number; vy: number; k: number; s: number};
 const DRAG = 2.4;
-export const at = (p: Scrap, u: number) => {
+export const at = (p: Scrap, u: number, g = 1050) => {
   const e = (1 - Math.exp(-DRAG * u)) / DRAG;
-  return {x: p.x + p.vx * e + 22 * Math.sin(u * 5 + p.k) - 22 * Math.sin(p.k), y: p.y + p.vy * e + 1050 * (u / DRAG - e / DRAG)};
+  return {x: p.x + p.vx * e + 22 * Math.sin(u * 5 + p.k) - 22 * Math.sin(p.k), y: p.y + p.vy * e + g * (u / DRAG - e / DRAG)};
 };
 /** `n` confettis lancés d'un point, dans un éventail d'angles (degrés). */
 export const launch = (n: number, x: number, y: number, dx: number, a0: number, a1: number, v: number, seed: number, ok: (p: Scrap) => boolean = () => true) => {
@@ -20,13 +20,13 @@ export const launch = (n: number, x: number, y: number, dx: number, a0: number, 
   }
   return out;
 };
-export const Scraps: React.FC<{pieces: Scrap[]; hit: number}> = ({pieces, hit}) => {
+export const Scraps: React.FC<{pieces: Scrap[]; hit: number; g?: number}> = ({pieces, hit, g}) => {
   const t = useT(), u = t - hit;
   if (u <= 0) return null;
   return (
     <g>
       {pieces.map((p, i) => {
-        const r = (j: number) => rnd(p.k * 3 + j), q = at(p, u), c = i % 2 ? C.white : C.hot, ink = c === C.white ? C.hot : C.white, s = p.s * Math.min(1, u / 0.09);
+        const r = (j: number) => rnd(p.k * 3 + j), q = at(p, u, g), c = i % 2 ? C.white : C.hot, ink = c === C.white ? C.hot : C.white, s = p.s * Math.min(1, u / 0.09);
         const rot = 360 * r(3) + (r(4) - 0.5) * 620 * u, flip = 0.35 + 0.65 * Math.abs(Math.cos(u * (4 + 3 * r(5)) + i));
         return (
           <g key={i} transform={`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)} ${(s * flip).toFixed(3)})`}>

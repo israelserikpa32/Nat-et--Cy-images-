@@ -35,7 +35,7 @@ const LOOKS: Look[] = [
   },
   {
     // Le tissu respire autour de la canne, qui reste droite ; la canne frappe le sol, puis avancée.
-    img: '37283126-net.png', w: 635, h: 1441, height: 1268, top: 572, x: 540, word: 'Boubous', chip: 450, disc: C.hot, push: {at: S.push2, dur: 0.3, from: 0.92, to: 1.04}, drift: 0.985,
+    img: '37283126-net.png', snap: true, w: 635, h: 1441, height: 1268, top: 572, x: 540, word: 'Boubous', chip: 450, disc: C.hot, push: {at: S.push2, dur: 0.3, from: 0.92, to: 1.04}, drift: 0.985,
     warp: (t, y) => {
       const kick = t > S.cane - 0.1 ? Math.exp(-3.2 * Math.max(0, t - S.cane)) : 0;
       return {sx: 1 + bump(y, 560, 1330) * (0.02 + 0.03 * swing(t) + 0.07 * kick) + bump(y, 230, 620) * (0.015 * swing(t, 0.8) + 0.03 * kick), cx: 402};
@@ -49,14 +49,14 @@ const LOOKS: Look[] = [
     ),
     back: (
       <>
-        <HandStroke d="M20 295C-20 325 -42 345 -38 378C-32 430 5 490 30 550" from={S.cane + 0.04} dur={0.25} w={14} />
-        <HandStroke d="M575 290C606 320 626 345 624 374C620 425 580 470 562 535" from={S.cane + 0.1} dur={0.25} w={14} />
+        <HandStroke d="M20 295C-20 325 -42 345 -38 378C-32 430 5 490 30 550" from={S.cane + 0.02} dur={0.2} w={14} />
+        <HandStroke d="M575 290C606 320 626 345 624 374C620 425 580 470 562 535" from={S.cane + 0.06} dur={0.2} w={14} />
       </>
     ),
   },
   {
     // Collé au bas de l'écran ; la flèche désigne la broderie, qui s'approche ensuite.
-    img: '34974189-net.png', w: 789, h: 1480, height: 1490, top: 560, x: 535, word: 'Broderies', chip: 490, disc: C.white, push: {at: S.push3, dur: 0.3, to: 1.13},
+    img: '34974189-net.png', snap: true, w: 789, h: 1480, height: 1490, top: 560, x: 535, word: 'Broderies', chip: 490, disc: C.white, push: {at: S.push3, dur: 0.3, to: 1.13},
     warp: (t, y) => ({sx: 1 + 0.022 * bump(y, 420, 900) * (1 + swing(t)), dx: 12 * Math.max(0, (y - 800) / 680) ** 1.5 * swing(t, -0.8), cx: 440}),
     front: (
       <>

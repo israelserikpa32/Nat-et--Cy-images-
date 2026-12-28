@@ -25,15 +25,19 @@ export const spr = (t: number, a: number, w = 15, z = 0.45) => {
   return 1 - Math.exp(-z * w * x) * (Math.cos(d * x) + ((z * w) / d) * Math.sin(d * x));
 };
 export const useT = () => useCurrentFrame() / useVideoConfig().fps;
+/** Fin de la pub : les battements s'éteignent entre calm[0] et calm[1]. */
+export const calm = (t: number) => 1 - prog(t, TL.calm[0], TL.calm[1], eIO);
+/** Temps qui ralentit après calm[0] : les balancements s'arrêtent en douceur (`rest` : vitesse restante). */
+export const settle = (t: number, rest = 0) => { const a = TL.calm[0], x = t - a, k = 3.2; return x <= 0 ? t : a + rest * x + ((1 - rest) * (1 - Math.exp(-k * x))) / k; };
 /** Impulsion 1 → 0 après chaque multiple de `every` temps musicaux. */
 export const pulse = (t: number, every = 1, phase = 0, k = 7) => {
   const p = every * TL.beat, x = (((t - phase * TL.beat) % p) + p) % p;
-  return Math.exp(-k * x) * Math.min(1, x / 0.04);
+  return Math.exp(-k * x) * Math.min(1, x / 0.04) * calm(t);
 };
 /** Trémoussement amorti (degrés) tous les `every` temps. */
 export const wiggle = (t: number, every = 2, phase = 0) => {
   const p = every * TL.beat, x = (((t - phase * TL.beat) % p) + p) % p;
-  return Math.exp(-6 * x) * Math.sin(x * 26);
+  return Math.exp(-6 * x) * Math.sin(x * 26) * calm(t);
 };
 
 /** Éclosion calée : part 0,1 s avant le temps `hit`, pleine taille sur `hit`, léger dépassement, posée 0,1 s après. */
@@ -176,7 +180,7 @@ export const Icon: React.FC<{id: string; kind: keyof typeof ICONS; x: number; y:
         <Burst x={x} y={y} at={at - 0.02} r={R * 1.12} n={9} len={40 * s} a0={14} a1={374} colors={[C.white, kind === 'bag' ? C.ink : C.hot]} />
       </Svg>
       <Move id={id} blur={0.3} style={{left: x - R, top: y - R, width: 2 * R, height: 2 * R}}
-        f={(u) => ({s: Math.max(0, pop(u, at)) * (1 + 0.05 * pulse(u, 2, phase)), r: r - 60 * (1 - spr(u, at - 0.1, 22, 0.4)) + 11 * wiggle(u, 2, phase) * (u > at + 0.5 ? 1 : 0), y: 9 * Math.sin(u * 2.6 + phase * 2)})}>
+        f={(u) => ({s: Math.max(0, pop(u, at)) * (1 + 0.05 * pulse(u, 2, phase)), r: r - 60 * (1 - spr(u, at - 0.1, 22, 0.4)) + 11 * wiggle(u, 2, phase) * (u > at + 0.5 ? 1 : 0), y: 9 * Math.sin(settle(u) * 2.6 + phase * 2)})}>
         <svg viewBox="-66 -66 132 132" style={{width: '100%', height: '100%', overflow: 'visible', filter: 'drop-shadow(0 12px 12px rgba(6,50,61,.25))'}}>
           <circle r={66} fill={I.fill} />
           <g fill="none" stroke={I.ink} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round">
@@ -256,7 +260,7 @@ const blob = (cx: number, cy: number, r: number, t: number, k: number) =>
   }));
 /** Turquoise, halo qui respire sur le temps, grandes formes ton sur ton et fils cousus qui défilent. */
 export const Bg: React.FC<{seed?: number}> = ({seed = 0}) => {
-  const t = useT(), g = 900 + 60 * pulse(t, 1);
+  const now = useT(), t = settle(now, 0.35), g = 900 + 60 * pulse(now, 1);
   const seam = (y: number, a: number, k: number) => `M${Array.from({length: 41}, (_, i) => { const x = -100 + i * 32; return `${x} ${(y - x * 0.42 + a * Math.sin(x / 210 + t * 0.7 + k)).toFixed(1)}`; }).join('L')}`;
   return (
     <AbsoluteFill style={{background: `radial-gradient(${g}px ${g * 1.1}px at ${50 + 7 * Math.sin(t * 0.8 + seed)}% ${55 + 4 * Math.cos(t * 0.7 + seed)}%, ${C.glow}, ${C.bg} 78%)`}}>

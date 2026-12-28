@@ -15,6 +15,8 @@ export type Look = {
   push?: {at: number; dur: number; from?: number; to: number; tilt?: number; deg?: number};
   /** Taille au début de la lente avancée continue (1 à la sortie). */
   drift?: number;
+  /** Arrivée plus sèche, pour une tenue qui reste peu de temps : posée 0,1 s après le changement. */
+  snap?: boolean;
   /** Dessins dans le repère de la photo, derrière et devant la personne. */
   back?: React.ReactNode; front?: React.ReactNode;
 };
@@ -77,7 +79,7 @@ export const FlipChip: React.FC<{id: string; words: {text: string; width: number
 export const Defile: React.FC<{id: string; looks: Look[]; at: number[]; end: number; dir?: 1 | -1; disc?: {x: number; y: number; r: number}}> = ({id, looks, at, end, dir = 1, disc = {x: 540, y: 1150, r: 450}}) => {
   const t = useT();
   const path = (i: number) => (u: number) => {
-    const p = i ? spr(u, at[i] - 0.13, 15, 0.6) : 1, T = at[i + 1] ?? Infinity;
+    const p = i ? (looks[i].snap ? spr(u, at[i] - 0.13, 21, 0.78) : spr(u, at[i] - 0.13, 15, 0.6)) : 1, T = at[i + 1] ?? Infinity;
     const wind = prog(u, T - 0.24, T - 0.1, eIO), q = prog(u, T - 0.12, T + 0.1, eIn);
     return {x: dir * (1050 * (1 - p) + 34 * wind * (1 - q) - 1180 * q), r: dir * (9 * (1 - p) + 1.5 * wind * (1 - q) - 9 * q), o: 1};
   };

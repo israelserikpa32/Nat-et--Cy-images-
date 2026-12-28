@@ -28,11 +28,10 @@ export const Scene01: React.FC = () => (
       <Burst x={540} y={262} at={S.loop + S.loopDur - 0.06} r={478} n={5} a0={-13} a1={13} len={34} />
       <Burst x={540} y={262} at={S.loop + S.loopDur - 0.06} r={478} n={5} a0={167} a1={193} len={34} />
     </Svg>
-    <Title text="VÊTEMENTS" top={189} size={129} at={0} mode="wave" waves={[S.wave, S.wave2]} step={S.waveStep} dur={S.waveDur} />
+    <Title text="VÊTEMENTS" top={189} size={129} at={0} mode="wave" waves={[S.wave]} step={S.waveStep} dur={S.waveDur} />
     <Chip id="elle" text="pour elle et lui" at={S.chip} left={215} top={400} width={568} />
     <ChipBurst x={499} y={457} width={568} at={S.chip} />
     <Icon id="cintre" kind="hanger" x={170} y={720} at={S.icons[0]} s={1.3} r={-12} phase={1} />
-    <Icon id="sac" kind="bag" x={920} y={760} at={S.icons[1]} s={1.2} r={10} phase={1.5} />
-    <Icon id="etiquette" kind="tag" x={165} y={1250} at={S.icons[2]} r={8} phase={0} />
+    <Icon id="etiquette" kind="tag" x={920} y={770} at={S.icons[1]} s={1.2} r={8} phase={0} />
   </AbsoluteFill>
 );
