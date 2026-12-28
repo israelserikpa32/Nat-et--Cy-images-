@@ -1,7 +1,7 @@
 # Brief
 - Client et activité : Christ Boutique, San Pedro (et non Bouaké). Mode & Coiffure (rayons enfants, femmes, hommes, coiffure).
 - Produit ou offre mis en avant : À CONFIRMER (collection, promo ou présentation de la boutique). Démo de prospection pour l'instant.
-- Prix (FCFA) et conditions : À CONFIRMER. Les prix du storyboard sont des exemples « 00 000 FCFA ».
+- Prix (FCFA) et conditions : À CONFIRMER. Aucun prix chiffré à l'écran.
 - Contact affiché (WhatsApp, lieu) : WhatsApp +225 07 69 34 67 41 · Tél 01 43 99 93 76 · quartier/adresse à confirmer.
 - Cible (qui achète) : familles et jeunes de San Pedro, mode femme, homme, enfant.
 - Où la vidéo sera diffusée : statut WhatsApp / TikTok / Facebook (vertical 9:16)
@@ -10,7 +10,7 @@
 - Logo fourni : non (monogramme visible sur l'enseigne, fichier à demander)
 - Musique (titre, BPM, moment du drop) : non définie
 - Ce que le client ne veut surtout pas : À CONFIRMER
-- Contraintes déjà décidées : ne pas utiliser la photo de la devanture dans la vidéo. Nom exact : « Christ Boutique ». PAS de clip IA. Aucune photo de la devanture. Vraies photos libres de droits (Pexels) souhaitées dans les cartes du carrousel et la fiche ; repli en pictogrammes dorés dessinés en code tant qu'elles manquent. Plus de barre de recherche ni de scène finale : la vidéo s'arrête à la fiche. Aucun prix inventé : afficher « Prix sur WhatsApp ». Seule référence : la vidéo 190931.mp4 (references.md).
+- Contraintes déjà décidées : ne pas utiliser la photo de la devanture dans la vidéo. Nom exact : « Christ Boutique ». PAS de clip IA. Aucune photo de la devanture. Photos : les 6 vêtements fournis par le chef de projet, détourés dans articles/ (PNG transparents). Aucune autre photo, aucun pictogramme. Plus de barre de recherche ni de scène finale : la vidéo s'arrête à la fiche. Aucun prix inventé : afficher « Prix sur WhatsApp ». Seule référence : la vidéo 190931.mp4 (references.md).
 
 ## Branding Christ Boutique (OBLIGATOIRE, à appliquer partout)
 Source : l'enseigne lumineuse de la boutique.
@@ -24,3 +24,10 @@ Source : l'enseigne lumineuse de la boutique.
 
 ## Musique et licence
 - Le client souhaite la musique de la vidéo de référence (créateur TikTok tiers). Cette musique n'a pas de licence connue pour une pub commerciale. Elle ne peut servir que dans une version de démonstration privée, jamais dans la vidéo livrée au client. Pour la version livrée : piste libre de droits au même caractère (ambiance, niveau stable, un impact net sur la fiche finale).
+
+## Décision du 28/12 : photos et rayons
+- 6 articles seulement (articles/) : FEMMES = femme-robe-rose, femme-robe-bordeaux. HOMMES = homme-polo-jean, homme-ensemble-vert, homme-capuche-short, homme-veste-marron. Pas de photo enfants ni coiffure : ces rayons sont cités en texte sur la fiche (« Enfants · Femmes · Hommes · Coiffure »).
+- Carrousel 3,0 à 11,0 s : 6 articles de 1,333 s (40 images) chacun.
+- Fond du cadre du carrousel : halo or (#F2B705 au centre, vers noir au bord) pour que les vêtements foncés ressortent.
+- homme-veste-marron et homme-ensemble-vert touchent le bord de la photo d'origine (jambe du pantalon coupée net en bas ; manche à gauche) : masquer la coupe avec le bord du cadre ou un fondu.
+- Son : la musique de la référence SANS l'écran de fin TikTok. L'impact est synthétisé (audio/mix.py).

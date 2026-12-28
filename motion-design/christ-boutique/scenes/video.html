@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Christ Boutique</title>
+<style>
+@font-face{font-family:Lobster;src:url(../../fonts/Lobster-Regular.ttf)}
+@font-face{font-family:InterCB;font-weight:500;src:url(../../fonts/Inter-Medium.otf)}
+@font-face{font-family:InterCB;font-weight:700;src:url(../../fonts/Inter-Bold.otf)}
+html,body{margin:0;background:#0B0B0B;overflow:hidden}
+canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="commun.js"></script>
+<script src="scene1.js"></script>
+<script src="scene2.js"></script>
+<script src="scene3.js"></script>
+<script>
+const ctx = document.getElementById('c').getContext('2d');
+window.ready = C.charger().then(() => { scene1.preparer(); scene2.preparer(); scene3.preparer(); });
+// f est fractionnaire : les scenes sont des fonctions pures du temps.
+window.renderAt = t => {
+  const f = Math.round(t * 30 * 1000) / 1000;
+  C.raz(ctx);
+  (f < 90 ? scene1 : f < 330 ? scene2 : scene3).dessiner(ctx, f);
+};
+</script>
+</html>

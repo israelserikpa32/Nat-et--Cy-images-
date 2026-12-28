@@ -1,0 +1,57 @@
+# Critique - Christ Boutique
+
+## Tour 1 - Scène 1
+
+**Verdict : À corriger**
+
+Jugé sur 14 captures fixes : la fluidité réelle et le son ne sont pas vérifiés.
+Contrôlé sans défaut : orthographe, police du nom, couleurs, position finale du cadre et des flèches, tenue lisible du nom.
+
+Du plus grave au moins grave. « Storyboard » = le document est en cause et doit être modifié ; « Animation » = l'exécution est en cause.
+
+### 1. La transition de sortie est un embouteillage (Storyboard)
+- Captures : 2.60s, 2.77s, 2.80s.
+- Problème : à f78 et f83, le nom, le monogramme, les arcs, le sous-titre et le cadre sont tous visibles ensemble. Le cadre traverse le « B » et le « e » de « Boutique » et touche les filets du sous-titre. Le nom est encore presque opaque à f83, puis disparaît d'un coup. Dans la référence, il est déjà un fantôme pâle quand le cadre se trace.
+- Correction, nouveau calage :
+  - Monogramme, sous-titre et filets : sortie f66-f74, opacité 100 à 0 %, ease-in.
+  - Nom : ondulation f60-f72, dissolution f70-f82. Opacité 100 % à f70, 65 % à f74, 25 % à f78, 0 % à f82. Étirement vertical 100 à 160 % sur les mêmes images. Ne pas appliquer la courbe ease-in (0.7,0,0.84,0) à l'opacité : c'est elle qui comprime la disparition en 2-3 images.
+  - Cadre : tracé f78-f86 au lieu de f72, stabilisation f81-f90 inchangée.
+
+### 2. La scène finit sur un cadre vide, aucun vêtement en 3 secondes (Storyboard)
+- Captures : 2.90s, fin-2.97s.
+- Problème : un rectangle noir vide avec deux boutons. Le propriétaire ne voit aucun article avant 3,0 s. Dans la référence, le sac monte déjà, flou, pendant que le cadre se stabilise.
+- Correction :
+  - Halo or du cadre (celui de la scène 2) : fondu f82-f90, ease-out.
+  - Article 1 (femme-robe-rose) : entrée f84-f93 au lieu de f90-f99, par le bas, de y +500 px à 0, flou vertical 70 à 0 px, ease-out, rogné par le cadre. Tenue f93-f99, puis suite du cycle inchangée.
+  - Modifier aussi la ligne de l'article 1 en scène 2.
+
+### 3. Les arcs restent trop longtemps et touchent les lettres (Storyboard + Animation)
+- Captures : 0.53s, 2.20s, 2.47s, 2.60s.
+- Problème : ils restent visibles d'environ 0,5 à 2,8 s, contre environ 0,2 s dans la référence. Ils encombrent le nom pendant toute la tenue. La pointe gauche touche le « C » à 0.53s, une pointe du bas touche la queue du « q » à 2.20s (vers x 700, y 1197), et les arcs croisent le « C » et le « t » à 2.47s.
+- Correction : tracé f10-f22 (ease-out), disparition f26-f34 (ease-in), plus aucun arc après f34. Garder au moins 24 px entre toute pointe et une lettre : remonter la pointe du haut à gauche et descendre de 30 px les deux arcs du bas.
+
+### 4. L'ondulation rend le nom illisible (Animation)
+- Captures : 2.47s, 2.60s.
+- Problème : « Christ » se lit « Chriwt » et le centre de « Boutique » devient une bouillie. Dans la référence, seules une ou deux lettres du centre fondent, le reste se lit encore. Bords crénelés visibles sur le « t » et sous les lettres.
+- Correction : limiter la torsion forte à une bande de 220 px de large au centre (x 430-650), avec raccord progressif. Hors de cette bande, seulement une vague verticale de ±25 px, sans cisaillement. Limiter le liseré blanc chaud à 4 px (environ 10 px à f74). Lisser la déformation : au moins 2 fois plus de points ou rendu à 2x.
+
+### 5. Le surgissement est trop brusque (Animation)
+- Captures : debut-0.10s, 0.17s, 0.23s.
+- Problème : le nom passe de 8 % à environ 85 % en 2 images (f3 à f5). L'effet « tout petit qui grossit en se tordant » n'est pas vu. La référence est à environ 30 % après 0,1 s, 70 % après 0,2 s, puis finit de grossir jusqu'à environ 0,5 s.
+- Correction, échelle : f3 8 %, f6 32 %, f9 70 %, f12 85 %, f15 95 %, f18 104 %, f22 100 %. Interpolation lissée, sans palier. Torsion maximale à f6-f9, nulle à f18.
+
+### 6. Le négatif éclair est un aplat plat, et le nom sort de la marge (Animation + Storyboard)
+- Capture : 0.40s.
+- Problème : fond moutarde uniforme, sans arcs, alors que la référence a un fond vignetté avec les arcs déjà visibles. Le nom va de x 52 à x 1026 : il dépasse à gauche la marge de 60 px.
+- Correction : f12-f15, dégradé radial #F2B705 au centre (jusqu'à 45 % du rayon) vers #8A6500 aux bords. Arcs visibles en #0B0B0B pendant ces images. Le nom reste entre x 70 et x 1010, ce que donne l'échelle du point 5 (dépassement 104 % au lieu de 108 %).
+
+### 7. Le fond noir est mort pendant la tenue (Storyboard)
+- Captures : 0.90s, milieu-1.50s.
+- Problème : aplat #0B0B0B, lueur collée aux lettres. On n'a pas l'émotion annoncée, « une enseigne qui s'allume ». La référence a un fond vignetté et texturé.
+- Correction : halo radial derrière le nom, centre (540, 920), #2B2305 vers #0B0B0B, rayon 700 px. Allumage f16-f24 en deux à-coups de néon (0, 70, 30, 100 %), tenue, extinction f70-f82 avec le nom.
+
+### Modifications du storyboard à valider par le chef de projet
+Points 1, 2, 3, 7, et les valeurs 104 % et dégradé des points 5 et 6. Corriger aussi la section 7 : « Mode & Coiffure » ne peut pas se lire dès f27, puisqu'il commence son fondu à f27 ; écrire f39 (1,3 s).
+
+### Captures à fournir au tour 2
+f6, f9, f12, f18, f30, f45, f72, f76, f78, f80, f82, f86, f89.

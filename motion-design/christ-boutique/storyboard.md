@@ -1,114 +1,127 @@
-# Storyboard Christ Boutique, San Pedro (démo de prospection, motion design codé, charte de l'enseigne) - version 4, 15 s
+# Storyboard Christ Boutique, San Pedro - version 5 (pour l'animateur)
 
-## Questions ouvertes (à confirmer avant la vidéo finale)
-1. Photos : le client veut de vraies photos libres de droits (Pexels). Il en faut 12 verticales : 3 articles par rayon (enfants, femmes, hommes, coiffure), plus 1 pour la fiche, avec source et licence. Elles ne sont pas fournies. Sans elles, repli : pictogrammes dorés dessinés en code (voir section 3). Aucune photo de la devanture.
-2. Musique : le client veut celle de la vidéo de référence (créateur TikTok tiers, sans licence connue). Elle sert UNIQUEMENT à la démo privée de prospection, jamais à la version livrée. Pour la version livrée : piste libre de droits de même caractère (ambiance, niveau stable, un impact net à l'apparition de la fiche). Qui fournit le fichier audio de la démo ? Aucun BPM n'est annoncé : le tempo de la référence n'est pas détectable de façon fiable.
-3. Offre mise en avant : collection, promo ou simple présentation ? Cette démo présente la boutique, sans offre.
-4. Prix en FCFA : aucun prix inventé. L'écran affiche « Prix sur WhatsApp ». Donnez les vrais prix pour les remplacer.
-5. Adresse ou quartier à San Pedro : non fourni. Seule la ville est connue.
-6. Fichier du logo (monogramme « cb ») : non fourni. Redessiné en code, à remplacer par le fichier officiel.
-7. Couleurs exactes de l'enseigne : or #F2B705, vert #1E8E4A, gris #BDBDBD viennent du brief. À valider sur l'enseigne.
-8. Ce que le client ne veut surtout pas : non rempli. Les interdits ci-dessous sont des interdits de base.
-9. CHOIX À VALIDER : la fiche affiche le numéro WhatsApp +225 07 69 34 67 41 en gros, avec le téléphone 01 43 99 93 76 en petit (comme sur l'enseigne), puisqu'il n'y a plus de scène finale.
-10. CHOIX À VALIDER : la ville « San Pedro » est écrite en gris sous « Mode & Coiffure » en scène 1.
-11. Brief à nettoyer : brief.md cite encore « barre de recherche finale » et « monogramme en fin » dans la section Branding. La vidéo s'arrête à la fiche.
+Repères : 30 images/s. f0 = première image, f449 = dernière. Seconde = frame / 30.
 
-## Choix de direction artistique
-- Le décalage rouge/cyan est SUPPRIMÉ (couleurs absentes de la marque). Remplacé par une lueur dorée et un scintillement de néon.
-- Les fonds clairs de la référence sont remplacés par du noir. Le mot de marque fantôme (gris dans la référence) devient de l'or très sombre #2B2305.
-- Pas de rotation 3D. Chaque article grandit, rétrécit, puis glisse sur le côté (voir scènes 2).
+## Questions ouvertes
+1. Rayons ENFANTS et COIFFURE : aucune photo fournie, aucun pictogramme autorisé. Ils ne sont cités qu'en texte sur la fiche. OK ?
+2. Prix : aucun chiffre. Écrire « Prix sur WhatsApp ».
+3. Adresse ou quartier à San Pedro : non fournie, rien d'affiché.
+4. Logo : fichier non fourni. Le monogramme « cb » est redessiné en code (cercle fin or, script).
+5. Téléphone fixe 01 43 99 93 76 : RETIRÉ de la fiche, trop dense (brief.md le demande « en petit » : à valider).
+6. Musique : celle de la référence, SANS l'écran de fin TikTok (donc ni silence 10-12 s, ni impact TikTok). Démo privée uniquement, jamais dans la version livrée (piste libre de droits à fournir). Elle dure environ 10 s : il faut la boucler ou l'étendre à 15 s. Aucun BPM annoncé.
+7. Rouge/cyan de la référence : remplacés partout par or #F2B705 et blanc chaud #F5F1E6.
 
 ## 1. Message et action
-- Message en une phrase : Christ Boutique à San Pedro, c'est la mode enfants, femmes, hommes et la coiffure au même endroit.
-- Action attendue : écrire sur WhatsApp au +225 07 69 34 67 41 pour connaître les prix et commander.
+- Message : Christ Boutique, San Pedro : mode femmes, hommes, enfants et coiffure au même endroit.
+- Action : écrire sur WhatsApp au +225 07 69 34 67 41.
 
-## 2. Format, durée, son
-- Format : vertical 9:16, 1080 x 1920 px, 30 images/s.
-- Durée : 15,0 s, soit 450 images.
-- Son, calqué sur la référence mesurée : fond musical continu à niveau stable de 0,0 à 10,5 s. Quasi-silence de 10,5 à 11,0 s (la musique chute en 0,15 s, ease-in). IMPACT net unique à 11,0 s, à l'apparition de la fiche. Ensuite seulement la queue de réverbération de l'impact, puis silence jusqu'à 15,0 s.
-- Option : whoosh très discret (niveau bas sous la musique) à chaque changement de rayon (3,0 / 5,0 / 7,0 / 9,0 s). Pas de son sur chaque article.
-- Pas de BPM annoncé. Les changements de rayon (3, 5, 7, 9 s) et la bascule (11,0 s) tombent sur un repère visuel de 0,5 s ; les articles suivent un cycle de 20 images (0,667 s).
-- Version démo : musique de la référence. Version livrée : piste libre de droits (voir question 2).
-- Zones de sécurité : texte important à 150 px minimum des bords haut et bas, 60 px sur les côtés.
+## 2. Format et son
+- 9:16, 1080 x 1920, 30 i/s, 15,0 s, 450 images (f0 à f449).
+- Zones de sécurité : rien d'important à moins de 150 px du haut et du bas, 60 px sur les côtés.
+- Son : musique de la référence en continu à niveau stable de f0 à f449, fondu de sortie f435-f449 (ease-in). Un seul impact net synthétisé (audio/mix.py) à f330, à l'apparition de la fiche. Pas d'autre effet sonore obligatoire.
 
-## 3. Charte (marque Christ Boutique)
-| Usage | Nom | Hex |
+## 3. Charte
+| Usage | Hex |
+|---|---|
+| Fond scènes 1 et 2 | #0B0B0B |
+| Fond fiche | #07080C |
+| Or : titre, monogramme, filets, contours, bouton COMMANDER, halo | #F2B705 (lueur or à 55 %, flou 24-60 px) |
+| Mot fantôme « Christ Boutique » derrière le carrousel | #2B2305 |
+| Vert : bouton WHATSAPP, liseré bas de fiche, icône WhatsApp | #1E8E4A |
+| Gris : « Mode & Coiffure », « San Pedro » | #BDBDBD |
+| Blanc chaud : texte courant, numéro, mots FEMMES/HOMMES, glitch, reflet | #F5F1E6 |
+
+- Polices : Lobster (motion-design/fonts/Lobster-Regular.ttf) pour « Christ Boutique » et le mot fantôme. Inter Medium pour « Mode & Coiffure », « San Pedro ». Inter Bold pour FEMMES, HOMMES, boutons, numéro, prix. Repli : Arial puis DejaVu Sans.
+- Monogramme « cb » : cercle à trait fin or, script, scènes 1 et 3. « Mode & Coiffure » flanqué de deux filets dorés (2 px, 120 px).
+- Photos : les 6 PNG détourés de motion-design/christ-boutique/articles/. Aucune autre photo, aucun pictogramme, aucune photo de devanture, aucun clip IA.
+- Interdits : prix chiffré, rotation de vêtement, fond clair, nom en capitales sans empattement, courbe linéaire, texte sous 56 px, rouge/cyan.
+- Courbes : entrée ease-out cubic-bezier(0.16,1,0.3,1). Sortie ease-in cubic-bezier(0.7,0,0.84,0), environ 70 % de la durée d'entrée. Déplacement et retour d'échelle ease-in-out cubic-bezier(0.65,0,0.35,1).
+
+## 4. Scène 1 : le nom (f0-f89, 0,0-3,0 s)
+Fond #0B0B0B. Texte : « Christ » / « Boutique » (Lobster or, deux lignes, très gros), « Mode & Coiffure ».
+| Images | Seconde | Action | Courbe |
+|---|---|---|---|
+| f0-f2 | 0,0-0,1 | Noir | - |
+| f3-f18 | 0,1-0,6 | Le nom surgit tout petit (8 %), grossit en se tordant (déformation bombée) jusqu'à 108 %, puis 100 % | ease-out puis ease-in-out |
+| f12-f15 | 0,4-0,5 | Négatif éclair : fond or #F2B705, nom noir #0B0B0B. Arcs pointillés dorés fléchés se tracent autour du nom (f12-f27) | coupe ; arcs ease-out |
+| f20-f32 | 0,7-1,1 | Monogramme « cb » en fondu (ease-out), en haut | ease-out |
+| f27-f39 | 0,9-1,3 | « Mode & Coiffure » en fondu, filets dorés qui s'ouvrent du centre | ease-out |
+| f18-f60 | 0,6-2,0 | Tenue, le nom flotte de 8 px | ease-in-out |
+| f60-f74 | 2,0-2,5 | Le nom ondule et s'étire comme un liquide | ease-in-out |
+| f74-f85 | 2,5-2,85 | Il se dissout (étirement vertical 160 %, opacité vers 0). Monogramme, sous-titre et arcs partent avec lui | ease-in |
+| f72-f90 | 2,4-3,0 | Le cadre du carrousel se dessine, déformé (coins qui ondulent), se stabilise en 9 images (f81-f90) | ease-in-out |
+| f84-f92 | 2,8-3,05 | Flèches « < » et « > » apparaissent par échelle 0 à 100 %, sans pivot | ease-out |
+Son : musique démarre à f0. Émotion : la fierté d'une enseigne qui s'allume.
+
+## 5. Scène 2 : carrousel (f90-f329, 3,0-11,0 s)
+Cadre : coins arrondis 48 px, trait or avec lueur, x 60-1020, y 330-1450. Fond du cadre : halo radial, centre #F2B705, bord #0B0B0B (rayon 70 % du cadre), pour faire ressortir les vêtements foncés. Mot fantôme « Christ Boutique » #2B2305 fixe derrière, apparu en fondu f108-f120 (ease-out). Sous le cadre : flèches rondes dorées (y 1545, x 110 et 970), mot du rayon (blanc chaud, Inter Bold, 90 px, centré, y 1500-1590), pagination 6 points (y 1650, point actif or plein, les autres or à 30 %). Tout ce qui sort ou entre est rogné par le cadre pendant le glissement (jamais visible hors cadre).
+
+### Cycle d'un article (40 images, s = image de départ)
+| Image | Action | Courbe |
 |---|---|---|
-| Fond dominant (scènes 1 et 2) | Noir profond | #0B0B0B |
-| Fond fiche (scène 3) | Noir bleuté | #07080C |
-| Titre, monogramme, filets, cadres, pictogrammes, bouton COMMANDER | Or néon | #F2B705 |
-| Lueur néon | Or à 55 % puis 30 % (flou 24 à 60 px) | #F2B705 |
-| Mot de marque fantôme fixe derrière le carrousel | Or très sombre | #2B2305 |
-| Boutons WhatsApp, liseré de vitrine, icône WhatsApp | Vert | #1E8E4A |
-| Sous-titre, ville, téléphone | Gris clair | #BDBDBD |
-| Texte courant, mots des rayons, numéro (texte uniquement) | Blanc chaud | #F5F1E6 |
-| Fond des cartes et repli photo | Noir relevé | #151515 |
-| Flèches grisées pendant le mouvement | Or à 30 % d'opacité | #F2B705 |
+| s à s+9 | ENTRE par la droite avec flou horizontal 70 px qui se résorbe | ease-out |
+| s+9 à s+17 | GRANDIT de 100 à 118 % | ease-out |
+| s+17 à s+26 | REVIENT à 100 % | ease-in-out |
+| s+26 à s+40 | Tenue, taille normale (14 images) | - |
+| s+40 à s+47 | PART à gauche avec flou 90 px (pendant l'entrée du suivant, soit les 7 premières images du cycle suivant) | ease-in |
+Pendant chaque glissement : le cadre ondule (coins ±6 px, 12 images, ease-in-out) ; les deux flèches se grisent (or à 30 %), la droite rétrécit à 85 % comme un bouton pressé puis revient (8 images, ease-out) ; le mot fantôme ne bouge pas. Aucune rotation.
 
-Aucune autre couleur (hors couleurs des photos fournies).
+### Articles
+| N° | Fichier | s | Images (entrée à tenue) | Pagination |
+|---|---|---|---|---|
+| 1 | femme-robe-rose | f90 | f90-f130 (sort f130-f137) | point 1 |
+| 2 | femme-robe-bordeaux | f130 | f130-f170 (sort f170-f177) | point 2 |
+| 3 | homme-polo-jean | f170 | f170-f210 (sort f210-f217) | point 3 |
+| 4 | homme-ensemble-vert | f210 | f210-f250 (sort f250-f257) | point 4 |
+| 5 | homme-capuche-short | f250 | f250-f290 (sort f290-f297) | point 5 |
+| 6 | homme-veste-marron | f290 | f290-f318 (pas de sortie : bascule) | point 6 |
+Les points de pagination changent à s, fondu 6 images ease-out.
+- Rogner les coupes de la photo d'origine : homme-veste-marron, caler le bas du pantalon sous le bord bas du cadre. homme-ensemble-vert, faire sortir la manche à gauche par le bord gauche du cadre avec un fondu de 40 px.
 
-Polices
-- Lobster (motion-design/fonts/Lobster-Regular.ttf) : titre « Christ Boutique » et mot fantôme, casse normale. Jamais en grandes capitales sans empattement.
-- Inter Medium (500) : « Mode & Coiffure », ville, téléphone.
-- Inter Bold (700) : mots des rayons en capitales, boutons, numéro.
-- Monogramme « cb » : script dans un cercle à trait fin doré, dessiné en code (Lobster en repli).
-- Repli si Inter manque : Arial puis DejaVu Sans.
+### Mots de rayon (texte à l'écran)
+| Mot | Entrée | Sortie | Durée visible |
+|---|---|---|---|
+| « FEMMES » | f96-f105 (ease-out, montée 30 px) | f163-f169 (ease-in) | 2,3 s |
+| « HOMMES » | f172-f181 (ease-out) | f312-f318 (ease-in) | 4,5 s |
 
-Logo
-- Monogramme « cb » en cercle or avec lueur, en scènes 1 et 3. « Mode & Coiffure » en gris flanqué de deux filets dorés (2 px, 120 px).
+### Bascule vers la fiche (f318-f330)
+| Images | Action |
+|---|---|
+| f318-f327 | Cadre, flèches et mot s'étirent et se courbent, les flèches sont éjectées sur les côtés (ease-in) |
+| f327-f329 | 3 images de glitch : lignes de balayage horizontales or #F2B705 et blanc chaud #F5F1E6 sur noir (remplace le rouge/cyan) |
+| f330 | Coupe brutale sur la fiche |
+Émotion : l'envie de choisir, un rythme qui s'accélère (femmes, puis hommes).
 
-Photos et repli (12 articles)
-- Chaque article occupe un emplacement photo arrondi (rayon 32 px) à l'intérieur du cadre, voile noir #0B0B0B à 25 %, liseré or fin.
-- Repli pictogramme doré dessiné en code, sur #151515 : ENFANTS = robe d'enfant, t-shirt, ourson. FEMMES = robe, sac à main, chaussure à talon. HOMMES = chemise, cravate, casquette. COIFFURE = peigne, ciseaux, sèche-cheveux.
+## 6. Scène 3 : fiche (f330-f449, 11,0-15,0 s)
+Fond #07080C. Liseré vert #1E8E4A (6 px) tout en bas. Cadre arrondi à contour or (x 60-1020, y 160-990) : il ondule et se stabilise en 15 images (f330-f345, ease-out). Zone photo dans le cadre (y 190-900). Un reflet lumineux blanc chaud court en continu sur le contour : un tour toutes les 60 images, vitesse ease-in-out à chaque tour (f330-f449). « Christ Boutique » (Lobster or, 110 px) est posé sur la ligne du bas du cadre.
 
-Interdits
-- Aucun clip IA. Aucune photo de la devanture. Aucune photo non libre.
-- Aucun prix chiffré inventé. Écrire « Prix sur WhatsApp ».
-- Jamais le nom en grandes capitales sans empattement. Jamais de fond clair.
-- Aucune rotation 3D. Aucune animation linéaire. Aucun texte plus petit que 56 px.
-- Pas d'autres couleurs que celles du tableau. Musique de la référence interdite dans la version livrée.
+Photos dans la zone : femme-robe-bordeaux de f330 à f392 (zoom lent 100 à 106 %, ease-in-out), puis glissement flou : elle sort à gauche (f392-f399, ease-in, flou 90 px) pendant que homme-polo-jean entre par la droite (f392-f401, ease-out, flou 70 px), tenue jusqu'à f449. Rogné par la zone photo.
 
-Courbes
-- Entrée : ease-out, cubic-bezier(0.16, 1, 0.3, 1).
-- Sortie : ease-in, cubic-bezier(0.7, 0, 0.84, 0), environ 70 % de la durée de l'entrée.
-- Déplacement et changement d'échelle de retour : ease-in-out, cubic-bezier(0.65, 0, 0.35, 1).
+Texte, un élément à la fois, chacun en montée de 40 px avec fondu, ease-out 12 images. TOUT est posé à f390 (13,0 s) au plus tard.
+| Ordre | Texte exact | Début | Posé | Taille |
+|---|---|---|---|---|
+| 1 | Monogramme « cb » (coin haut gauche de la zone photo) | f336 | f348 | 140 px |
+| 2 | « Christ Boutique » | f340 | f352 | 110 px |
+| 3 | « Mode & Coiffure » (entre deux filets, y 1060) | f348 | f360 | 64 px |
+| 4 | « Enfants · Femmes · Hommes · Coiffure » (2 lignes : « Enfants · Femmes » / « Hommes · Coiffure », y 1150-1290) | f356 | f368 | 56 px |
+| 5 | « San Pedro » (y 1310) | f362 | f374 | 56 px |
+| 6 | « Prix sur WhatsApp » (y 1400) | f368 | f380 | 64 px |
+| 7 | « +225 07 69 34 67 41 » avec icône WhatsApp verte, sur toute la largeur utile (960 px, environ 94 px), y 1490-1590 | f374 | f386 | 94 px |
+| 8 | Boutons « COMMANDER » (or, texte #0B0B0B) et « WHATSAPP » (vert, texte blanc chaud), 460 x 120 px côte à côte, y 1630-1750. Ils arrivent inclinés (skewX 12 degrés qui se redresse, f376-f386, ease-out) | f376 | f390 | 56 px |
+Le texte des boutons se tape lettre par lettre, une lettre par image : « COMMANDER » f380-f389, « WHATSAPP » f381-f389 (rythme de frappe, seule animation non courbée).
 
-## 4. Tableau des scènes
+Fin : à f410, le bouton WHATSAPP s'enfonce à 95 % pendant 6 images (ease-in-out) et revient ; lueur or douce sur le numéro f410-f425. Image tenue sans sortie jusqu'à f449.
+Son : impact net unique à f330. Émotion : la confiance d'une vraie boutique, avec l'envie d'écrire tout de suite sur WhatsApp.
 
-| N° | Début - Fin | Ce qu'on voit | Texte à l'écran (mot pour mot) | Mouvement | Son et temps fort |
-|---|---|---|---|---|---|
-| 1 | 0,0 - 3,0 s | Fond #0B0B0B. Monogramme « cb » en cercle doré, titre Lobster or sur deux lignes avec lueur, « Mode & Coiffure » entre deux filets dorés, « San Pedro » en gris dessous. | « Christ » / « Boutique » / « Mode & Coiffure » / « San Pedro » | 0,0 - 0,5 s : clignotements de néon (3 allumages / extinctions brusques en coupe, comme la référence), lueur or qui se stabilise à 55 %. Puis flottement doux du titre de 8 px (ease-in-out) jusqu'à 2,65 s. Titre : entrée montée de 80 px, ease-out 0,5 s à 0,0 s puis 0,25 s. Sous-titre à 0,9 s et ville à 1,3 s, fondu ease-out 0,4 s, filets qui s'ouvrent du centre. Sortie à 2,65 s : glissement vers la gauche avec flou 60 px, ease-in 0,35 s. | Début du fond musical à 0,0 s (niveau stable). Temps forts : 0,0 s, 3,0 s. |
-| 2a | 3,0 - 5,0 s | Cadre arrondi (rayon 48 px, trait or avec lueur) sur #0B0B0B. Mot de marque « Christ Boutique » fixe derrière, en #2B2305, très grand. Flèches « < » et « > » dorées. Mot du rayon fixe sous l'emplacement photo, 4 pastilles de pagination (la 1re pleine). 3 articles ENFANTS (repli : robe, t-shirt, ourson). | « ENFANTS » | Cadre : arrive du bas de 120 px, ease-out 0,5 s à 3,0 s. Mot « ENFANTS » en fondu ease-out 0,3 s à 3,2 s, visible jusqu'à 4,95 s (1,75 s). Cycle de chaque article, 0,667 s : voir « Cycle d'un article » ci-dessous. Articles à 3,0 s, 3,667 s, 4,333 s. | Whoosh discret option à 3,0 s. Temps fort : 3,0 s. |
-| 2b | 5,0 - 7,0 s | Même cadre. 3 articles FEMMES (repli : robe, sac, chaussure). Pastille 2 pleine. | « FEMMES » | Le mot précédent sort en fondu ease-in 0,2 s à 4,85 s, le nouveau entre à 5,1 s (ease-out 0,3 s), visible 1,8 s. Articles à 5,0 s, 5,667 s, 6,333 s. | Whoosh option à 5,0 s. Temps fort : 5,0 s. |
-| 2c | 7,0 - 9,0 s | 3 articles HOMMES (repli : chemise, cravate, casquette). Pastille 3 pleine. | « HOMMES » | Même principe. Articles à 7,0 s, 7,667 s, 8,333 s. | Whoosh option à 7,0 s. Temps fort : 7,0 s. |
-| 2d | 9,0 - 11,0 s | 3 articles COIFFURE (repli : peigne, ciseaux, sèche-cheveux). Pastille 4 pleine. | « COIFFURE » | Même principe pour les articles à 9,0 s et 9,667 s. Le 3e (10,333 s) ne glisse pas : il reste après son retour à taille normale. Bascule : de 10,8 à 11,0 s, zoom 100 à 112 % avec flou 30 px sur tout le cadre (ease-in 0,2 s), puis COUPE BRUTALE à 11,0 s vers la fiche. | Whoosh option à 9,0 s. À 10,5 s la musique chute (quasi-silence). Temps forts : 9,0 s, 10,8 s, 11,0 s. |
-| 3 | 11,0 - 15,0 s | Fond #07080C. Fiche : cadre arrondi à contour or lumineux, liseré vert #1E8E4A en bas. En haut emplacement photo (repli : fond #151515 avec pictogrammes dorés) et monogramme « cb ». Les textes arrivent un par un : titre, sous-titre, prix, numéro avec icône WhatsApp verte, téléphone, boutons COMMANDER (or, texte noir) et WHATSAPP (vert, texte blanc chaud). | « Christ Boutique » / « Mode & Coiffure » / « Prix sur WhatsApp » / « +225 07 69 34 67 41 » / « Tél 01 43 99 93 76 » / « COMMANDER » / « WHATSAPP » | 11,0 s : coupe brutale, cadre et contours déjà dessinés, lueur qui monte de 0 à 55 % en 0,4 s (ease-out). Un par un, chaque texte en montée de 40 px avec fondu, ease-out 0,4 s : titre 11,3 s, sous-titre 11,8 s, prix 12,2 s, numéro 12,6 s (100 px minimum, blanc chaud, Inter Bold), téléphone 13,2 s (56 px, gris), boutons 13,5 s. À 14,0 s le bouton WHATSAPP s'enfonce à 95 % (ease-in-out 0,2 s) et revient, lueur dorée douce sur le numéro. Image tenue sans sortie jusqu'à 15,0 s. | IMPACT net unique à 11,0 s, puis queue de réverbération et silence. Clic option à 14,0 s. Temps forts : 11,0 s, 14,0 s. |
-
-### Cycle d'un article (carrousel, 20 images = 0,667 s)
-Le cadre et les flèches restent en place ; seul l'emplacement photo bouge. Plusieurs articles par rayon, rythme de 0,667 s.
-| Temps dans le cycle | Action | Courbe |
-|---|---|---|
-| 0,00 - 0,17 s | L'article ENTRE depuis le côté (droite, puis alterné gauche à chaque rayon) avec fort flou de mouvement horizontal 60 px qui se résorbe | ease-out |
-| 0,10 - 0,28 s | Il GRANDIT de 100 à 125 % | ease-out |
-| 0,28 - 0,45 s | Il RÉTRÉCIT de 125 % à 100 % (taille normale) | ease-in-out |
-| 0,45 - 0,55 s | Pause à taille normale | tenue |
-| 0,55 - 0,667 s | Il PART sur le côté en glissant, flou horizontal 80 px, pendant que le suivant arrive du côté opposé | ease-in (0,117 s, environ 70 % de l'entrée) |
-
-Pendant chaque glissement : le cadre arrondi se déforme légèrement (skewX de 3 degrés et étirement de 103 %, retour en 0,15 s, ease-in-out), comme dessiné à la main ; les flèches se grisent à 30 % d'opacité et reprennent l'or plein à la pause ; le mot fantôme #2B2305 reste fixe. Le changement de rayon (3,0 / 5,0 / 7,0 / 9,0 s) utilise le même glissement, avec flou de 100 px.
-
-Vérifications de lecture
-- Dès 3 s on lit « Christ Boutique » et « Mode & Coiffure » sans le son.
-- Chaque mot de rayon reste environ 1,75 s à l'écran, au-dessus de 1,2 s, pendant que 3 articles défilent. Les articles n'ont pas de texte.
-- Fiche : le numéro est visible de 12,6 à 15,0 s (2,4 s) ; chaque texte reste à l'écran jusqu'à la fin. Si la lecture est trop serrée, supprimer la ligne du téléphone.
-- Aucun prix chiffré. Sorties plus courtes que les entrées. Aucune courbe linéaire.
-- Monogramme présent en scènes 1 et 3.
-
-## 5. Émotion visée par scène
-1. Scène 1 : la fierté d'une enseigne qui s'allume dans la nuit, avec une pointe d'impatience grâce au clignotement.
-2. Scène 2a (enfants) : la tendresse, on pense aux enfants de la famille.
-3. Scène 2b (femmes) : l'envie de se faire belle devant l'abondance du choix.
-4. Scène 2c (hommes) : l'assurance du style qui impose le respect.
-5. Scène 2d (coiffure) : le plaisir du soin, tout près de chez soi, et le suspense avant la coupe.
-6. Scène 3 : le soulagement et la confiance d'une vraie boutique, avec l'envie d'écrire tout de suite sur WhatsApp.
+## 7. Vérifications
+- Dès f27 (0,9 s) on lit « Christ Boutique » et « Mode & Coiffure ». Sans le son, le message passe.
+- 6 articles x 40 images = 240 images = 8,0 s (f90-f329). Aucune rotation.
+- Chaque mot de rayon reste plus de 1,2 s. Fiche : texte posé à f390 au plus tard, numéro visible de f386 à f449 (2,1 s).
+- Sorties environ 70 % des entrées. Aucune courbe linéaire hors rythme de frappe et défilement du reflet (modulé en ease-in-out).
 
 Storyboard prêt à valider.
+
+## Avenant 1 (chef de projet, après critique Tour 1 - Scène 1) : prime sur le tableau
+- Les 7 corrections du Tour 1 de critique.md sont acceptées avec leurs valeurs, y compris celles qui modifient le storyboard (timings de sortie du nom et du cadre, arcs, dépassement 104 %, dégradé du négatif, halo #2B2305).
+- La robe rose entre dans le cadre par le bas dès f84 (flou vertical), comme le premier article de la référence ; elle est donc en place au début de la scène 2, puis grandit et revient à sa taille.
+- « Mode & Coiffure » est lisible à partir de f39.
