@@ -29,8 +29,14 @@ def center(d, s, y, size, color=RED, b=True, W=360):
 
 def screen(bg=CREAM):
     im=Image.new("RGB",(360,640),bg); return im, ImageDraw.Draw(im)
+def awning(d, y):
+    d.rectangle((0,y,360,y+10),fill=ORANGE)
+    for i in range(6): d.pieslice((i*60,y-8,(i+1)*60,y+28),0,180,fill=ORANGE)
 def header(d):
-    center(d,"LE MÉDINOIS",55,34); center(d,"Meublez votre maison",100,19,WOOD,False)
+    """Bandeau repris de l'enseigne : rouge, lettres blanches, store orange."""
+    d.rectangle((0,0,360,135),fill=RED)
+    center(d,"LE MEDINOIS",45,42,WHITE); center(d,"Meublez votre maison",100,19,WHITE,False)
+    awning(d,135)
 
 ITEMS=["lit","matelas","salon","armoire","table","chaise"]
 def grid(d, rows, shift=0, scale=.38):
@@ -54,7 +60,7 @@ def p3():
     return im
 def p4():
     im,d=screen(); grid(d,[70,180,460,570],30)
-    center(d,"Lits · Matelas · Meubles",285,27); center(d,"Tout pour la maison",328,19,WOOD,False); return im
+    d.rectangle((0,255,360,385),fill=RED); center(d,"LE MEDINOIS",272,34,WHITE); center(d,"Lits · Matelas · Meubles",325,24,WHITE); awning(d,385); return im
 def video(label, sub, photo=None):
     im,d=screen((70,60,58))
     if photo:
@@ -63,18 +69,18 @@ def video(label, sub, photo=None):
     d.polygon([(160,455),(160,515),(210,485)],fill=WHITE)
     center(d,label,70,30,WHITE); center(d,sub,540,22,WHITE); return im
 def p7():
-    im,d=screen(); header(d); center(d,"Passez nous voir",250,30,INK)
+    im,d=screen(); header(d); center(d,"Appelez ou écrivez",225,28,INK); center(d,"sur WhatsApp",262,28,INK)
     d.rounded_rectangle((25,320,335,400),40,fill=RED); center(d,"05 07 69 88 44",340,34,WHITE)
     center(d,"Quartier Lac, San-Pédro",440,19,WOOD,False); meuble(d,"chaise",180,540,.7); return im
 
 PLANS=[
- ("1. Accroche","0 à 1,5 s",p1(),["Fond crème. Nom et slogan fixes en haut.","Un lit apparaît au centre, immobile un court instant.","Il faut : photo d'un lit."]),
+ ("1. Accroche","0 à 1,5 s",p1(),["Bandeau de l'enseigne en haut : rouge, blanc, store orange. Fond crème dessous.","Un lit apparaît au centre, immobile un court instant.","Il faut : photo d'un lit."]),
  ("2. Défilé produits","1,5 à 3,5 s",p2(),["Un produit chasse l'autre vers la gauche, sur le rythme : matelas, salon, armoire, table.","0,5 s par produit.","Il faut : 4 photos."]),
- ("3. Mosaïque","3,5 à 5 s",p3(),["Le dernier produit rétrécit, puis une grille de 15 meubles apparaît un par un.","Le texte disparaît.","La mélodie entre ici."]),
- ("4. Catalogue en mouvement","5 à 7,5 s",p4(),["Les rangées glissent en sens opposés.","Au centre : Lits · Matelas · Meubles.","Il faut : 12 à 15 photos en tout."]),
+ ("3. Mosaïque","3,5 à 5 s",p3(),["Le dernier produit rétrécit, puis une grille de 15 meubles apparaît un par un.","Le bandeau disparaît.","La mélodie entre ici."]),
+ ("4. Catalogue en mouvement","5 à 7,5 s",p4(),["Les rangées glissent en sens opposés.","Au centre, l'enseigne : LE MEDINOIS, Lits · Matelas · Meubles.","Il faut : 12 à 15 photos en tout."]),
  ("5. Vidéo : la boutique","7,5 à 10 s",video("VIDÉO 1","La façade",facade),["Ton clip réel, plein écran.","Avance lente vers l'entrée.","Preuve que le magasin existe."]),
  ("6. Vidéo : à l'intérieur","10 à 12,5 s",video("VIDÉO 2","Salle d'exposition"),["Glissé latéral sur les meubles, ou vendeur qui accueille un client.","Avec accord des personnes filmées."]),
- ("7. Appel à l'action","12,5 à 16 s",p7(),["Retour au fond crème.","Le numéro arrive et pulse une fois.","Quartier et ville dessous.","La musique finit net."]),
+ ("7. Appel à l'action","12,5 à 16 s",p7(),["Retour du bandeau de l'enseigne. Numéro WhatsApp en gros.","Le numéro arrive et pulse une fois.","Quartier et ville dessous.","La musique finit net."]),
 ]
 def planche(plans, path):
     out=Image.new("RGB",(1080,len(plans)*670+30),WHITE); d=ImageDraw.Draw(out)
