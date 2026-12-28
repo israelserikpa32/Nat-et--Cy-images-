@@ -71,3 +71,23 @@ L'effet d'abondance fonctionne et le raccord avec la table est acceptable. Aucun
 Scène 3 : **OK**
 
 Les trois corrections sont visibles sur les captures : les deux vues de secretaire.jpg sont séparées, les cartes ne se cognent plus et les mentions sont dégagées de la grille.
+
+## Scène 4 — premier passage
+
+### Verdict
+Scène 4 : **À corriger**
+
+Textes conformes, lisibles et affichés assez longtemps.
+
+1. **scene-04-milieu.png et texte.png : des vignettes identiques sont visibles en même temps.** La méridienne apparaît deux fois (rangées 1 et 4), le fauteuil gris deux fois (rangées 2 et 5), et le même lampadaire une troisième fois en bas à droite. Le catalogue paraît pauvre et répétitif.
+   Correction : chaque rangée fait défiler en boucle uniquement ses trois vignettes de la scène 3, sans reprendre celles des autres rangées.
+
+À vérifier à la scène 5 : la scène 4 finit sur un plein bordeaux sans texte. La scène 5 doit enchaîner dès sa première image, sans palier rouge.
+
+## Scène 4 — tour 2
+
+Scène 4 : **OK**
+
+Les rangées ne reprennent plus les vignettes des autres. Le même bord de vignette visible à gauche et à droite est admis. Aucun défaut bloquant.
+
+Le point sur l'enchaînement avec la scène 5 reste à vérifier.
