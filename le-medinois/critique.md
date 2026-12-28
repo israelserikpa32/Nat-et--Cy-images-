@@ -114,3 +114,13 @@ Scène 5 : **OK**
 Le nom et le numéro restent entiers, et l'ensemble store et photo est centré. Aucun défaut bloquant.
 
 Le point sur l'enchaînement avec la scène 6 reste à vérifier.
+
+## Scène 6 — premier passage
+
+### Verdict
+Scène 6 : **À corriger**
+
+Le numéro 05 07 69 88 44 est exact, entier et très lisible. Les textes sont bien lisibles et restent affichés assez longtemps.
+
+1. **scene-06-debut.png, planche à 0,00 et 0,20 s : un écran presque vide casse l'enchaînement.** Le raccord avec la scène 5 est sans saut, mais le bandeau sans nom et le fond crème nu durent environ 0,2 à 0,3 s en comptant la fin de la scène 5.
+   Correction : avancer toutes les entrées de 0,2 s. À t = 0, « LE MEDINOIS » est déjà affiché, « Appelez ou écrivez » arrive et le canapé est déjà visible en bas. La fin reste inchangée, la scène se termine toujours à 15 s.
