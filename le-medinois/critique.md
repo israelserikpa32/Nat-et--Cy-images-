@@ -91,3 +91,26 @@ Scène 4 : **OK**
 Les rangées ne reprennent plus les vignettes des autres. Le même bord de vignette visible à gauche et à droite est admis. Aucun défaut bloquant.
 
 Le point sur l'enchaînement avec la scène 5 reste à vérifier.
+
+## Scène 5 — premier passage
+
+### Verdict
+Scène 5 : **À corriger**
+
+L'enchaînement depuis la scène 4 est bon et l'enseigne se lit tout de suite.
+
+1. **scene-05-milieu.png et texte.png, planche de 0,8 à 2,0 s : le numéro reste affiché coupé.** On lit « 05 07 69 88 4 », puis « 05 07 », puis « 05 0 » pendant plus d'une seconde. Le spectateur y voit un numéro tronqué, même s'il revient à la scène 6.
+   Correction : limiter le zoom lent pour que le nom et le numéro restent entiers jusqu'à la fin (environ 1,15 au maximum, centré entre les deux).
+
+2. **Mêmes captures : l'image paraît vide et déséquilibrée.** Le store flotte seul au milieu d'un aplat bordeaux, sous un bandeau sans nom, avec un grand vide sous la photo.
+   Correction : descendre le store juste au-dessus de la carte (environ 40 px) et centrer l'ensemble store et photo dans la hauteur de l'image. Aucun texte à ajouter.
+
+À vérifier à la scène 6 : la scène 5 finit sur un fond crème vide. La scène 6 doit enchaîner dès sa première image.
+
+## Scène 5 — tour 2
+
+Scène 5 : **OK**
+
+Le nom et le numéro restent entiers, et l'ensemble store et photo est centré. Aucun défaut bloquant.
+
+Le point sur l'enchaînement avec la scène 6 reste à vérifier.
