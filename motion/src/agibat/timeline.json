@@ -1,0 +1,51 @@
+{
+  "fps": 30,
+  "duration": 32.5,
+  "beat": 0.4878,
+  "scenes": [0, 5.366, 10.244, 12.195, 15.610, 22.439, 25.366],
+  "windows": [[0, 5.45], [5.366, 10.3], [9.95, 12.3], [12.18, 15.62], [15.56, 22.5], [22.28, 25.5], [25.2, 32.6]],
+  "logo": {"end": 25.2},
+  "s1": {
+    "circle": 0, "circleDur": 0.6, "maison": 0, "maisonDur": 0.35, "man": 0, "manDur": 0.5,
+    "pulse": 0.87, "pulseDur": 0.25,
+    "tidy": 1.74, "terrain": 1.84, "chantier": 2.6, "wordDur": 0.25,
+    "push": 3.415, "pushDur": 0.3, "jump": 3.902, "jumpStep": 0.08, "jumpDur": 0.25,
+    "curve": 4.39, "curveDur": 0.5,
+    "zoom": 4.93, "disc": 5.15, "cover": 5.366, "zoomEnd": 5.45
+  },
+  "s2": {
+    "chez": 5.45, "chezDur": 0.22, "name": 5.8, "nameDur": 0.28, "sky": 5.85, "curve2": 6.73, "curveDur": 0.5,
+    "zoom": 7.32, "zoomEnd": 7.805,
+    "card1": 7.805, "card1Dur": 0.4, "title": 7.95, "titleDur": 0.28, "sub": 8.2, "subDur": 0.35, "subStep": 0.07,
+    "card2": 8.19, "card3": 8.68, "cardDur": 0.21, "back": 9.268, "backDur": 0.28,
+    "exit": 9.95, "exitTextDur": 0.2, "skyOpen": 9.98, "flap": 10.04, "fold": 10.244, "exitEnd": 10.3
+  },
+  "s3": {
+    "arc": 10.1, "arcDur": 0.4, "line1": 10.17, "line2": 10.24, "lineDur": 0.2, "line3": 10.36, "line3Dur": 0.25,
+    "folder": 10.244, "exitCard": 10.3, "folderDown": 11.02, "folderHit": 11.22, "land": 10.732, "landDur": 0.42, "landFill": 0.2,
+    "stakes": [10.95, 11.03, 11.11, 11.19], "stakeDur": 0.15, "pin": 11.52, "pinHit": 11.707, "wave": 0.4,
+    "exit": 11.9, "hole": 0.07, "swell": 11.9, "cover": 12.167, "exitEnd": 12.3
+  },
+  "s4": {
+    "curve": 12.17, "curveDur": 0.5, "hand": 12.17, "handDur": 0.42, "swing": 1.2,
+    "words": [12.63, 13.37, 13.67], "wordDur": [0.22, 0.22, 0.2], "sub": 14.05, "subDur": 0.25,
+    "push": 14.634, "pushDur": 0.35, "exit": 15.3, "cover": 15.61
+  },
+  "s5": {
+    "start": 15.61, "reveal": 15.56, "travelEnd": 18.4, "curveEnd": 16.0, "outline": [16.1, 16.585, 17.073], "outlineDur": 0.3,
+    "push": 17.561, "pushDur": 0.35, "sweep": 18.35, "sweepMid": 18.537, "sweepEnd": 18.75,
+    "fill": [18.99, 19.89, 20.79], "fillDur": 0.25, "notch": [19.512, 20.488, 21.463], "notchDur": 0.25,
+    "jump": 21.463, "jumpDur": 0.25, "textOut": 22.08, "textOutDur": 0.22, "exit": 22.1, "cover": 22.439, "exitEnd": 22.5
+  },
+  "s6": {
+    "woman": 22.28, "womanDur": 0.4, "shout": 22.927, "shoutDur": 0.2, "waves": [22.927, 23.415, 23.7], "waveDur": 0.6, "wavesEnd": 24.1,
+    "back": 23.55, "backDur": 0.4, "call": 23.98, "name": 24.34, "nameHit": 24.59, "wordDur": 0.25, "pulse": 24.878,
+    "exit": 25.08, "exitDur": 0.28, "tag": 25.2, "tagDur": 0.13, "exitEnd": 25.72
+  },
+  "s7": {
+    "logo": 25.2, "logoDur": 0.45, "pill": 25.22, "pillDur": 0.4, "block": 25.3, "blockDur": 0.42, "curve": 25.3, "curveDur": 0.4,
+    "num1": 25.6, "num2": 26.19, "numDur": 0.25, "rule": 26.34, "trade": [26.55, 26.64], "mail": 26.83, "facebook": 26.98, "textDur": 0.3,
+    "sky": 27.317, "skyDur": 0.45, "impact": 27.56, "impactHit": 27.8
+  },
+  "sfx": [0, 1.94, 2.7, 5.3, 5.85, 7.8, 8.29, 8.78, 10.24, 11.22, 11.71, 12.35, 15.55, 18.54, 19.05, 19.95, 20.85, 22.93, 24.59, 25.85, 27.805]
+}
