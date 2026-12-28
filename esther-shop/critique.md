@@ -318,3 +318,48 @@ Vérifié :
 Reste à décider ou à vérifier : la voix est une voix de synthèse ElevenLabs, marquée « provisoire » dans `son.md` ; la licence de la musique Mixkit, surtout pour la télévision ; un mixage à part à -23 LUFS pour la télévision.
 
 À écouter par l'utilisateur : la dictée du numéro et la prononciation de « Esther Shop » ; le papier du sac sous « et passez à la boutique » ; les rubans 4 et 5 ; la force de l'impact final sur un téléphone.
+
+# v2 — Les six scènes, calées sur la voix d'une seule traite (24,8 s)
+**Verdict : OK pour les six scènes.** Aucun défaut qui se remarque à vitesse normale. Jugé sur les six planches, plusieurs captures et les instants de voix donnés par le chef de projet.
+
+| Scène | Verdict | Image et voix |
+|---|---|---|
+| scene-01 | OK | « VÊTEMENTS » présent avant la voix (0,50 s) ; pastille lisible à 0,60 s |
+| scene-02 | OK | nom lisible vers 2,25 s pour une voix à 2,13 s ; slogan écrit de 3,25 à 3,60 s, pendant qu'il est dit |
+| scene-03 | OK | « Robes chic » et « En pagne » nets environ 0,1 s avant ou pile sur le mot |
+| scene-04 | OK | « Boubous » lisible 0,2 s avant le mot, « Broderies » pile dessus |
+| scene-05 | OK | éclat de « fête » à 13,02 s et saut de « élégants » à 14,35 s, pile sur les mots |
+| scene-06 | OK | chaque groupe du numéro passe en orange environ 0,1 s après le début du mot |
+
+**Réponses aux questions**
+- **Tenues courtes : assez visibles.** Pagne net environ 0,6 s (7,00 à 7,55 s), boubou rayé 0,9 s (9,70 à 10,60 s), broderie 0,6 s (10,90 à 11,45 s). C'est moins que la pose de 1 s de la grille, mais une seule tenue est à l'écran, toujours à la même place, avec un seul mot, et la voix la nomme. Aucun vêtement en pied n'est coupé.
+- **Pastille « toujours élégants ! » : bien placée.** Lisible de 14,00 à 14,95 s environ. À 14,37 s, elle est à environ 30 px des têtes et ne touche pas le cercle de « fête ».
+- **Fin : oui, on sent que c'est fini.** Impact à 22,44 s, confettis sortis vers 23,60 s, puis image posée jusqu'à 24,80 s. Le numéro 07 48 71 34 11 est exact et reste entier de 15,70 s à la fin.
+- **Textes et têtes : aucun chevauchement** sur les images posées. Les défauts signalés en scene-06 au tour 1 (chaussure, confettis du final, soulignement) sont corrigés sur les captures.
+
+**Références les plus proches :** `mode-1_looks_rapides` (0,3 s par tenue) pour les tenues ; `ref7-3.jpg` pour la fin.
+- **Ce que les références font mieux :** mode-1 garde le même temps pour chaque tenue ; ici, le costume est à l'écran environ 1,4 s et la broderie 0,6 s.
+- **Réglage précis qui comble l'écart :** le conseil 1.
+
+## Conseils
+1. Broderie : avancer le changement de 10,73 à 10,61 s et la flèche d'autant. La broderie gagne 0,12 s et le boubou garde environ 0,8 s. Déplacer aussi les sons 2380 et 2384.
+2. Dernière image (`scene-06-fin.png`) : le cintre est à 16 px du bord gauche, le sac orange à 34 px du bord droit. Décaler le cintre de 20 px vers la droite.
+
+Rappel : toutes les personnes sont des photos d'illustration, à remplacer avant publication.
+
+# Son — v2
+**Verdict : OK sur les mesures**, sous réserve de l'écoute de l'utilisateur. Aucune correction obligatoire.
+
+Vérifié :
+- Volume global -14,1 LUFS, crête -1,9 dBFS. Aucun fichier utilisé plus de 3 fois ni deux fois de suite.
+- Pics des effets sur les gestes : sac 2,60 et 21,37 s, talon 6,34 s, « fête » 13,02 s, numéro 15,70 s, impact 22,44 s.
+- Fin : la voix s'arrête vers 22,13 s, l'impact tombe à 22,44 s au niveau de la musique (0 dB), puis tout s'éteint progressivement vers 24 s. La coupure n'existe plus sur la courbe.
+- Voix entre +9 et +13 dB au-dessus de la musique. Une phrase à +13 dépasse le repère de 1 dB : sans gravité.
+
+## Conseils
+- **Pause de la voix de 11,50 à 12,20 s environ**, la plus longue de la courbe (0,7 s), entre « broderies » et « Au travail ». Le ruban 4 la couvre. Comme l'utilisateur s'est plaint des blancs, lui faire écouter ce passage en premier. S'il le remarque, raccourcir la pause de 0,25 s et avancer la suite d'autant.
+- « Au travail » : la liste des instants dit 11,74 s, la courbe ne montre de la voix que vers 12,20 s. Vérifier cet instant. L'image, lisible vers 11,95 s, convient dans les deux cas.
+
+Reste à décider ou à vérifier : voix de synthèse ElevenLabs, marquée « provisoire » dans `son.md` ; licence de la musique Mixkit ; mixage à part à -23 LUFS pour la télévision.
+
+À écouter par l'utilisateur : le naturel de la voix d'une seule traite, surtout de 11,4 à 12,3 s ; la dictée du numéro ; « on vous attend » puis l'impact, sur un téléphone.
