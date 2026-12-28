@@ -74,13 +74,12 @@ def p7():
     center(d,"Quartier Lac, San-Pédro",440,19,WOOD,False); meuble(d,"chaise",180,540,.7); return im
 
 PLANS=[
- ("1. Accroche","0 à 1,5 s",p1(),["Bandeau de l'enseigne en haut : rouge, blanc, store orange. Fond crème dessous.","Un lit apparaît au centre, immobile un court instant.","Il faut : photo d'un lit."]),
- ("2. Défilé produits","1,5 à 3,5 s",p2(),["Un produit chasse l'autre vers la gauche, sur le rythme : matelas, salon, armoire, table.","0,5 s par produit.","Il faut : 4 photos."]),
- ("3. Mosaïque","3,5 à 5 s",p3(),["Le dernier produit rétrécit, puis une grille de 15 meubles apparaît un par un.","Le bandeau disparaît.","La mélodie entre ici."]),
- ("4. Catalogue en mouvement","5 à 7,5 s",p4(),["Les rangées glissent en sens opposés.","Au centre, l'enseigne : LE MEDINOIS, Lits · Matelas · Meubles.","Il faut : 12 à 15 photos en tout."]),
- ("5. Vidéo : la boutique","7,5 à 10 s",video("VIDÉO 1","La façade",facade),["Ton clip réel, plein écran.","Avance lente vers l'entrée.","Preuve que le magasin existe."]),
- ("6. Vidéo : à l'intérieur","10 à 12,5 s",video("VIDÉO 2","Salle d'exposition"),["Glissé latéral sur les meubles, ou vendeur qui accueille un client.","Avec accord des personnes filmées."]),
- ("7. Appel à l'action","12,5 à 16 s",p7(),["Retour du bandeau de l'enseigne. Numéro WhatsApp en gros.","Le numéro arrive et pulse une fois.","Quartier et ville dessous.","La musique finit net."]),
+ ("1. Accroche","0 à 1,2 s",p1(),["Bandeau de l'enseigne. Un lit surgit au centre.","VOIX : « Un nouveau lit ? »"]),
+ ("2. Défilé produits","1,2 à 3,4 s",p2(),["Matelas, salon, armoire, table : un produit chasse l'autre.","VOIX : « Matelas, salon, armoire, table… »"]),
+ ("3. Mosaïque","3,4 à 4,8 s",p3(),["15 meubles apparaissent un par un. Le bandeau disparaît.","VOIX : « Tout est là ! »"]),
+ ("4. Catalogue en mouvement","4,8 à 8 s",p4(),["Les rangées glissent en sens opposés, enseigne au centre.","VOIX : « Chez Le Medinois, meublez toute votre maison. »"]),
+ ("5. La boutique","8 à 11 s",video("LA BOUTIQUE","Photo animée",facade),["Ta photo de la façade, zoom lent vers l'entrée.","VOIX : « À San-Pédro, au quartier Lac. »"]),
+ ("6. Appel à l'action","11 à 15 s",p7(),["Numéro WhatsApp en gros, qui pulse une fois.","VOIX : « Appelez-nous ou écrivez sur WhatsApp. Le Medinois ! »"]),
 ]
 def planche(plans, path):
     out=Image.new("RGB",(1080,len(plans)*670+30),WHITE); d=ImageDraw.Draw(out)
@@ -89,8 +88,8 @@ def planche(plans, path):
         d.text((420,y+20),titre,font=F(42),fill=RED); d.text((420,y+80),temps,font=F(34),fill=INK)
         yy=y+160
         for l in lignes:
-            for w in textwrap.wrap(l,31):
-                d.text((420,yy),w,font=F(34,False),fill=INK); yy+=46
+            for w in textwrap.wrap(l,30):
+                d.text((420,yy),w,font=F(34,l.startswith("VOIX")),fill=RED if l.startswith("VOIX") else INK); yy+=46
             yy+=22
     out.save(path,quality=88)
-planche(PLANS[:4], sys.argv[2]+"/storyboard-1.jpg"); planche(PLANS[4:], sys.argv[2]+"/storyboard-2.jpg")
+planche(PLANS[:3], sys.argv[2]+"/storyboard-1.jpg"); planche(PLANS[3:], sys.argv[2]+"/storyboard-2.jpg")
