@@ -14,6 +14,7 @@ const C = (() => {
     return b(y1, y2, (lo + hi) / 2);
   };
   const eOut = bezier(.16, 1, .3, 1), eIn = bezier(.7, 0, .84, 0), eInOut = bezier(.65, 0, .35, 1);
+  const eOutDoux = bezier(.33, 1, .68, 1), eInDoux = bezier(.32, 0, .67, 0); // demandees par le critique (mouvements lisibles)
   // Valeur animee entre deux images, avec courbe.
   const anim = (f, f0, f1, courbe, a = 0, b = 1) => a + (b - a) * courbe((f - f0) / (f1 - f0));
   // Interpolation lissee et monotone (Hermite) entre des cles [[image, valeur], ...], sans palier ni depassement.
@@ -131,19 +132,20 @@ const C = (() => {
     if (trace >= 1) { chemin(x, pts); x.stroke(); }
     else {
       const k = Math.max(2, Math.round(n / 2 * trace));
-      chemin(x, pts.slice(0, k), false); x.stroke();
-      chemin(x, [pts[0], ...pts.slice(n - k).reverse()], false); x.stroke();
+      chemin(x, [...pts.slice(n - k), ...pts.slice(0, k)], false); x.stroke(); // un seul trait : aucun raccord
     }
     ctx.save(); ctx.globalAlpha = alpha; lueur(ctx, x, 1, 9, 26); poser(ctx, x); ctx.restore();
   }
 
   // --- Bouton fleche rond or ; dir = -1 ou 1 ---
-  function fleche(ctx, x, y, dir, { ech = 1, alpha = 1 } = {}) {
-    if (ech <= .001) return;
-    const c = calque('fleche'); c.translate(x, y); c.scale(ech, ech);
+  function flecheNue(c, dir) {
     c.fillStyle = col.or; c.beginPath(); c.arc(0, 0, 50, 0, 7); c.fill();
     c.strokeStyle = col.fond; c.lineWidth = 7; c.lineCap = c.lineJoin = 'round';
     c.beginPath(); c.moveTo(-dir * 21, 0); c.lineTo(dir * 21, 0); c.moveTo(dir * 5, -16); c.lineTo(dir * 21, 0); c.lineTo(dir * 5, 16); c.stroke();
+  }
+  function fleche(ctx, x, y, dir, { ech = 1, alpha = 1 } = {}) {
+    if (ech <= .001) return;
+    const c = calque('fleche'); c.translate(x, y); c.scale(ech, ech); flecheNue(c, dir);
     ctx.save(); ctx.globalAlpha = alpha; lueur(ctx, c, .55, 8, 22); poser(ctx, c); ctx.restore();
   }
 
@@ -157,24 +159,24 @@ const C = (() => {
     rogner(ctx, pts, () => { ctx.globalAlpha = alpha; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); });
   }
   // Article du carrousel. (dx, dy) : decalage ; ech : echelle ; (fx, fy) : longueur du flou de mouvement ;
-  // pts : contour qui rogne ; boite : taille maximale a 100 % (a 118 % l'article tient encore dans le cadre).
-  function article(ctx, nom, pts, { dx = 0, dy = 0, ech = 1, fx = 0, fy = 0, alpha = 1, x = 540, y = 890, boite = [780, 900] } = {}) {
+  // contre : contre-jour or qui detache les vetements fonces ; pts : contour qui rogne ; boite : taille maximale a 100 % (a 118 % l'article tient encore dans le cadre).
+  function article(ctx, nom, pts, { dx = 0, dy = 0, ech = 1, fx = 0, fy = 0, alpha = 1, x = 540, y = 890, boite = [786, 924], contre = nom === noms[0] ? 0 : 1 } = {}) {
     const im = img[nom], k = Math.min(boite[0] / im.width, boite[1] / im.height) * ech, w = im.width * k, h = im.height * k;
     const a = calque('article'); a.drawImage(im, x + dx - w / 2, y + dy - h / 2, w, h);
     const s = flouDir(a, 'articleF', fx, fy);
-    rogner(ctx, pts, () => { ctx.globalAlpha = alpha; poser(ctx, s); });
+    rogner(ctx, pts, () => { ctx.globalAlpha = alpha; lueur(ctx, s, contre, 7, 34); poser(ctx, s); });
   }
 
-  // --- Arrivee du carrousel, commune aux scenes 1 et 2 : trace du cadre f78-f86, stabilise f81-f90,
+  // --- Arrivee du carrousel, commune aux scenes 1 et 2 : trace du cadre f76-f86, stabilise f81-f90,
   // halo f82-f90, robe rose par le bas f84-f93, fleches f84-f92 ---
   const CADRE = { x0: 60, y0: 330, x1: 1020, y1: 1450 };
   function arriveeCarrousel(ctx, f) {
-    if (f < 78) return;
-    const A = 1 - anim(f, 81, 90, eInOut), ph = anim(f, 78, 90, eInOut, 0, 3.4);
+    if (f < 76) return;
+    const A = 1 - anim(f, 81, 90, eInOut), ph = anim(f, 76, 90, eInOut, 0, 3.4);
     const pts = contour(CADRE, 48, { a: 26 * A, ph, coins: [[104, -52], [-26, -104], [-84, 34], [30, 84]].map(p => p.map(v => v * A)) });
     haloCadre(ctx, pts, anim(f, 82, 90, eOut));
-    if (f >= 84) { const r = 1 - anim(f, 84, 93, eOut); article(ctx, noms[0], pts, { dy: 500 * r, fy: 70 * r }); }
-    dessinerCadre(ctx, pts, { trace: anim(f, 78, 86, eInOut) });
+    if (f >= 84) { const r = 1 - anim(f, 84, 93, eOutDoux); article(ctx, noms[0], pts, { dy: 500 * r, fy: 70 * r }); }
+    dessinerCadre(ctx, pts, { trace: anim(f, 76, 86, eInOut) });
     const e = anim(f, 84, 92, eOut);
     fleche(ctx, 110, 1545, -1, { ech: e }); fleche(ctx, 970, 1545, 1, { ech: e });
   }
@@ -190,10 +192,21 @@ const C = (() => {
     ctx.save(); ctx.globalAlpha = alpha; lueur(ctx, c, .8 * force, 9, 24); poser(ctx, c); ctx.restore();
   }
 
+  // Nettoie le detourage : l'interieur, un peu translucide par endroits, est rendu opaque (copies empilees),
+  // puis le lisere clair du bord est retire par erosion d'environ 2 px (intersection de copies decalees).
+  function affiner(i) {
+    const toile = () => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; return c.getContext('2d'); };
+    const plein = toile(), x = toile(), r = Math.max(1, i.width / 270);
+    for (let k = 0; k < 4; k++) plein.drawImage(i, 0, 0);
+    x.drawImage(plein.canvas, 0, 0); x.globalCompositeOperation = 'destination-in';
+    for (let k = 0; k < 8; k++) x.drawImage(plein.canvas, r * Math.cos(k * Math.PI / 4), r * Math.sin(k * Math.PI / 4));
+    return x.canvas;
+  }
+
   async function charger() {
     const polices = ['100px Lobster', '500 60px InterCB', '700 60px InterCB'];
     for (const p of polices) if (!(await document.fonts.load(p, 'Aé&')).length) throw new Error('Police absente : ' + p);
-    await Promise.all(noms.map(async n => { const i = new Image(); i.src = `../articles/${n}.png`; await i.decode(); img[n] = i; }));
+    await Promise.all(noms.map(async n => { const i = new Image(); i.src = `../articles/${n}.png`; await i.decode(); img[n] = affiner(i); }));
   }
-  return { W, H, col, noms, img, bezier, eOut, eIn, eInOut, anim, cles, borne, bruit, calque, raz, poser, teinter, tordre, accumuler, flouDir, lueur, contour, chemin, dessinerCadre, fleche, CADRE, rogner, haloCadre, article, arriveeCarrousel, monogramme, charger };
+  return { W, H, col, noms, img, bezier, eOut, eIn, eInOut, eOutDoux, eInDoux, anim, cles, borne, bruit, calque, raz, poser, teinter, tordre, accumuler, flouDir, lueur, contour, chemin, dessinerCadre, fleche, flecheNue, CADRE, rogner, haloCadre, article, arriveeCarrousel, monogramme, charger };
 })();

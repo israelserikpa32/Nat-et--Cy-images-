@@ -55,3 +55,30 @@ Points 1, 2, 3, 7, et les valeurs 104 % et dégradé des points 5 et 6. Corriger
 
 ### Captures à fournir au tour 2
 f6, f9, f12, f18, f30, f45, f72, f76, f78, f80, f82, f86, f89.
+
+## Tour 2 - Scène 1
+
+**Verdict : OK**
+
+Jugé sur 13 captures fixes. Non vérifiés : la fluidité réelle, le son, les à-coups de néon du halo (f19-f23) et le départ de la robe (f84-f85), qui ne sont sur aucune capture.
+
+### Contrôle des 7 points du Tour 1
+| Point | État | Constat |
+|---|---|---|
+| 1. Sortie embouteillée | Corrigé | Monogramme et sous-titre absents à f76. Nom presque éteint à f80, absent à f82. Le cadre ne croise plus aucune lettre. |
+| 2. Fin sur cadre vide | Corrigé | Robe rose en place et nette à f89, halo or allumé. |
+| 3. Arcs | Corrigé | Aucune pointe ne touche une lettre (f18, f30). Plus d'arcs à f45. |
+| 4. Ondulation | Corrigé | À f72, « Christ Boutique » se lit encore, seul le centre fond. Liseré fin, bords propres. |
+| 5. Surgissement | Corrigé | Largeur mesurée : environ 33 % à f6, 73 % à f9, 88 % à f12, 104 % à f18. |
+| 6. Négatif éclair | Corrigé | Fond vignetté, arcs noirs visibles, nom dans les marges (x 148-932 à f12, x 77-1002 à f18). |
+| 7. Fond mort | Corrigé | Halo visible derrière le nom à f30 et f45. |
+
+### Finitions, à faire avec la scène 2
+1. **Montée de la robe trop rapide (f86).** Deux images après son départ, il ne lui reste qu'environ 95 px à parcourir sur 500 : la montée par le bas se devine à peine. Garder f84-f93, mais avec une courbe plus douce, cubic-bezier(0.33,1,0.68,1).
+2. **Détourage de la robe (f89).** Résidu gris clair sous l'ourlet (x 520-620, y 1340-1347) et fin liseré pâle en haut du col, à droite (x 570-610, y 452). À nettoyer dans le PNG avant le grossissement à 118 % de la scène 2, qui les rendra plus visibles.
+3. **Creux noir entre le nom et le cadre (f80-f82).** L'écran est presque vide pendant 2 à 3 images. Avancer le début du tracé du cadre de f78 à f76, fin inchangée à f86.
+4. **Sortie du monogramme et du sous-titre (f72).** Encore à environ 85 % d'opacité à 2 images de la fin : ils sautent. Opacité 100 % à f66, 60 % à f70, 25 % à f72, 0 % à f74.
+5. **Point clair sur le bas du cadre (f80, f82).** Petit raccord visible là où les deux tracés se rejoignent (vers x 510-520, y 1486). Faire partir les deux moitiés d'un seul tracé, ou supprimer le chevauchement.
+
+### Question pour le chef de projet
+L'étiquette d'une autre marque se lit dans le col de la robe (f89, vers x 540, y 528). La garder ou l'effacer ? À trancher avant la scène 2.

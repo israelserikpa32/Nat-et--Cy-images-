@@ -95,7 +95,7 @@ const scene1 = (() => {
     fond(ctx, f, negatif, o);
     if (f < 3) return;
 
-    const reste = 1 - anim(f, 66, 74, eIn), sortie = 1 - o; // le decor part avant le nom
+    const reste = C.cles(f, [[66, 1], [70, .6], [72, .25], [74, 0]]), sortie = 1 - o; // le decor part avant le nom
     // Flottement de 8 px : montee puis retour.
     const fl = -8 * (f < 39 ? anim(f, 18, 39, eInOut) : 1 - anim(f, 39, 60, eInOut));
 
