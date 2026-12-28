@@ -1,0 +1,13 @@
+# Brief
+- Client et activité : Christ Boutique, Bouaké. Mode & Coiffure (rayons enfants, femmes, hommes, coiffure).
+- Produit ou offre mis en avant : À CONFIRMER (collection, promo ou présentation de la boutique). Démo de prospection pour l'instant.
+- Prix (FCFA) et conditions : À CONFIRMER. Les prix du storyboard sont des exemples « 00 000 FCFA ».
+- Contact affiché (WhatsApp, lieu) : WhatsApp +225 07 69 34 67 41 · Tél 01 43 99 93 76 · quartier/adresse à confirmer.
+- Cible (qui achète) : familles et jeunes de Bouaké, mode femme, homme, enfant.
+- Où la vidéo sera diffusée : statut WhatsApp / TikTok / Facebook (vertical 9:16)
+- Durée : environ 22 s (storyboard v2)
+- Couleurs et polices du client : enseigne or/jaune sur noir avec accents verts ; monogramme « cb » dans un cercle. Style visuel de la vidéo ajoutée comme référence (voir references.md).
+- Logo fourni : non (monogramme visible sur l'enseigne, fichier à demander)
+- Musique (titre, BPM, moment du drop) : non définie
+- Ce que le client ne veut surtout pas : À CONFIRMER
+- Contraintes déjà décidées : ne pas utiliser la photo de la devanture dans la vidéo. Nom exact : « Christ Boutique ». 2 clips IA (Flow) de 2 à 3 s : ambiance seulement, jamais un vêtement précis vendu ni une maison réelle.
