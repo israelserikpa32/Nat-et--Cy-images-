@@ -1,0 +1,12 @@
+# Brief
+- Client et activité : Le Médinois (enseigne écrite « MEDINOIS »), meubles, lits, matelas. Démo de démarchage, non commandée.
+- Produit ou offre mis en avant : lits, matelas, meubles de maison
+- Prix (FCFA) et conditions : aucun (non communiqués)
+- Contact affiché (WhatsApp, lieu) : 05 07 69 88 44 (WhatsApp, à confirmer), quartier Lac, San-Pédro
+- Cible (qui achète) : ménages de San-Pédro (hypothèse)
+- Où la vidéo sera diffusée : présentation au gérant ; ensuite statut WhatsApp, TikTok, Facebook
+- Durée : 13,5 à 16 s
+- Couleurs et polices du client : bordeaux et orange (relevés sur la devanture), fond crème (référence) ; police Liberation Sans
+- Logo fourni : non
+- Musique (titre, BPM, moment du drop) : rythme original synthétisé ; mélodie vers 3,5 s
+- Ce que le client ne veut surtout pas : inconnu

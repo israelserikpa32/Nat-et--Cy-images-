@@ -1,0 +1,12 @@
+# Brief
+- Client et activité :
+- Produit ou offre mis en avant :
+- Prix (FCFA) et conditions :
+- Contact affiché (WhatsApp, lieu) :
+- Cible (qui achète) :
+- Où la vidéo sera diffusée : TikTok / statut WhatsApp / Facebook / Instagram
+- Durée : 15 s / 20 s / 30 s
+- Couleurs et polices du client :
+- Logo fourni : oui / non
+- Musique (titre, BPM, moment du drop) :
+- Ce que le client ne veut surtout pas :
