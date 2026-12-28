@@ -15,10 +15,10 @@
 ## Branding Christ Boutique (OBLIGATOIRE, à appliquer partout)
 Source : l'enseigne lumineuse de la boutique.
 - Titre « Christ Boutique » : écriture calligraphique grasse, or/jaune lumineux (#F2B705, avec lueur néon douce), sur fond noir. Police fournie : motion-design/fonts/Lobster-Regular.ttf (la plus proche de l'enseigne). Jamais le nom en grandes capitales sans empattement.
-- Monogramme « cb » en script dans un cercle à trait fin doré. Toujours présent (ouverture, fiche, fin).
+- Monogramme « cb » en script dans un cercle à trait fin doré. Toujours présent (ouverture et fiche finale).
 - Sous-titre « Mode & Coiffure » en gris clair #BDBDBD, sans empattement léger (Inter Medium), flanqué de deux filets dorés horizontaux comme sur l'enseigne.
 - Fonds : noir profond #0B0B0B / #07080C dominant. Accents verts (#1E8E4A) pour les boutons, les bandeaux et l'éclairage de la vitrine. Blanc chaud uniquement pour le texte.
-- Le fond beige papier, le fond blanc et le bleu nuit de la vidéo de référence sont REMPLACÉS par du noir. De la référence on garde seulement la mécanique : carrousel avec cadre arrondi et flèches, flou de glissement, fiche produit lumineuse avec 2 boutons, barre de recherche finale.
+- Le fond beige papier, le fond blanc et le bleu nuit de la vidéo de référence sont REMPLACÉS par du noir. De la référence on garde seulement la mécanique : carrousel avec cadre arrondi et flèches, flou de glissement, fiche produit lumineuse avec 2 boutons.
 - Contacts toujours affichés comme sur l'enseigne : WhatsApp +225 07 69 34 67 41 (icône WhatsApp vert), tél 01 43 99 93 76 en petit.
 - Aucune photo de l'enseigne n'est utilisée : le style est redessiné en code.
 
