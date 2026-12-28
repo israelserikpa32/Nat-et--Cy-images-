@@ -12,7 +12,9 @@ export type Look = {
   /** Appui du pied : instant et point de contact (pixels de la photo). */
   step?: {at: number; x: number; y: number};
   /** Poussée vers la caméra en milieu de pose, ancrée en haut des cheveux, puis balancement. */
-  push?: {at: number; dur: number; to: number; tilt: number; deg: number};
+  push?: {at: number; dur: number; from?: number; to: number; tilt?: number; deg?: number};
+  /** Taille au début de la lente avancée continue (1 à la sortie). */
+  drift?: number;
   /** Dessins dans le repère de la photo, derrière et devant la personne. */
   back?: React.ReactNode; front?: React.ReactNode;
 };
@@ -21,7 +23,7 @@ export type Look = {
 const cache = new Map<string, HTMLImageElement>();
 const PAD = 70;
 /** Photo dessinée rangée par rangée : le tissu ondule sans découpe ni raccord visible. */
-const Cloth: React.FC<{src: string; w: number; h: number; warp?: Warp; filter?: string}> = ({src, w, h, warp, filter}) => {
+export const Cloth: React.FC<{src: string; w: number; h: number; warp?: Warp; filter?: string}> = ({src, w, h, warp, filter}) => {
   const t = useT(), ref = React.useRef<HTMLCanvasElement>(null), url = f(src);
   const [img, setImg] = React.useState(cache.get(url));
   const [handle] = React.useState(() => (cache.get(url) ? null : delayRender(src)));
@@ -106,10 +108,10 @@ export const Defile: React.FC<{id: string; looks: Look[]; at: number[]; end: num
         const T1 = at[i + 1] ?? end + 0.4;
         if (t < at[i] - 0.14 || (i && t < at[i] - 0.13) || t > T1 + 0.14) return null;
         const W = (l.height * l.w) / l.h, left = (l.x ?? 540) - W / 2, go = path(i);
-        const zoom = mix(0.945, 1, prog(t, at[i] - 0.1, Math.min(T1, end) + 0.05, (v) => v)), press = pulse(t, 1, 0, 8);
+        const zoom = mix(l.drift ?? 0.945, 1, prog(t, at[i] - 0.1, Math.min(T1, end) + 0.05, (v) => v)), press = pulse(t, 1, 0, 8);
         const st = l.step, hop = st ? Math.sin(Math.PI * prog(t, st.at - 0.2, st.at, (v) => v * v * (3 - 2 * v))) : 0, land = st && t > st.at ? Math.exp(-9 * (t - st.at)) * Math.cos((t - st.at) * 17) : 0;
         const sq = 0.012 * press + 0.03 * land, sway = 1.0 * Math.sin((t / 1.9512) * Math.PI * 2 + i * 2);
-        const ps = l.push, near = ps ? mix(1, ps.to, prog(t, ps.at, ps.at + ps.dur)) : 1, lean = ps ? ps.deg * Math.sin(Math.PI * prog(t, ps.tilt, ps.tilt + 0.3, (v) => v)) : 0;
+        const ps = l.push, near = ps ? mix(ps.from ?? 1, ps.to, prog(t, ps.at, ps.at + ps.dur)) : 1, lean = ps && ps.tilt !== undefined ? (ps.deg ?? 0) * Math.sin(Math.PI * prog(t, ps.tilt, ps.tilt + 0.3, (v) => v)) : 0;
         const fig = (lag: number, sil?: number) => (
           <Move key={sil ?? 'f'} id={`${id}-${i}-${sil ?? 'f'}`} blur={1.1} style={{left, top: l.top, width: W, height: l.height}} origin="50% 60%" f={(u) => go(u - lag)}>
             <div style={{position: 'absolute', inset: 0, transformOrigin: '50% 10px', transform: `scale(${near})`}}>

@@ -8,11 +8,13 @@ import {C, MONT, Pt, curve, eIO, mix, poly, prog, sample, useT} from './lib';
  * puis le blanc et le pétrole s'écartent. La scène suivante est découpée entre leurs lignes médianes :
  * la limite entre les deux scènes est donc toujours cachée sous un ruban.
  */
-// Trois tracés, utilisés à tour de rôle : la courbe et les couleurs qui s'écartent changent d'un passage à l'autre.
+// Cinq tracés, utilisés à tour de rôle : la courbe et les couleurs qui s'écartent changent d'un passage à l'autre.
 const VAR: {pts: Pt[]; up: 'white' | 'ink'; rise: number; fall: number}[] = [
   {pts: sample('M-330 1590C120 1180 420 1420 700 1120S1050 700 1420 590', 44), up: 'white', rise: -1680, fall: 1580},
   {pts: sample('M-330 1960C-60 1800 60 1330 400 1130S840 1040 1420 420', 44), up: 'ink', rise: -1960, fall: 1560},
   {pts: sample('M-330 1330C0 1420 180 1330 420 1090S800 800 980 830S1240 780 1420 520', 44), up: 'white', rise: -1720, fall: 1500},
+  {pts: sample('M-330 1760C-140 1420 80 1120 400 1070S820 1060 1000 920S1260 600 1420 360', 44), up: 'ink', rise: -1980, fall: 1500},
+  {pts: sample('M-330 1560C20 1580 300 1440 540 1150S900 700 1420 620', 44), up: 'white', rise: -1780, fall: 1580},
 ];
 const variant = (at: number) => VAR[Math.max(0, TL.scenes.indexOf(at) - 1) % VAR.length];
 const trace = Easing.bezier(0.3, 0.1, 0.35, 1), sweep = Easing.bezier(0.45, 0, 0.7, 0.85);

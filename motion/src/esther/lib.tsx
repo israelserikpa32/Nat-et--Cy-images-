@@ -217,7 +217,9 @@ export const Title: React.FC<{
   text: string; top: number; size: number; at: number; mode?: 'wave' | 'drop'; step?: number; dur?: number; waves?: number[]; color?: string; echo?: string; amp?: number;
   /** Entrée `drop` : décalage vertical de départ (négatif : d'en haut) et ressort. */
   from?: number; w?: number; z?: number;
-}> = ({text, top, size, at, mode = 'drop', step = 0.05, dur = 0.42, waves = [], color = C.ink, echo = C.hot, amp = 58, from = -230, w: sw = 17, z: sz = 0.5}) => {
+  /** Mot qui bondit : lettres à partir de l'indice `i`, à l'instant `at`. */
+  bump?: {i: number; at: number};
+}> = ({text, top, size, at, mode = 'drop', step = 0.05, dur = 0.42, waves = [], color = C.ink, echo = C.hot, amp = 58, from = -230, w: sw = 17, z: sz = 0.5, bump}) => {
   const t = useT();
   const beat = pulse(t, 2, 0, 6), layer = (lag: number, main: boolean) => (
     <div style={{position: 'absolute', left: 0, width: 1080, top, textAlign: 'center', font: `900 ${size}px/1.1 ${MONT}`, whiteSpace: 'pre', color: main ? color : echo,
@@ -228,6 +230,10 @@ export const Title: React.FC<{
         if (mode === 'drop') {
           const a = at + i * step, p = spr(u, a, sw, sz);
           y = (1 - p) * from; r = (1 - p) * (i % 2 ? 16 : -16); sc = mix(0.5, 1, Math.min(1, p)); o = prog(u, a, a + 0.07, (v) => v);
+        }
+        if (bump && i >= bump.i) {
+          const x = u - bump.at + 0.08, b = x > 0 ? Math.exp(-6.5 * x) * Math.sin(Math.min(x, 0.6) * 17) * 1.5 : 0;
+          y -= 30 * b; sc *= 1 + 0.13 * Math.max(0, b); r += (i - bump.i - 1.5) * 4 * b;
         }
         waves.forEach((w, k) => {
           const x = (u - w - i * step) / dur;
