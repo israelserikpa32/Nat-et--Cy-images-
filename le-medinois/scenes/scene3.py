@@ -8,17 +8,17 @@ import common as c
 
 START, END = 3.4, 4.8
 TW, TH, GAP, BORDER = 330, 290, 16, 8
-TOP = 178
+TOP = 154
 MID = (c.W / 2, TOP + 2 * (TH + GAP) + TH / 2)      # centre de la grille
 
 # 15 vues de meubles : photo, zoom, fx, fy (deux photos donnent deux meubles differents)
 TABLE = ("table.jpg", 1.00, 0.50, 0.61)
 GRID = (
-    (("lit.jpg", 1.30, 0.68, 0.65), ("canape.jpg", 1.10, 0.00, 0.80), ("armoire.jpg", 1.00, 0.50, 0.30)),
+    (("secretaire.jpg", 1.50, 0.15, 0.90), ("canape.jpg", 1.10, 0.00, 0.80), ("armoire.jpg", 1.00, 0.50, 0.30)),
     (("commode.jpg", 1.25, 0.18, 0.60), ("matelas.jpg", 1.40, 0.50, 0.95), ("chaise.jpg", 1.30, 0.35, 0.62)),
     (("canape2.jpg", 1.05, 0.50, 0.75), TABLE, ("lit2.jpg", 1.30, 0.52, 0.66)),
     (("armoire2.jpg", 1.00, 0.55, 0.32), ("commode.jpg", 1.25, 0.76, 0.55), ("table2.jpg", 1.45, 0.58, 0.70)),
-    (("lit3.jpg", 1.35, 0.42, 0.72), ("secretaire.jpg", 1.50, 0.85, 0.66), ("secretaire.jpg", 1.50, 0.15, 0.90)),
+    (("lit3.jpg", 1.35, 0.42, 0.72), ("secretaire.jpg", 1.50, 0.85, 0.66), ("lit.jpg", 1.30, 0.68, 0.65)),
 )
 # ordre d'apparition : du centre vers les bords
 ORDER = sorted(((r, k) for r in range(5) for k in range(3) if (r, k) != (2, 1)),
@@ -45,7 +45,7 @@ def draw(t):
         return x, y
 
     def wave(r, k):            # vague en diagonale pendant le maintien : jamais fige
-        return 1 + 0.07 * float(c.np.sin(c.np.pi * c.prog(t, 0.86 + 0.04 * (r + k), 0.2)))
+        return 1 + 0.04 * float(c.np.sin(c.np.pi * c.prog(t, 0.86 + 0.04 * (r + k), 0.2)))
 
     for r, k in ORDER:
         p = c.prog(t, DELAY[r, k], 0.22)

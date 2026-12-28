@@ -41,3 +41,33 @@ Scène 2 : **OK**
 Aucun défaut bloquant sur les captures et la planche. Le matelas est bien engagé dès la première image, les quatre produits se reconnaissent, et les textes sont conformes. Le calage sur la voix n'est pas jugé (captures muettes).
 
 Point à trancher par le chef de projet, sans bloquer la scène : la photo du salon (salon.jpg) a l'aspect d'une image de synthèse. Christ demande de vraies photos. Si la page source confirme un rendu 3D, la remplacer par une photo réelle de canapé, avec le même cadrage et le même timing.
+
+## Scène 2 — après remplacement du salon
+
+Scène 2 : **OK**
+
+canape.jpg a l'aspect d'une vraie photo et se lit tout de suite comme un salon. Le point sur salon.jpg est clos.
+
+## Scène 3 — premier passage
+
+### Verdict
+Scène 3 : **À corriger**
+
+L'effet d'abondance fonctionne et le raccord avec la table est acceptable. Aucune des 13 photos de la mosaïque ne ressemble à un rendu 3D à l'œil.
+
+### Problèmes, du plus grave au moins grave
+
+1. **scene-03-texte.png et fin, rangée du bas : la répétition saute aux yeux.** Les deux recadrages de secretaire.jpg sont côte à côte. On voit deux fois le même lampadaire et deux fois la même méridienne.
+   Correction : échanger la vignette de la méridienne (rangée 5, colonne 3) avec celle du lit lit.jpg (rangée 1, colonne 1). Les deux vues de la même photo ne seront plus voisines.
+
+2. **scene-03-texte.png (1,10 s), pendant la vague : les vignettes se cognent.** Elles se touchent ou se chevauchent d'une rangée et d'une colonne à l'autre, et la grille paraît mal alignée.
+   Correction : réduire l'amplitude de la vague de 0,07 à 0,04. Un espace crème doit rester visible entre toutes les cartes.
+
+3. **scene-03-texte.png, bas : les deux mentions touchent les cartes de la dernière rangée.** La marge vide est pourtant disponible en haut et en bas de l'image.
+   Correction : `TOP = 154` au lieu de 178. Avec la vague réduite, il doit rester environ 20 px entre la grille et les pastilles.
+
+## Scène 3 — tour 2
+
+Scène 3 : **OK**
+
+Les trois corrections sont visibles sur les captures : les deux vues de secretaire.jpg sont séparées, les cartes ne se cognent plus et les mentions sont dégagées de la grille.
