@@ -31,3 +31,9 @@ Source : l'enseigne lumineuse de la boutique.
 - Fond du cadre du carrousel : halo or (#F2B705 au centre, vers noir au bord) pour que les vêtements foncés ressortent.
 - homme-veste-marron et homme-ensemble-vert touchent le bord de la photo d'origine (jambe du pantalon coupée net en bas ; manche à gauche) : masquer la coupe avec le bord du cadre ou un fondu.
 - Son : la musique de la référence SANS l'écran de fin TikTok. L'impact est synthétisé (audio/mix.py).
+
+## Décision du 28/12 (version hybride) : prime sur les décisions précédentes
+- Demande du chef de projet : mélanger des clips vidéo IA (Google Flow, générés par lui) et du motion design (fait en code). L'interdiction des clips IA est levée.
+- La voix off est figée (voix-off v3, aucun mot changé). Mots clés : 0,08 San Pedro ; 1,32 Votre prochain look ; 3,03 Mesdames ; 4,48 tourner les têtes ; 5,68 Messieurs ; 6,45 polo chic ; 7,20 l'ensemble complet ; 8,58 vous entrez simple ; 9,66 vous sortez patron ; 11,01 Christ Boutique ; 12,07 pour toute la famille ; 13,29 Écrivez-nous sur WhatsApp ; fin 14,6.
+- Toujours en vigueur : 15 s vertical, branding noir/or/vert, San Pedro, pas de photo de la devanture, vêtements fournis, transitions et musique de la référence, pas de rotation des vêtements détourés, pas de fin TikTok, fiche finale actuelle conservée, aucun prix inventé.
+- Étape en cours : proposition en image. Aucune production avant la validation du chef de projet.
