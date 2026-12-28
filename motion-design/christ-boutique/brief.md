@@ -10,4 +10,4 @@
 - Logo fourni : non (monogramme visible sur l'enseigne, fichier à demander)
 - Musique (titre, BPM, moment du drop) : non définie
 - Ce que le client ne veut surtout pas : À CONFIRMER
-- Contraintes déjà décidées : ne pas utiliser la photo de la devanture dans la vidéo. Nom exact : « Christ Boutique ». 2 clips IA (Flow) de 2 à 3 s : ambiance seulement, jamais un vêtement précis vendu ni une maison réelle.
+- Contraintes déjà décidées : ne pas utiliser la photo de la devanture dans la vidéo. Nom exact : « Christ Boutique ». PAS de clip IA. Aucune photo (ni devanture ni article) : le carrousel utilise des cartes typographiques et pictogrammes dessinés en code. Aucun prix inventé : afficher « Prix sur WhatsApp ». Seule référence : la vidéo 190931.mp4 (references.md).
