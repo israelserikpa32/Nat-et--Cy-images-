@@ -11,3 +11,8 @@ Pexels (https://www.pexels.com/photo/<id>/) :
 - Plan 10 : 1115804 (villa)
 
 Soleil, nuage et goutte du plan 3 : dessinés en SVG.
+
+Voix off : ElevenLabs, voix « Liam », modèle eleven_v3 (formule gratuite : passer à une formule payante avant diffusion commerciale).
+Musique et bruitages : synthétisés par audio/mix.py.
+
+Rendu : `python3 audio/mix.py audio/voix-brute.mp3 son.wav` puis `node ../outils/render.js scenes/video.html --video neuce-v1.mp4 --audio son.wav --to 30`
