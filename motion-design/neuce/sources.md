@@ -10,9 +10,11 @@ Pexels (https://www.pexels.com/photo/<id>/) :
 - Plan 6 : 28586906 (homme enthousiaste)
 - Plan 10 : 1115804 (villa)
 
+- Accroche : 33634506 (mur écaillé)
+
 Soleil, nuage et goutte du plan 3 : dessinés en SVG.
 
 Voix off : ElevenLabs, voix « Liam », modèle eleven_v3 (formule gratuite : passer à une formule payante avant diffusion commerciale).
 Musique et bruitages : synthétisés par audio/mix.py.
 
-Rendu : `python3 audio/mix.py audio/voix-brute.mp3 son.wav` puis `node ../outils/render.js scenes/video.html --video neuce-v1.mp4 --audio son.wav --to 30`
+Rendu : `cd audio && python3 mix.py voix-brute.mp3 ../son.wav` puis `node ../outils/render.js scenes/video.html --video neuce-v2.mp4 --audio son.wav --to 32.5` (version 2, lancer mix.py depuis audio/)
