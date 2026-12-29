@@ -1,0 +1,91 @@
+<!doctype html><html lang=fr><meta charset=utf-8><title>Neuce, scénario en images</title><style>
+@font-face{font-family:Int;src:url(../fonts/Inter-Medium.otf);font-weight:500}@font-face{font-family:Int;src:url(../fonts/Inter-Bold.otf);font-weight:700}
+:root{--r:#D8243A;--j:#F0C42C;--n:#1A1A1D}
+*{box-sizing:border-box;margin:0}body{background:#fff;font:500 25px/1.36 Int;color:var(--n)}
+.sheet{width:1240px;padding:48px 40px 40px;background:#fff}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}header img{width:330px}header div{text-align:right;font-size:23px;color:#5b5b60}header b{display:block;font-size:40px;line-height:1.15;color:var(--n)}
+.r{display:flex;gap:30px;padding:26px 0;border-top:2px solid #e3e3e6}.fr{display:flex;gap:14px;flex:none}
+.f{width:300px;height:533px;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 0 0 1.5px #dcdce0}
+.s{width:1080px;height:1920px;position:absolute;left:0;top:0;transform:scale(.27778);transform-origin:0 0;overflow:hidden;background:#fff}
+.s *{position:absolute}.s span,.s b,.s i{position:static;font-style:normal}
+.x{white-space:nowrap;letter-spacing:-.045em;line-height:.9;font-weight:700}.m{font-weight:500}
+h2{font-size:32px;margin-bottom:12px;line-height:1.2}h2 em{font-style:normal;color:var(--r);margin-right:10px}
+p{margin-bottom:12px;font-size:24px}p b{color:var(--r)}
+.v{border-left:6px solid var(--j);padding:2px 0 2px 16px;font-weight:700;font-size:28px;line-height:1.28;margin:16px 0}.v small{display:block;color:#6a6a70;font-weight:500;font-size:20px}
+.so{font-size:20px;color:#5b5b60}
+.ball{border-radius:50%}
+</style><body><script>
+const I='img/',W='#fff',R='#D8243A',J='#F0C42C',N='#1A1A1D';
+const im=(f,s)=>`<img src="${I+f}" style="${s}">`;
+const t=(txt,x,y,z,c,o='')=>`<div class=x style="left:${x}px;top:${y}px;font-size:${z}px;color:${c};${o}">${txt}</div>`;
+const tc=(txt,y,z,c,o='')=>t(txt,0,y,z,c,'width:1080px;text-align:center;'+o);
+const logo=w=>im(w?'logo-blanc.png':'logo.png','left:64px;top:76px;width:330px');
+const url=c=>`<div style="left:0;width:1080px;text-align:center;top:1800px;font:500 32px Int;color:${c}">www.neuce.com</div>`;
+const fr=(bg,h,w,uc)=>`<div class=f><div class=s style="background:${bg}">${h}${w==null?'':logo(w)}${uc?url(uc):''}</div></div>`;
+const bw='filter:grayscale(1) contrast(1.15) drop-shadow(0 30px 40px rgba(0,0,0,.35))',sh='filter:drop-shadow(0 34px 38px rgba(0,0,0,.33))';
+const circ=(x,y,d,c,o='')=>`<div class=ball style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;background:${c};${o}"></div>`;
+// S1
+const maison=(k,x,y)=>im('41089140.jpg',`left:${x}px;top:${y}px;width:${k}px;filter:brightness(.8)`);
+const ombre='text-shadow:0 8px 40px rgba(0,0,0,.45);';
+const s1a=fr(N,maison(3300,-900,-1650),1,W);
+const s1b=fr(N,maison(1450,-120,0)+`<div style="inset:0;background:linear-gradient(#0006,#0000 30%,#0000 70%,#0008)"></div>`+t('Voilà',95,560,92,W,ombre)+t('pourquoi',85,640,232,W,ombre)+im('p18814060.png','left:330px;top:830px;width:760px;filter:drop-shadow(0 20px 50px #0009)')+t('vos murs',90,880,92,W,ombre),1,W);
+// S2
+const s2a=fr(R,im('p13857726.png',`left:600px;top:820px;width:700px;${bw};transform:rotate(14deg)`)+t('perdent',90,640,96,W,'font-weight:500'),1,W);
+const s2b=fr(R,t('perdent leur',150,560,96,W,'font-weight:500')+t('<span>cou</span><span style="color:transparent;-webkit-text-stroke:5px #fff">leur</span>',80,650,262,W)+im('p13857726.png',`left:430px;top:830px;width:680px;${bw}`),1,W);
+// S3
+const sun=(x,y,d,o='')=>`<svg viewBox="-100 -100 200 200" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;overflow:visible;${o}"><defs><radialGradient id=g1 cx=.35 cy=.3><stop offset=0 stop-color="#fff0a8"/><stop offset=.5 stop-color="#F7C92E"/><stop offset=1 stop-color="#e8930f"/></radialGradient></defs>${[...Array(10)].map((_,i)=>`<rect x=-9 y=-98 width=18 height=30 rx=9 fill="#F5B820" transform="rotate(${i*36})"/>`).join('')}<circle r=58 fill="url(#g1)"/></svg>`;
+const drop=(x,y,d,o='')=>`<svg viewBox="0 0 100 130" style="left:${x}px;top:${y}px;width:${d}px;height:${d*1.3}px;overflow:visible;${o}"><defs><radialGradient id=g2 cx=.35 cy=.6><stop offset=0 stop-color="#d9f1ff"/><stop offset=.45 stop-color="#5fb4ea"/><stop offset=1 stop-color="#1f6fb5"/></radialGradient></defs><path d="M50 4C62 34 94 56 94 84A44 44 0 0 1 6 84C6 56 38 34 50 4Z" fill="url(#g2)"/></svg>`;
+const cloud=(x,y,d,o='')=>`<svg viewBox="0 0 200 130" style="left:${x}px;top:${y}px;width:${d}px;height:${d*.65}px;overflow:visible;${o}"><defs><linearGradient id=g3 x2=0 y2=1><stop offset=0 stop-color="#d9dce2"/><stop offset=1 stop-color="#7f8794"/></linearGradient></defs><path d="M50 120a40 40 0 0 1-4-80A56 56 0 0 1 150 36a42 42 0 0 1 4 84Z" fill="url(#g3)"/></svg>`;
+const s3a=fr(W,cloud(-60,330,420,'filter:blur(3px)')+drop(860,760,190,'filter:blur(3px)')+sun(40,1220,330,'filter:blur(3px)')+tc('Soleil, pluie',850,80,'#1A1A1D55'),0,'#777');
+const s3b=fr(W,cloud(-130,470,500,sh)+sun(-70,1250,470,sh)+drop(800,1130,270,sh)+drop(890,520,120,'filter:blur(5px)')+t('Soleil, pluie,',250,745,84,R,'font-weight:500')+t('humidité',75,830,232,R)+t('rien ne les épargne',250,1080,72,N,'font-weight:500'),0,'#777');
+// S4
+const s4a=fr(W,t('id',-420,330,1500,R,'filter:blur(6px)')+t('épargne',-60,1500,420,N,'filter:blur(8px);font-weight:500'),null);
+const femme=`<div style="inset:0;background:url(img/3967022.jpg) 56% 60%/auto 112%;filter:brightness(.8)"></div><div style="inset:0;background:linear-gradient(#0005,#0000 30%,#0000 70%,#0007)"></div>`;
+const s4b=fr(N,femme+t('Et vous devez',90,1230,84,W,'font-weight:500;'+ombre)+t('repeindre',80,1310,218,W,ombre)+t('encore',650,1525,96,W,ombre),1,W);
+// S5
+const s5a=fr(W,circ(330,-640,1250,J)+im('b39462286.png',`left:480px;top:1330px;width:1000px;${sh}`),0,'#777');
+const s5b=fr(W,circ(-250,-520,1600,J)+im('b39462286.png',`left:-150px;top:740px;width:1380px;${sh}`)+`<div style="left:545px;top:415px;transform:rotate(35deg);transform-origin:0 0;width:700px;height:230px">${t('Une belle façade',0,0,78,N)}${t('ça se remarque',60,96,64,N,'font-weight:500')}</div>`,null,W).replace('<div style="left:0;width:1080px;text-align:center;top:1800px',im('logo.png','left:64px;top:76px;width:330px;filter:brightness(0)')+'$&');
+// S6
+const s6a=fr(W,circ(700,1250,1500,R)+`<div style="left:90px;top:950px;transform:rotate(-48deg);transform-origin:0 0">${t('Tout part de',0,0,92,'#1A1A1Daa','font-weight:500')}</div>`+im('ng.png',`left:900px;top:420px;width:420px;${sh};transform:rotate(18deg)`),0,null);
+const s6b=fr(W,circ(180,1080,1500,R)+t('Tout part de la',150,365,92,N,'font-weight:500;transform:rotate(-4deg)')+t('peinture',85,440,262,R,'transform:rotate(-4deg)')+im('p28586906.png',`left:330px;top:800px;width:760px;${bw}`)+im('ng.png',`left:40px;top:1130px;width:520px;${sh};transform:rotate(-7deg)`),0,W);
+// S7
+const mag=(l,t0,w,h,o='')=>`<div style="left:${l}px;top:${t0}px;width:${w}px;height:${h}px;background:url(img/magasin.jpg) 50% 0/cover;${o}"></div>`;
+const s7a=fr(W,mag(230,470,620,1000),0,'#777');
+const s7b=fr(N,mag(0,0,1080,1440)+`<div style="inset:0;background:linear-gradient(#0000 42%,#1A1A1D 72%)"></div>`+tc('Chez Neuce, il y a',1330,80,W,'font-weight:500;'+ombre)+tc('une peinture',1410,172,J,ombre)+tc('pour chaque mur',1585,96,W,ombre),null,W);
+// S8
+const cells=[['bel','#e7ecd2'],['euro',J],['gold','#fff'],['ng','#d9e6ee'],['gold',R],['ng','#fff'],['bel',J],['euro','#f7ded6'],['euro','#fff'],['gold','#e9e3cf'],['ng',J],['bel',R]];
+const mur=(x,o='')=>`<div style="left:${x}px;top:760px;width:900px;height:960px;transform:perspective(1700px) rotateY(-24deg);${o}">${cells.map(([p,c],i)=>`<div style="left:${i%4*226}px;top:${(i/4|0)*322}px;width:216px;height:310px;background:${c};border-radius:6px">${im(p+'.png','left:23px;top:58px;width:170px;height:195px;object-fit:contain;filter:drop-shadow(0 10px 10px #0005)')}</div>`).join('')}</div>`;
+const s8a=fr(N,mur(760,'filter:blur(4px)')+tc('DE L’INTÉRIEUR',430,80,'#ffffff55','letter-spacing:-.02em'),1,W);
+const s8b=fr(N,tc('DE L’INTÉRIEUR',430,96,W,'letter-spacing:-.02em')+tc('À LA FAÇADE',535,96,J,'letter-spacing:-.02em')+mur(105),1,W);
+// S9
+const s9a=fr(W,t('peinture 100 %',170,430,86,N,'font-weight:500;filter:blur(2px)')+t('acrylique',560,510,430,R,'filter:blur(5px)')+circ(-110,1480,1300,J)+im('ng.png',`left:240px;top:1290px;width:600px;${sh}`),0,null);
+const s9b=fr(W,t('peinture 100 %',250,430,86,N,'font-weight:500')+t('acrylique',-420,510,430,R,'text-shadow:0 30px 50px #0003')+circ(-110,1330,1300,J)+im('ng.png',`left:165px;top:910px;width:750px;${sh}`),0,null);
+// S10
+const s10a=fr(W,circ(-500,-700,1500,R,'opacity:.9;filter:blur(3px)')+im('b1115804.png',`left:-100px;top:1100px;width:1300px;${sh};opacity:.55`)+tc('Votre chantier',560,96,'#ffffff77'),null);
+const s10b=fr(W,circ(-420,-760,2000,R)+circ(-380,-420,860,W)+tc('Votre chantier est',560,84,W,'font-weight:500')+tc('prêt à démarrer ?',650,120,W)+im('b1115804.png',`left:-90px;top:830px;width:1290px;${sh}`),0,W);
+// S11
+const s11a=fr(W,tc('Donnez-lui',400,110,'#1A1A1D88','font-weight:500')+im('gold.png',`left:90px;top:1560px;width:560px;filter:blur(4px)`)+im('p13857726.png',`left:640px;top:1500px;width:420px;filter:blur(4px)`),0,null);
+const s11b=fr(W,circ(-160,1330,1400,J)+circ(860,-160,560,R)+tc('Donnez-lui de la',375,96,N,'font-weight:500')+tc('couleur',460,262,R)+im('euro.png',`left:120px;top:830px;width:480px;${sh}`)+im('gold.png',`left:40px;top:1240px;width:600px;${sh}`)+im('p13857726.png',`left:560px;top:960px;width:520px;${sh}`),0,null);
+// S12
+const pill=(y,s,z)=>`<div style="left:90px;top:${y}px;width:720px;height:106px;border:3px solid #fff;border-radius:60px;color:#fff;font:700 ${z}px/100px Int;text-align:center;white-space:nowrap">${s}</div>`;
+const fin=full=>im('logo.png',`left:190px;top:200px;width:700px${full?'':';clip-path:inset(0 38% 0 0)'}`)+
+`<div style="left:90px;top:460px;width:900px;height:330px;background:${J};border-radius:36px">${`<div class=x style="left:0;width:900px;text-align:center;top:70px;font-size:62px;color:${N};font-weight:500">Rond-point de la cité,</div><div class=x style="left:0;width:900px;text-align:center;top:155px;font-size:80px;color:${N};letter-spacing:-.05em">en face de la mosquée</div>`}</div>`+
+`<div style="left:220px;top:840px;width:640px;height:130px;background:${N};border-radius:70px;color:#fff;font:700 54px/130px Int;text-align:center">Appelez-nous</div>`+
+`<div style="left:90px;top:1020px;width:900px;height:${full?620:620}px;background:${R};border-radius:36px">${pill(60,'07 58 75 41 17',62)}${full?pill(192,'07 69 35 70 84',62)+pill(324,'sanpedro@neuce.com',50)+pill(456,'www.neuce.com',50):''}</div>`;
+const bas=h=>`<div style="left:0;top:60px;width:1080px;height:1800px">${h}</div>`,s12a=fr(W,bas(fin(0)),null),s12b=fr(W,bas(fin(1)),null);
+const D=[
+['1','0,0 à 2,6 s','« Voilà pourquoi vos murs »',[s1a,s1b],'<b>Image.</b> Très gros plan sur un mur écaillé. La caméra recule d’un coup et découvre toute la maison fatiguée.','<b>Motion.</b> « pourquoi » grossit dans la profondeur, l’homme entre par le bas et passe devant le texte.','Whoosh long, impact sur « pourquoi »'],
+['2','2,6 à 5,0 s','« perdent leur couleur. »',[s2a,s2b],'<b>Image.</b> Fond rouge uni. Main et rouleau en noir et blanc, sans peinture.','<b>Motion.</b> Le rouleau traverse l’écran. Sur son passage, « couleur » se vide et ne garde que son contour.','Bruit de rouleau, coupe franche'],
+['3','5,0 à 7,4 s','« Soleil, pluie, humidité : rien ne les épargne. »',[s3a,s3b],'<b>Image.</b> Fond blanc. Soleil, nuage et goutte en volume flottent autour du texte.','<b>Motion.</b> Chaque objet arrive sur son mot, flou puis net, avec un petit rebond.','3 pops, un par mot'],
+['4','7,4 à 9,6 s','« Et vous devez repeindre, encore. »',[s4a,s4b],'<b>Image.</b> Une femme regarde sa maison, lasse.','<b>Motion.</b> La caméra traverse le « d » de « humidité » et débouche sur la photo. Les mots se posent un par un.','Whoosh d’aspiration, puis musique étouffée'],
+['5','9,6 à 12,2 s','« Une belle façade, ça se remarque. »',[s5a,s5b],'<b>Image.</b> Grand disque jaune, immeuble détouré en contre-plongée.','<b>Motion.</b> Le disque s’ouvre, l’immeuble monte. Le texte glisse le long du toit, avec la même inclinaison.','La musique repart, impact grave'],
+['6','12,2 à 14,4 s','« Tout part de la peinture. »',[s6a,s6b],'<b>Image.</b> Homme en noir et blanc, pot Neucegold NG en couleur.','<b>Motion.</b> Tout le décor du plan 5 pivote et amène celui-ci. Le texte se redresse, le pot tombe et rebondit.','Whoosh tournant, choc du pot'],
+['7','14,4 à 17,0 s','« Chez Neuce, il y a une peinture pour chaque mur. »',[s7a,s7b],'<b>Image.</b> Ta photo du vrai magasin, avec l’enseigne et les pots en vitrine.','<b>Motion.</b> La photo arrive en petite carte, puis grandit jusqu’au plein écran. Le bas se fond en noir pour porter le texte, l’enseigne reste entière.','Déclic, puis montée'],
+['8','17,0 à 19,4 s','« De l’intérieur à la façade. »',[s8a,s8b],'<b>Image.</b> Mur de cartes en perspective avec les 4 produits : Belneuce, Euroneuce, Neucegold, Neucegold NG.','<b>Motion.</b> Le mur entre par la droite. Une carte s’avance à chaque temps.','4 clics sur le rythme'],
+['9','19,4 à 21,6 s','« Peinture 100 % acrylique. »',[s9a,s9b],'<b>Image.</b> Pot Neucegold NG en vedette, posé sur un disque jaune.','<b>Motion.</b> « acrylique », plus large que l’écran, défile derrière le pot qui monte.','Whoosh latéral, impact'],
+['10','21,6 à 24,0 s','« Votre chantier est prêt à démarrer ? »',[s10a,s10b],'<b>Image.</b> Villa blanche et neuve, prête à recevoir sa couleur. Arc rouge.','<b>Motion.</b> Des bandes verticales essuient l’écran. L’arc se déploie, la villa monte.','Balayage, la musique respire'],
+['11','24,0 à 26,0 s','« Donnez-lui de la couleur. »',[s11a,s11b],'<b>Image.</b> Pots empilés et main au rouleau, cette fois en couleur. Réponse directe au plan 2.','<b>Motion.</b> Les pots et la main surgissent du bas, les disques rouge et jaune grandissent derrière.','Montée finale, gros impact'],
+['12','26,0 à 30,0 s','« Neuce, le futur de la peinture. Appelez-nous ! »',[s12a,s12b],'<b>Image.</b> Fiche contact : adresse, deux numéros, e-mail, site.','<b>Motion.</b> Le logo s’écrit de gauche à droite, les blocs montent, les contacts s’affichent un par un. Tout reste fixe 2 s.','Signature sonore courte']];
+const sheet=(a,b,n)=>`<div class=sheet id=p${n}><header><img src=img/logo.png><div><b>Scénario en images ${n}/2</b>30 s, vertical 9:16, texte à l’écran = voix off</div></header>${D.slice(a,b).map(([n,h,v,f,i,m,s])=>`<div class=r><div class=fr>${f.join('')}</div><div><h2><em>${n}</em>${h}</h2><div class=v>${v}</div><p>${i}</p><p>${m}</p><div class=so>Son : ${s}</div></div></div>`).join('')}</div>`;
+document.body.innerHTML=(sheet(0,6,1)+sheet(6,12,2)).replace(/« /g,'«\u00a0').replace(/ ([»?!:%])/g,'\u00a0$1');
+</script>
