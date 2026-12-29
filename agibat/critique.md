@@ -250,3 +250,64 @@ Jugé sur `son.md`, `son-planche.png` et `effets.json` refaits, sans écoute. Le
 - « Chez » (5,6), « Votre » (7,8), « suit » (11,8), « Vous voulez » (12,4) et « parle » (15,1), sur un téléphone : mots clairs, sans saut de volume dû aux ajustements ;
 - le whoosh de 7,70 : assez présent ?
 - la fin : la musique s'éteint-elle naturellement ?
+
+## V2 — Tour 1 : À corriger (1 point bloquant, 2 conseillés)
+Nouvelle voix Harry (ElevenLabs, synthèse), trois coupes déplacées, son recalé. Jugé seulement sur ce qui a changé, avec les 7 planches, les raccords des scènes 3 et 7, `mots_elevenlabs.json`, `timeline.json`, `effets.json` et le dossier son. Aucune écoute.
+
+**Verdict par scène**
+
+| Scène | Verdict | Raison |
+|---|---|---|
+| 1 | OK | « Terrain ? » et « Chantier ? » posés juste avant leur mot |
+| 2 | OK, 1 conseil | voir point 2 |
+| 3 | OK | textes et bornes suivent la phrase ; repère suivi à l'œil de 12,43 à 12,63 |
+| 4 | OK | les trois mots sont posés avant la voix ; main visible dès 12,70 |
+| 5 | OK, 1 conseil | voir point 3 |
+| 6 | OK | « Appelez » et « AGIBAT » posés juste avant la voix |
+| 7 | OK | carte complète et immobile dès 27,80 ; contacts inchangés |
+| Son | À corriger | voir point 1 |
+
+**Corrections, de la plus grave à la moins grave**
+1. **Bloquant. « deux » (25,40 à 25,46) n'est qu'à +0,6 dB au-dessus de la musique et des effets.** C'est la phrase qui montre les numéros. L'effet de 25,50 arrive après le mot : c'est donc surtout la musique qui gêne.
+   - Musique : **-3 dB** de plus de 25,35 à 25,52, avec 0,05 s de fondu de chaque côté.
+   - Voix : **+1,5 dB** sur « deux » seulement, avec le même fondu.
+   - Touche n° 2580 à 25,50 : **0 → -3 dB**, pour dégager « numéros » (25,53).
+   - Cible : **+3,5 dB au moins** sur « deux », sans saut audible.
+2. **Conseillé. Fond marine vide de 5,35 à 5,57.** Environ 0,2 s avec le logo seul (planche, 5,37 et 5,47). Avancer « Chez » de **5,55 à 5,45** (durée 0,27 s inchangée) : le vide revient à 0,1 s, comme dans la version validée. Le mot arrive alors sur la fin de « suivre » ; c'est acceptable.
+3. **Conseillé. Passage chargé de 18,5 à 18,8.** « Réhabilitation » se remplit pendant que l'écran est encore ciel (18,57), avant d'être dit (18,72). Décaler le remplissage de **18,51 à 18,62**. Le balayage passe d'abord, puis le mot se remplit avec le marteau (18,70) et la voix. Garder le whoosh (18,54) et le marteau : 0,16 s d'écart, juste au-dessus du seuil de 0,15 s. Si l'écoute reste confuse, baisser le whoosh n° 168 de +1 à -2 dB.
+
+**Points tranchés sans changement**
+- **« Gérance » sort à 9,95 pendant « gère » (9,94 à 10,46) : accepté.** Le mot est lisible depuis 8,17, soit environ 1,8 s. La carte se replie sur le temps musical (10,244). « Suivi de » précède « Les papiers » (10,46) d'environ 0,2 s : l'image annonce la phrase suivante. Retarder la sortie casserait le calage sur la musique.
+- **Ondes du cri resserrées (22,93 / 23,00 / 23,09) : accepté.** Sur la planche, les trois arcs restent distincts à 23,10 et 23,20, et lisibles comme un seul cri. Ils sont sortis avant qu'« Appelez » soit posé (23,60).
+- **« suit » à +3,7 dB : accepté.** Le mot est court mais au-dessus de la cible de 3,5 dB.
+
+**Conforme**
+- Mixage : -14 LUFS, crête -1,7 dBFS, voix de +9 à +12 dB au-dessus de la musique. 20 effets Mixkit, 2 emplois au plus.
+- Fin : dernier mot à 27,14, impact à 27,80, puis 4,7 s d'image immobile. La fin ne semble pas coupée.
+
+**À vérifier par le chef d'équipe avant livraison**
+- Licence de la voix : l'abonnement ElevenLabs utilisé autorise-t-il la publicité ? Une formule gratuite peut l'interdire ou exiger une mention.
+- Titre et licence de la musique Mixkit n° 1000 : toujours ouverts.
+
+**À écouter par l'utilisateur, sur un téléphone**
+- la prononciation d'« AGIBAT » (6,0 et 24,3) et l'accent français de Harry ;
+- « suit » (12,2) et « Les deux numéros » (25,2) ;
+- le passage de 18,5 à 18,8 : net ou confus ?
+
+**Contrôle demandé :** nouvelle mesure de « deux », et planches de 5,37 à 5,67 et de 18,47 à 18,87 si les points 2 et 3 sont appliqués. Pas besoin de refaire les autres.
+
+## V2 — Tour 2 : OK, rien de bloquant, sous réserve d'écoute humaine
+Jugé sur `scene-02-chez.png`, `scene-05-rehab.png`, le dossier son refait et `mix.py`. Aucune écoute.
+
+**Corrections vérifiées**
+- **« deux » :** +5,1 dB selon la mesure de l'animateur, au-dessus de la cible de 3,5 dB. La touche de 25,50 est baissée (-4 dB sur la musique).
+- **« Chez » :** visible à 5,47, net à 5,53. Il reste 0,1 s de marine avec le logo seul.
+- **« Réhabilitation » :** le remplissage commence à 18,63, quand la photo de l'ouvrier se découvre, et se termine à 18,73, avec la voix.
+
+**Points signalés**
+- **« là » (26,16 à 26,59) à +1,7 dB : non bloquant.** Le mot est long et sa fin s'éteint, ce qui abaisse la moyenne. Il ne porte pas l'information : les numéros sont à l'écran. `mix.py` baisse pourtant la voix de 1 dB et monte la musique de 0,7 dB de 25,50 à 27,14. Si l'écoute le montre faible, ajouter sur 26,14 à 26,40 : musique -2 dB, voix +1 dB.
+- **Dernière phrase à +14 dB : accepté.** L'écart vient surtout de la baisse de musique ajoutée sous « deux ». À l'écoute, vérifier seulement que la musique ne semble pas disparaître vers 25,4.
+
+**Reste ouvert avant livraison**
+- Licence publicitaire de la voix ElevenLabs, et titre et licence de la musique Mixkit n° 1000 : à vérifier par le chef d'équipe.
+- Écoute par l'utilisateur sur un téléphone : « AGIBAT » (6,0 et 24,3), l'accent de Harry, « suit » (12,2), « Les deux numéros sont là » (25,2 à 26,6), le passage à 18,5.

@@ -37,7 +37,7 @@ export const Scene06: React.FC = () => {
       <AbsoluteFill style={{transformOrigin: '540px 1680px', transform: `scale(${cam(t)})`}}>
         {t < S.wavesEnd + 0.2 && (
           <svg viewBox="0 0 1080 1920" style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, overflow: 'visible'}}>
-            {S.waves.map((a, i) => <Wave key={i} at={a} color={i % 2 ? C.red : C.sky} far={i < 2 ? 1180 : 1640} />)}
+            {S.waves.map((a, i) => <Wave key={i} at={a} color={i % 2 ? C.red : C.sky} far={1640} />)}
           </svg>
         )}
         {out < 1 && <Move id="woman" style={{width: 1080, height: 1920}} f={(u) => ({y: 760 * (1 - prog(u, S.woman, S.woman + S.womanDur)) + 1150 * prog(u, S.exit, S.exit + S.exitDur, eIn)})}>

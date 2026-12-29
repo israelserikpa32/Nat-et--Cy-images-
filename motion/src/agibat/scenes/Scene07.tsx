@@ -54,7 +54,7 @@ export const Scene07: React.FC = () => {
   const t = useT(), l = prog(t, S.logo, S.logo + S.logoDur, eIO), c = prog(t, S.curve, S.curve + S.curveDur, eIO), a = hillDown(t);
   const k = 1 - l, info = {weight: 650, track: -0.02, color: C.navy, dur: S.textDur};
   return (
-    <AbsoluteFill style={{background: t >= 25.45 ? C.white : undefined}}>
+    <AbsoluteFill style={{background: t >= TL.windows[5][1] - 0.05 ? C.white : undefined}}>
       {t >= S.sky && <Move id="corner" style={{width: 760, height: 760}} f={(u) => ({x: mix(1080, 760, prog(u, S.sky, S.sky + S.skyDur)), y: mix(-760, -420, prog(u, S.sky, S.sky + S.skyDur))})}><Disc x={0} y={0} d={760} color={C.sky} /></Move>}
       <NavyHill x={mix(a.x, -460, c)} y={mix(a.y, 1660, c)} d={mix(a.d, 2000, c)} />
       <Block />

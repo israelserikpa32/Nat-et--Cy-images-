@@ -16,8 +16,8 @@ def place(out,y,t0):
     i=round(t0*SR);a=max(0,-i);i=max(i,0);m=min(y.shape[1]-a,N-i)
     if m>0: out[:,i:i+m]+=y[:,a:a+m]
 # --- voix : une seule prise, jamais coupée, posée à 0,00 s
-MOTS=json.load(open('vo/mots.json'));PHRASES=[MOTS[0][1]]+[b[1] for a,b in zip(MOTS,MOTS[1:]) if b[1]-a[2]>.15]
-vo=np.zeros((2,N));place(vo,load('vo/voix.wav'),0);vo=filt(vo,'high',85)
+MOTS=json.load(open('vo/mots_elevenlabs.json'));PHRASES=[MOTS[0][1]]+[b[1] for a,b in zip(MOTS,MOTS[1:]) if b[1]-a[2]>.15]
+vo=np.zeros((2,N));place(vo,load('vo/voix.wav'),0);vo=filt(vo,'high',100)
 def comp(y,th=-20,ra=2.5): # compression douce : syllabes régulières sans toucher au débit
     e=np.sqrt(np.convolve((y**2).mean(0),np.ones(1440)/1440,'same'))+1e-6;return y*db(-np.maximum(20*np.log10(e/e.max())-th,0)*(1-1/ra))
 vo=comp(vo);vo*=db(-12-max(rms(vo,p,p+1.2) for p in PHRASES))
@@ -36,8 +36,8 @@ for i in range(len(c)):
     q=tg[min(i*48,N-1)];st=min(1,st+.001/.15) if q else max(0,st-.001/.35);c[i]=st
 act=np.interp(np.arange(N),np.arange(len(c))*48,c);DUCK=3.5;mu=mu*db(-DUCK*act*act*(3-2*act))
 # --- mots faibles : la musique s'efface un peu, la voix monte un peu (début, fin, dB musique, dB voix), pentes de 0,12 s
-for a,b,gm,gv in [(5.62,5.96,-1,.5),(7.78,8.0,-1.5,1),(11.72,11.98,-3,2),(12.35,12.8,-2.5,1.1),(15.08,15.28,-1,.6)]:
-    w=np.interp(t,[a-.12,a,b,b+.12],[0,1,1,0]);w=w*w*(3-2*w);mu=mu*db(gm*w);vo=vo*db(gv*w)
+for a,b,gm,gv,*fo in [(7.7,7.96,-1,.6),(8.5,8.82,-1,.6),(10.5,11.9,-1,.6),(20.88,21.3,-.8,.6),(23.7,24.18,-1.2,.7),(21.6,23.4,.7,-.8),(25.5,27.14,.7,-1),(9.92,10.3,-1,.5),(12.16,12.95,-1.5,.7),(25.35,25.52,-3,1.5,.05)]:
+    p=fo[0] if fo else .12;w=np.interp(t,[a-p,a,b,b+p],[0,1,1,0]);w=w*w*(3-2*w);mu=mu*db(gm*w);vo=vo*db(gv*w)
 # --- effets : (n°, geste, instant du pic, dB / musique, début et pic dans le fichier, durée après, filtre)
 S=json.load(open('effets.json'))
 NOMS={int(a):b.strip() for a,b in re.findall(r'(\d{3,4}) ([A-Z][^;\n]+)',open('candidats.md').read())}
@@ -60,7 +60,7 @@ for _ in range(3):
     I,pk=lufs('../public/agibat/mix.wav');G+=-14-I
 os.remove(T);gain=db(G-6)
 for n,y in (('voix',vo),('musique',mu),('effets',fx)): sf.write(f'../out/stems/{n}.wav',(y*gain).T,SR,subtype='FLOAT')
-json.dump({'duree':D,'timeline':'../motion/out/stems/tl.json','voix':[[str(i+1),p] for i,p in enumerate(PHRASES)],'origine_voix':'voix de synthèse Supertonic 3 (locale, provisoire)','origine_musique':'Mixkit n° 1000 (titre non vérifié)',
+json.dump({'duree':D,'timeline':'../motion/out/stems/tl.json','voix':[[str(i+1),p] for i,p in enumerate(PHRASES)],'origine_voix':'voix de synthèse ElevenLabs « Harry »','origine_musique':'Mixkit n° 1000 (titre non vérifié)',
  'effets':[{'id':n,'nom':NOMS[n],'geste':g,'source':'Mixkit','t':round(tp,3)} for n,g,tp,*_ in S]},open('../out/stems/cues.json','w'),ensure_ascii=False,indent=1)
 json.dump({'drop':0,'beat':B},open('../out/stems/tl.json','w'))
 print('LUFS',I,'crête',pk,'gain',round(G,1),'phrases',PHRASES)
