@@ -16,7 +16,7 @@ Limite : la page Facebook et drocolor.com n'ont pas pu être ouverts (réseau de
 - Lundi à vendredi 08h-17h, samedi 08h-12h.
 - Façade : « Peintures | Revêtements | Conseils | Matériels et outillages ».
 - Signature vue sur un visuel : « Vos produits préférés, près de chez vous ! »
-- Téléphones : **à trancher**. Façade et page contact : 07 10 668 844 / 07 08 252 300. Reel : 07 67 46 73 94.
+- Téléphones retenus par Christ (façade et page contact) : **07 10 668 844 / 07 08 252 300**. Le 07 67 46 73 94 du reel est écarté.
 
 ## Charte observée
 - Rouge dominant, noir, blanc, jaune vif (nom de la ville), bande multicolore (nuancier).
