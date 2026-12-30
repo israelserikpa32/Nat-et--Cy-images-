@@ -8,4 +8,4 @@ done
 echo "$n images"
 python3 mix.py son/bande.wav
 ffmpeg -v error -y -framerate 24 -i travail/tout/%04d.png -i son/bande.wav -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
-  -c:a aac -b:a 160k -movflags +faststart -shortest drocolor-brouillon-v1.mp4
+  -af "alimiter=limit=0.7:level=false" -ar 48000 -c:a aac -b:a 192k -movflags +faststart -shortest drocolor-brouillon-v1.mp4
