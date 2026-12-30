@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Concept pub Coca-Cola v2 (non officiel)</title>
+<style>
+  @font-face { font-family: Anton; src: url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: InterW; font-weight: 400; src: url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: InterW; font-weight: 600; src: url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: InterW; font-weight: 800; src: url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2) format("woff2"); }
+  :root { --red: #E41E2B; --ink: #0D0D0D; --cream: #F4EFE6; --ice: #BFEFFF; }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); font-family: InterW, sans-serif; }
+  .scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+  .abs { position: absolute; }
+  .photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  /* texte vertical : le conteneur porte la position + rotation, l'enfant est anime */
+  .rot { position: absolute; transform: translate(-50%, -50%) rotate(90deg); white-space: nowrap; }
+  .rotL { position: absolute; transform: translate(-50%, -50%) rotate(-90deg); white-space: nowrap; }
+  .anton { font-family: Anton, sans-serif; text-transform: uppercase; line-height: 1; }
+  .clip { display: inline-block; overflow: hidden; padding: .18em .02em .06em; margin-top: -.18em; vertical-align: top; }
+  .clip > span { display: inline-block; }
+  .micro { font-family: InterW; font-weight: 600; font-size: 19px; letter-spacing: .22em; text-transform: uppercase; }
+
+  /* HUD permanent */
+  #hud { position: absolute; inset: 0; pointer-events: none; color: rgba(244,239,230,.75); z-index: 50; mix-blend-mode: difference; }
+  #hud .micro { position: absolute; }
+  .vline { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(244,239,230,.25); }
+  #grain { position: absolute; inset: -200px; background: url(assets/img/grain.png); opacity: .5; mix-blend-mode: overlay; z-index: 60; pointer-events: none; }
+  #fadeout { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 70; }
+
+  /* Intro */
+  #sI { background: var(--ink); visibility: visible; }
+  #dot { left: 528px; top: 948px; width: 24px; height: 24px; border-radius: 50%; background: var(--red); }
+  .bar { position: absolute; width: 10px; height: 760px; top: 580px; transform-origin: 50% 100%; }
+  #introTitle { left: 560px; top: 960px; font-size: 250px; color: var(--cream); }
+  #introSub { left: 760px; top: 960px; font-size: 22px; color: var(--red); }
+
+  /* Drop + formes */
+  #s1 { background: var(--red); }
+  #shapeWrap { left: 140px; top: 580px; width: 800px; height: 800px; }
+  #shape { position: absolute; inset: 0; overflow: hidden; }
+  #shape .photo { opacity: 0; }
+  .conf { position: absolute; }
+  #s1Label { left: 70px; top: 1700px; color: var(--cream); font-size: 26px; }
+  #s1Word { left: 70px; top: 230px; font-size: 150px; color: var(--cream); }
+
+  /* Fraicheur */
+  #s2 { background: var(--cream); }
+  #freshT { left: 300px; top: 960px; font-size: 330px; color: var(--ink); }
+  #iceCircle { left: 330px; top: 760px; width: 640px; height: 640px; border-radius: 50%; overflow: hidden; background: var(--red); }
+  #iceCircle .photo { mix-blend-mode: normal; }
+  #band { right: 0; top: 0; width: 360px; height: 1920px; background: var(--ink); }
+  #degT { left: 180px; top: 960px; font-size: 330px; color: var(--red); }
+  #s2Micro { left: 70px; top: 120px; color: var(--ink); }
+
+  /* Gout */
+  #s3 { background: var(--cream); }
+  #w1 { left: 540px; top: 960px; font-size: 360px; color: var(--ink); }
+  #w2 { left: 540px; top: 960px; font-size: 380px; color: var(--ink); }
+  #w2dot { left: 600px; top: 1520px; width: 70px; height: 70px; background: var(--red); }
+  #s3line { left: 300px; top: 300px; width: 8px; height: 1320px; background: var(--red); transform-origin: 50% 0; }
+
+  /* Colonnes photo */
+  #s4 { background: var(--ink); }
+  .col { position: absolute; top: 0; width: 262px; height: 1920px; overflow: hidden; }
+  .col .photo { inset: -240px 0; }
+  .colLab { position: absolute; bottom: 120px; left: 22px; color: var(--cream); }
+  .colDot { position: absolute; left: 22px; width: 26px; height: 26px; border-radius: 50%; }
+  .colVal { position: absolute; bottom: 160px; left: 22px; font-size: 92px; color: var(--cream); }
+  #s4Head { left: 70px; top: 110px; color: var(--cream); font-size: 26px; z-index: 3; }
+
+  /* Bulles + bouteille */
+  #s5 { background: #120402; }
+  #bub { inset: -60px; }
+  #s5shade { position: absolute; inset: 0; background: radial-gradient(circle at 50% 52%, rgba(20,4,2,.15) 0%, rgba(20,4,2,.85) 70%); }
+  #glow { left: 140px; top: 560px; width: 800px; height: 800px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(228,30,43,.75) 0%, rgba(228,30,43,.25) 45%, rgba(228,30,43,0) 70%); }
+  #rings { left: 90px; top: 510px; width: 900px; height: 900px; }
+  #bottle { left: 400px; top: 330px; width: 280px; height: 1096px; background: url(assets/img/bottle.png) center/contain no-repeat;
+            transform-origin: 50% 50%; filter: drop-shadow(0 40px 60px rgba(0,0,0,.6)); }
+  #s5Top { left: 70px; top: 120px; color: var(--cream); font-size: 24px; }
+  #s5Big { left: 70px; top: 1560px; font-size: 120px; color: var(--cream); }
+  #s5Big2 { left: 70px; top: 1690px; font-size: 120px; color: var(--red); }
+
+  /* Bandes */
+  #s6 { background: var(--ink); }
+  .bnd { position: absolute; left: 0; width: 1080px; height: 640px; overflow: hidden; }
+  .bnd .photo { left: 430px; }
+  .bnd .tx { position: absolute; left: 60px; top: 220px; font-size: 190px; }
+
+  /* Fin */
+  #s7 { background: var(--ink); }
+  .blk { position: absolute; left: 470px; width: 140px; height: 70px; }
+  #endT { left: 600px; top: 960px; font-size: 300px; color: var(--cream); }
+  #endSub { left: 400px; top: 960px; font-size: 22px; color: var(--red); }
+  #endLine { left: 430px; top: 440px; width: 4px; height: 1040px; background: var(--red); transform-origin: 50% 0; }
+  #endBottle { left: 150px; top: 640px; width: 170px; height: 666px; background: url(assets/img/bottle.png) center/contain no-repeat; }
+  #endStar { left: 780px; top: 1500px; font-size: 54px; color: var(--red); }
+  #disc { left: 0; right: 0; bottom: 70px; text-align: center; color: rgba(244,239,230,.55); font-size: 17px; letter-spacing: .12em; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- INTRO 0 -> 2.0 -->
+  <div class="scene" id="sI">
+    <div class="abs" id="dot"></div>
+    <div class="bar" style="left:430px; background:var(--red)"></div>
+    <div class="bar" style="left:480px; background:var(--cream)"></div>
+    <div class="bar" style="left:530px; background:#fff"></div>
+    <div class="bar" style="left:580px; background:var(--ice)"></div>
+    <div class="bar" style="left:630px; background:var(--red)"></div>
+    <div class="rot anton" id="introTitle"><span class="clip"><span id="introTitleIn">Coca-Cola</span></span></div>
+    <div class="rot micro" id="introSub"><span id="introSubIn">Concept · Motion design · 2026</span></div>
+  </div>
+
+  <!-- DROP 2.0 : formes + photos -->
+  <div class="scene" id="s1">
+    <div class="anton abs" id="s1Word"><span class="clip"><span id="s1WordIn">Ouvre.</span></span></div>
+    <div class="abs" id="shapeWrap">
+      <div id="shape">
+        <div class="photo" id="ph0" style="background-image:url(assets/img/cap.jpg)"></div>
+        <div class="photo" id="ph1" style="background-image:url(assets/img/icefall.jpg)"></div>
+        <div class="photo" id="ph2" style="background-image:url(assets/img/pour.jpg)"></div>
+        <div class="photo" id="ph3" style="background-image:url(assets/img/cancircle.jpg)"></div>
+      </div>
+    </div>
+    <div class="conf" id="cf1" style="left:250px; top:470px; width:34px; height:34px; background:var(--cream)"></div>
+    <div class="conf" id="cf2" style="left:820px; top:540px; width:30px; height:30px; border-radius:50%; background:var(--ink)"></div>
+    <div class="conf" id="cf3" style="left:860px; top:1380px; width:40px; height:40px; background:var(--ice)"></div>
+    <div class="conf" id="cf4" style="left:180px; top:1320px; width:28px; height:28px; border-radius:50%; background:#fff"></div>
+    <div class="micro abs" id="s1Label">01 / 04 — <span id="s1Count">Ouvre</span></div>
+  </div>
+
+  <!-- FRAICHEUR -->
+  <div class="scene" id="s2">
+    <div class="micro abs" id="s2Micro">02 — Fraîcheur · Servir glacé</div>
+    <div class="abs" id="iceCircle"><div class="photo" style="background-image:url(assets/img/icemacro.jpg)"></div></div>
+    <div class="rot anton" id="freshT"><span class="clip"><span id="freshIn">Fraîcheur</span></span></div>
+    <div class="abs" id="band"><div class="rot anton" id="degT">2°C</div></div>
+  </div>
+
+  <!-- GOUT -->
+  <div class="scene" id="s3">
+    <div class="abs" id="s3line"></div>
+    <div class="rot anton" id="w1"><span id="w1In" style="display:inline-block">Un goût</span></div>
+    <div class="rot anton" id="w2"><span id="w2In" style="display:inline-block">Unique</span></div>
+    <div class="abs" id="w2dot"></div>
+  </div>
+
+  <!-- COLONNES -->
+  <div class="scene" id="s4">
+    <div class="micro abs" id="s4Head">03 — La recette</div>
+    <div class="col" style="left:0">   <div class="photo" style="background-image:url(assets/img/col1.jpg)"></div><div class="colVal anton">2°C</div><div class="micro colLab">Fraîcheur</div><div class="colDot" style="background:var(--ice)"></div></div>
+    <div class="col" style="left:272px"><div class="photo" style="background-image:url(assets/img/col2.jpg)"></div><div class="colVal anton">∞</div><div class="micro colLab">Bulles</div><div class="colDot" style="background:var(--red)"></div></div>
+    <div class="col" style="left:544px"><div class="photo" style="background-image:url(assets/img/col3.jpg)"></div><div class="colVal anton">1886</div><div class="micro colLab">Depuis</div><div class="colDot" style="background:var(--cream)"></div></div>
+    <div class="col" style="left:816px"><div class="photo" style="background-image:url(assets/img/col4.jpg)"></div><div class="colVal anton">1</div><div class="micro colLab">Recette</div><div class="colDot" style="background:#fff"></div></div>
+  </div>
+
+  <!-- BULLES + BOUTEILLE -->
+  <div class="scene" id="s5">
+    <div class="photo" id="bub" style="background-image:url(assets/img/bubbles.jpg)"></div>
+    <div id="s5shade"></div>
+    <div class="abs" id="glow"></div>
+    <svg class="abs" id="rings" viewBox="-450 -450 900 900">
+      <g id="ringG" fill="none" stroke-linecap="round">
+        <ellipse id="r1" rx="400" ry="130" stroke="#E41E2B" stroke-width="10" stroke-dasharray="0 24"/>
+        <ellipse id="r2" rx="400" ry="260" stroke="#BFEFFF" stroke-width="9" stroke-dasharray="0 24"/>
+        <ellipse id="r3" rx="130" ry="400" stroke="#F4EFE6" stroke-width="9" stroke-dasharray="0 24" opacity=".85"/>
+      </g>
+    </svg>
+    <div class="abs" id="bottle"></div>
+    <div class="micro abs" id="s5Top">04 — Bulles fines · servie glacée</div>
+    <div class="anton abs" id="s5Big"><span class="clip"><span id="s5BigIn">Chaque</span></span></div>
+    <div class="anton abs" id="s5Big2"><span class="clip"><span id="s5Big2In">gorgée.</span></span></div>
+  </div>
+
+  <!-- BANDES -->
+  <div class="scene" id="s6">
+    <div class="bnd" id="b1" style="top:0; background:var(--red)"><div class="photo" style="background-image:url(assets/img/friends.jpg)"></div><div class="tx anton" style="color:var(--cream)">Ouvre.</div></div>
+    <div class="bnd" id="b2" style="top:640px; background:var(--cream)"><div class="photo" style="background-image:url(assets/img/raise.jpg)"></div><div class="tx anton" style="color:var(--red)">Savoure.</div></div>
+    <div class="bnd" id="b3" style="top:1280px; background:var(--ink)"><div class="photo" style="background-image:url(assets/img/caps.jpg)"></div><div class="tx anton" style="color:var(--cream)">Partage.</div></div>
+  </div>
+
+  <!-- FIN -->
+  <div class="scene" id="s7">
+    <div class="blk" id="k1" style="top:880px; background:var(--red)"></div>
+    <div class="blk" id="k2" style="top:950px; background:var(--cream)"></div>
+    <div class="blk" id="k3" style="top:1020px; background:var(--ice)"></div>
+    <div class="abs" id="endLine"></div>
+    <div class="abs" id="endBottle"></div>
+    <div class="rot anton" id="endT"><span class="clip"><span id="endTIn">Coca-Cola</span></span></div>
+    <div class="rot micro" id="endSub"><span id="endSubIn">Ouvre · Savoure · Partage</span></div>
+    <div class="abs anton" id="endStar">✦</div>
+    <div class="abs" id="disc">CONCEPT PUBLICITAIRE NON OFFICIEL · DÉMONSTRATION MOTION DESIGN</div>
+  </div>
+
+  <div id="hud">
+    <div class="vline" style="left:44px"></div><div class="vline" style="right:44px"></div>
+    <div class="micro" style="left:70px; top:52px">Coca-Cola / Spec</div>
+    <div class="micro" style="right:70px; top:52px">Bouaké — CI</div>
+    <div class="micro" style="left:70px; bottom:40px">117 BPM</div>
+    <div class="micro" style="right:70px; bottom:40px" id="tc">00:00:00:00</div>
+  </div>
+  <div id="grain"></div>
+  <div id="fadeout"></div>
+</div>
+
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+/* ---------- grille musicale : drop a 2.0 s, 117 BPM ---------- */
+const D = 2.0, B = 60 / 117, b = k => D + k * B;
+const FPS = 30;
+
+/* ---------- formes : 48 points chacune, depart en haut, sens horaire ---------- */
+const NP = 48;
+let shapes;
+const toStr = pts => "polygon(" + pts.map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`).join(",") + ")";
+function polar(rf) { return Array.from({ length: NP }, (_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / NP, r = rf(a); return [50 + r * Math.cos(a), 50 + r * Math.sin(a)]; }); }
+function resample(verts) {
+  const segs = verts.map((p, i) => { const q = verts[(i + 1) % verts.length]; return [p, q, Math.hypot(q[0] - p[0], q[1] - p[1])]; });
+  const L = segs.reduce((s, x) => s + x[2], 0), out = [];
+  for (let i = 0; i < NP; i++) { let d = i * L / NP;
+    for (const [p, q, l] of segs) { if (d <= l) { out.push([p[0] + (q[0] - p[0]) * d / l, p[1] + (q[1] - p[1]) * d / l]); break; } d -= l; } }
+  return out;
+}
+const CIRCLE = polar(() => 47);
+const SQUARE = polar(a => 40 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a))));
+const TRI = polar(a => { const s = 2 * Math.PI / 3, t = ((a + Math.PI / 2) % s + s) % s - s / 2; return 30 / Math.cos(t); });
+const STAR = (resample(Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 22 : 50; return [50 + r * Math.cos(a), 50 + r * Math.sin(a)]; })));
+
+shapes = [CIRCLE, SQUARE, TRI, STAR];
+/* ---------- etat ---------- */
+const S = { t: 0, m: 0 };
+function morph(m) {
+  const i = Math.min(2, Math.floor(m)), f = m - i, A = shapes[i], Bq = shapes[i + 1];
+  return toStr(A.map((p, j) => [p[0] + (Bq[j][0] - p[0]) * f, p[1] + (Bq[j][1] - p[1]) * f]));
+}
+function render() {
+  const f = Math.round(S.t * FPS), s = Math.floor(f / FPS), fr = f % FPS;
+  document.getElementById("tc").textContent = `00:00:${String(s).padStart(2, "0")}:${String(fr).padStart(2, "0")}`;
+  const g = document.getElementById("grain");
+  g.style.transform = `translate(${(f * 73) % 200 - 100}px, ${(f * 131) % 200 - 100}px)`;
+  document.getElementById("shape").style.clipPath = morph(S.m);
+}
+
+gsap.defaults({ ease: "expo.out", duration: .5 });
+const tl = gsap.timeline({ paused: true, onUpdate: render });
+tl.to(S, { t: 15, duration: 15, ease: "none" }, 0);
+const show = (id, at) => tl.set(id, { visibility: "visible" }, at);
+const hide = (id, at) => tl.set(id, { visibility: "hidden" }, at);
+
+/* ===== INTRO (0 -> 2.0) ===== */
+gsap.set(".bar", { scaleY: 0 });
+tl.from("#dot", { scale: 0, duration: .35, ease: "back.out(3)" }, .12)
+  .to(".bar", { scaleY: 1, duration: .45, stagger: .06 }, .45)
+  .to("#dot", { scale: 0, duration: .2, ease: "power2.in" }, .5)
+  .to(".bar", { x: i => [-300, -150, 0, 150, 300][i], scaleY: i => [.6, 1.2, .3, 1.1, .7][i], duration: .5, ease: "power4.inOut" }, .95)
+  .from("#introTitleIn", { yPercent: 110, duration: .5 }, 1.02)
+  // glitch : decalages rapides
+  .set("#introTitleIn", { x: 26, textShadow: "-12px 0 #E41E2B, 12px 0 #BFEFFF" }, 1.10)
+  .set("#introTitleIn", { x: -18 }, 1.15)
+  .set("#introTitleIn", { x: 0, textShadow: "none" }, 1.22)
+  .set("#introTitleIn", { x: 14, textShadow: "-8px 0 #E41E2B, 8px 0 #BFEFFF" }, 1.55)
+  .set("#introTitleIn", { x: 0, textShadow: "none" }, 1.60)
+  .from("#introSubIn", { opacity: 0, x: -40, duration: .4 }, 1.3)
+  .to(["#introTitle", "#introSub", ".bar"], { scale: 1.12, filter: "blur(6px)", opacity: 0, duration: .22, ease: "power2.in" }, D - .22);
+hide("#sI", D);
+
+/* ===== DROP : formes (b0 -> b4) ===== */
+show("#s1", D);
+const words = ["Ouvre.", "Glacé.", "Versé.", "Iconique."];
+tl.from("#shapeWrap", { scale: 0, rotation: -90, duration: .45, ease: "back.out(1.6)" }, D)
+  .set("#ph0", { opacity: 1 }, D)
+  .from("#s1WordIn", { yPercent: 110, duration: .35 }, D);
+for (let k = 1; k < 4; k++) {
+  tl.to(S, { m: k, duration: .32, ease: "expo.out" }, b(k))
+    .to("#shapeWrap", { rotation: k * 45, duration: .32, ease: "expo.out" }, b(k))
+    .fromTo("#shapeWrap", { scale: .86 }, { scale: 1, duration: .35, ease: "back.out(2)", immediateRender: false }, b(k))
+    .set(`#ph${k - 1}`, { opacity: 0 }, b(k)).set(`#ph${k}`, { opacity: 1 }, b(k))
+    .set("#s1WordIn", { textContent: words[k] }, b(k))
+    .fromTo("#s1WordIn", { yPercent: 110 }, { yPercent: 0, duration: .3, immediateRender: false }, b(k))
+    .set("#s1Count", { textContent: words[k].replace(".", "") }, b(k))
+    .set("#s1Label", { textContent: `0${k + 1} / 04 — ${words[k].replace(".", "")}` }, b(k));
+}
+tl.to(".conf", { rotation: 360, x: i => [60, -50, -70, 40][i], y: i => [-40, 50, -60, 30][i], duration: 4 * B, ease: "none" }, D)
+  .from(".conf", { scale: 0, duration: .3, stagger: .05, ease: "back.out(3)" }, D + .05)
+  .to("#shapeWrap", { scale: 3.2, duration: .25, ease: "power3.in" }, b(4) - .25);
+hide("#s1", b(4));
+
+/* ===== FRAICHEUR (b4 -> b6) ===== */
+show("#s2", b(4));
+tl.from("#iceCircle", { scale: 0, duration: .45, ease: "back.out(1.4)" }, b(4))
+  .from("#freshIn", { yPercent: 110, duration: .45 }, b(4) + .04)
+  .from("#s2Micro", { opacity: 0, duration: .3 }, b(4))
+  .to("#iceCircle .photo", { scale: 1.15, duration: 2 * B, ease: "none" }, b(4))
+  .from("#band", { xPercent: 100, duration: .35, ease: "expo.out" }, b(5))
+  .from("#degT", { scale: 1.6, opacity: 0, duration: .35 }, b(5) + .04)
+  .to("#freshT", { x: -90, duration: .35, ease: "expo.out" }, b(5));
+hide("#s2", b(6));
+
+/* ===== GOUT (b6 -> b8) ===== */
+show("#s3", b(6));
+gsap.set("#w2", { visibility: "hidden" }); gsap.set("#s3line", { scaleY: 0 });
+tl.fromTo("#w1In", { rotation: -28, scale: 1.4, opacity: 0 }, { rotation: 0, scale: 1, opacity: 1, duration: .4, ease: "back.out(1.8)" }, b(6))
+  .to("#s3line", { scaleY: 1, duration: .45, ease: "expo.out" }, b(6))
+  .set("#w1", { visibility: "hidden" }, b(7)).set("#w2", { visibility: "visible" }, b(7))
+  .fromTo("#w2In", { rotation: 24, scale: 1.5 }, { rotation: 0, scale: 1, duration: .4, ease: "back.out(1.8)" }, b(7))
+  .from("#w2dot", { scale: 0, duration: .3, ease: "back.out(3)" }, b(7) + .1)
+  .to("#s3line", { x: 480, backgroundColor: "#0D0D0D", duration: .35, ease: "expo.out" }, b(7));
+hide("#s3", b(8));
+
+/* ===== COLONNES (b8 -> b10) ===== */
+show("#s4", b(8));
+tl.from(".col", { yPercent: i => (i % 2 ? 100 : -100), duration: .5, stagger: .06, ease: "expo.out" }, b(8))
+  .to(".col .photo", { y: i => (i % 2 ? -160 : 160), duration: 2 * B, ease: "none" }, b(8))
+  .from(".colVal", { opacity: 0, y: 40, duration: .3, stagger: .05 }, b(8) + .25)
+  .from(".colLab", { opacity: 0, duration: .3, stagger: .05 }, b(8) + .3)
+  .fromTo(".colDot", { top: 1700 }, { top: i => [520, 900, 640, 1100][i], duration: .45, stagger: .04, ease: "back.out(1.6)", immediateRender: false }, b(9))
+  .from("#s4Head", { opacity: 0, duration: .3 }, b(8));
+hide("#s4", b(10));
+
+/* ===== BULLES + BOUTEILLE (b10 -> b16) ===== */
+show("#s5", b(10));
+tl.fromTo("#bub", { scale: 1.0 }, { scale: 1.3, duration: 6 * B, ease: "none", immediateRender: false }, b(10))
+  .from("#s5Top", { opacity: 0, duration: .3 }, b(10))
+  .from("#s5BigIn", { yPercent: 110, duration: .45 }, b(10) + .05)
+  .from("#s5Big2In", { yPercent: 110, duration: .45 }, b(11))
+  .from("#glow", { scale: 0, opacity: 0, duration: .6, ease: "power3.out" }, b(12))
+  .from("#bottle", { y: 1300, rotation: -18, duration: .6, ease: "expo.out" }, b(12))
+  .from("#rings", { scale: 0, opacity: 0, duration: .6 }, b(12) + .1)
+  .to("#r1", { attr: { "stroke-dashoffset": -440 }, duration: 4 * B, ease: "none" }, b(12))
+  .to("#r2", { attr: { "stroke-dashoffset": 440 }, duration: 4 * B, ease: "none" }, b(12))
+  .to("#r3", { attr: { "stroke-dashoffset": -440 }, duration: 4 * B, ease: "none" }, b(12))
+  .to("#ringG", { rotation: 40, svgOrigin: "0 0", duration: 4 * B, ease: "none" }, b(12))
+  .to("#bottle", { scale: 1.12, duration: .12, yoyo: true, repeat: 1, ease: "power2.out" }, b(14))
+  .to("#glow", { scale: 1.25, duration: .12, yoyo: true, repeat: 1, ease: "power2.out" }, b(14))
+  .to("#bottle", { rotation: 8, duration: 2 * B, ease: "sine.inOut" }, b(14))
+  .to(["#bottle", "#rings", "#glow"], { scale: 2.6, opacity: 0, duration: .3, ease: "power3.in" }, b(16) - .3);
+hide("#s5", b(16));
+
+/* ===== BANDES (b16 -> b20) ===== */
+show("#s6", b(16));
+[["#b1", -1], ["#b2", 1], ["#b3", -1]].forEach(([id, dir], i) => {
+  tl.from(id, { xPercent: dir * 100, duration: .4, ease: "expo.out" }, b(16 + i))
+    .from(`${id} .tx`, { yPercent: 120, opacity: 0, duration: .35 }, b(16 + i) + .08)
+    .fromTo(`${id} .photo`, { scale: 1.25 }, { scale: 1, duration: 3 * B, ease: "power2.out", immediateRender: false }, b(16 + i));
+});
+tl.to("#b1", { x: 60, duration: .08, yoyo: true, repeat: 3, ease: "none" }, b(19))
+  .to("#b3", { x: -60, duration: .08, yoyo: true, repeat: 3, ease: "none" }, b(19))
+  .to(".bnd", { scaleY: 0, duration: .25, stagger: .05, ease: "power3.in" }, b(20) - .3);
+hide("#s6", b(20));
+
+/* ===== FIN (b20 -> 15 s) ===== */
+show("#s7", b(20));
+gsap.set("#endLine", { scaleY: 0 });
+tl.from(".blk", { scaleX: 0, duration: .3, stagger: .06, ease: "expo.out" }, b(20))
+  .to(".blk", { y: i => [-200, 0, 200][i], opacity: 0, duration: .3, ease: "power3.in" }, b(21) - .15)
+  .from("#endTIn", { yPercent: 110, duration: .5 }, b(21))
+  .to("#endLine", { scaleY: 1, duration: .6, ease: "expo.out" }, b(21))
+  .from("#endBottle", { x: -300, opacity: 0, duration: .55 }, b(21) + .1)
+  .from("#endSubIn", { opacity: 0, letterSpacing: "1em", duration: .6 }, b(22))
+  .from("#endStar", { scale: 0, rotation: -180, duration: .5, ease: "back.out(3)" }, b(22))
+  .from("#disc", { opacity: 0, duration: .4 }, b(23))
+  .to("#endT", { scale: 1.04, duration: 15 - b(21), ease: "none" }, b(21))
+  .to("#fadeout", { opacity: 1, duration: .35, ease: "power1.in" }, 14.65);
+
+window.DURATION = 15;
+window.FPS = FPS;
+window.seekTo = t => { tl.seek(t, false); render(); };
+render();
+if (!/capture/.test(location.hash)) document.fonts.ready.then(() => tl.play());
+</script>
+</body>
+</html>
