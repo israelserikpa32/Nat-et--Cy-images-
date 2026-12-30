@@ -1,7 +1,8 @@
 # Écouteurs ANC : sources
 
 - Images et voix : 7 prises tournées par le client (non versées dans le dépôt). Elles étaient en miroir, `conforme.py` les remet à l'endroit.
-- Boîtier, nœud de câbles, tuiles des logos, croix, coche, pile, anneau : rendus 3D Blender 5.3 (Cycles), `3d/objets.py`. Boîtier modélisé d'après le produit filmé.
+- Boîtier ANC et nœud de câbles : rendus 3D Blender 5.3 (Cycles), `3d/objets.py`. Boîtier modélisé d'après le produit filmé ; les icônes affichées sur son écran sont une illustration.
+- Emojis : Google Noto Emoji (npm `@iconify-json/noto`, licence Apache 2.0).
 - Photos Pexels (licence gratuite, usage commercial autorisé) : 14272792 (écouteurs filaires), 29509468 (calendrier), 6373126 (téléphone ; l'écran a été remplacé).
 - Logos officiels : WhatsApp, YouTube, TikTok, Spotify, Instagram, Facebook, Bluetooth (paquets npm `@iconify-json/logos` et `@iconify-json/skill-icons`). Marques déposées de leurs propriétaires, montrées pour désigner les applications utilisables.
 - Voix : nettoyée avec DeepFilterNet 0.5.6 (`deep-filter --pf`), puis égalisation et compression dans `conforme.py`.

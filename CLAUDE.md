@@ -10,7 +10,7 @@
 - **Voix off dynamique et captivante**, les mots à l'écran apparaissent quand ils sont prononcés.
 - Commencer par un scénario en images, animer après validation.
 - **Un seul fichier vidéo par livraison**, valable partout (TikTok, Facebook, WhatsApp). Pas de version WhatsApp séparée.
-- **Éléments visuels réalistes** : vraies photos détourées, logos officiels des marques, rendus 3D Blender (Cycles). Jamais d'objets ni d'icônes dessinés en HTML/SVG/canvas.
+- **Éléments visuels réalistes, dans le style des vidéos de référence** : vraies photos détourées, logos officiels à plat, emojis, cartes photo, orbites lumineuses, mots clés soulignés. La 3D (Blender) est réservée au produit et à un ou deux objets clés, jamais partout. Pas d'objets dessinés en HTML/SVG.
 - **Voix au premier plan, qualité micro-cravate** : bruit et écho supprimés (DeepFilterNet), voix nettement au-dessus de la musique (environ 13 dB).
 
 ## Référence validée

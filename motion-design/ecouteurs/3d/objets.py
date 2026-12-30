@@ -1,10 +1,10 @@
 """Objets photorealistes (Blender Cycles). usage : python objets.py <objet> <sortie> <dossier_textures> <debut> <fin> [taille] [echantillons]
-objets : boitier (0-29 ouverture, 30-89 balancement ouvert) noeud(0-35) tuile:<logo> croix coche batterie anneau(0-19)"""
+objets : boitier (0-29 ouverture, 30-45 balancement ouvert, demi-cycle) noeud(0-35) tuile:<logo> croix coche batterie anneau(0-19)"""
 import bpy,sys,math,random
 from mathutils import Vector
 OB,OUT,TEX,F0,F1=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4]),int(sys.argv[5]);SZ=int(sys.argv[6])if len(sys.argv)>6 else 720;SP=int(sys.argv[7])if len(sys.argv)>7 else 40
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene
-S.render.engine='CYCLES';S.cycles.samples=SP;S.cycles.use_denoising=True;S.cycles.max_bounces=6;S.render.film_transparent=True;S.render.resolution_x=S.render.resolution_y=SZ;S.render.image_settings.file_format='PNG';S.render.image_settings.color_mode='RGBA';S.render.use_persistent_data=True
+S.render.engine='CYCLES';S.cycles.samples=SP;S.cycles.use_denoising=True;S.cycles.max_bounces=4;S.render.film_transparent=True;S.render.resolution_x=S.render.resolution_y=SZ;S.render.image_settings.file_format='PNG';S.render.image_settings.color_mode='RGBA';S.render.use_persistent_data=True
 S.view_settings.view_transform='AgX' if OB=='boitier' else 'Standard'
 if OB=='boitier':S.view_settings.view_transform='Standard'
 w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.55,.6,.7,1);w.node_tree.nodes['Background'].inputs[1].default_value=.24
@@ -81,7 +81,7 @@ if OB=='boitier':
     cam((0,-21,5.2),(0,0,.85),95)
     def an(f):
         p=min(1,f/22);p=1-(1-p)**3;ov=1+.09*math.sin(min(1,max(0,(f-14)/15))*math.pi)*(1 if f<30 else 0);piv.rotation_euler=(-math.radians(98)*p*ov,0,0)
-        a=math.radians(-26+26*(1-(1-min(1,f/29))**3)) if f<30 else math.radians(17*math.sin((f-30)/60*2*math.pi));tout.rotation_euler=(0,0,a)
+        a=math.radians(-26+26*(1-(1-min(1,f/29))**3)) if f<30 else math.radians(17*math.sin((-15+2*(f-30))/60*2*math.pi));tout.rotation_euler=(0,0,a)
 elif OB=='noeud':
     random.seed(11);cab=mat('cable',(.85,.85,.87),.38,coat=.2,sub=.05);pts=[]
     N=150
