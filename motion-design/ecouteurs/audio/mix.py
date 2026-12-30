@@ -23,10 +23,10 @@ S(772,10.58,.45);S(772,20.02,.4);S(772,26.95,.45);S(2356,28.2,.5)
 vo*=.17/np.sqrt((vo[np.abs(vo)>.01]**2).mean())
 k=np.minimum(1,np.sqrt(np.convolve(vo**2,np.ones(3000)/3000,'same'))/.05);A=np.exp(-32/(SR*.13));du=np.zeros(L);y=0.
 for i in range(0,L,32):x=k[i];y=x if x>y else y*A+x*(1-A);du[i:i+32]=y
-du=np.convolve(du,np.ones(1500)/1500,'same');ac=du>.8;B=.42
-mus*=(1-B*du)[:,None];mus*=.17*1.15/10**(10.5/20)/mus[ac&(tt>8.1)].mean(1).std();fx*=(1-.35*du)[:,None]
+du=np.convolve(du,np.ones(1500)/1500,'same');ac=du>.8;B=.55
+mus*=(1-B*du)[:,None];mus*=.17*1.15/10**(13.5/20)/mus[ac&(tt>8.1)].mean(1).std();fx*=(1-.5*du)[:,None]
 f=lambda a,m:20*np.log10(a[m].std()+1e-9)
-for a,b in((0,8),(8.1,27.3)):m=ac&(tt>a)&(tt<b);print('voix/musique %.1f dB, voix/bruitages %.1f dB'%(f(vo*1.15,m)-f(mus.mean(1),m),f(vo*1.15,m)-f(fx.mean(1)*.5,m)))
-o=(mus+fx*.5+vo[:,None]*1.15)*np.interp(tt,[0,.002,29.9,30.55],[0,1,1,0])[:,None];o=np.tanh(o*1.1)
+for a,b in((0,8),(8.1,27.3)):m=ac&(tt>a)&(tt<b);print('voix/musique %.1f dB, voix/bruitages %.1f dB'%(f(vo*1.45,m)-f(mus.mean(1),m),f(vo*1.45,m)-f(fx.mean(1)*.5,m)))
+o=(mus+fx*.5+vo[:,None]*1.45)*np.interp(tt,[0,.002,29.9,30.55],[0,1,1,0])[:,None];o=np.tanh(o*1.1)
 w=wave.open('/tmp/mix-brut.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((o*.95*32767).astype(np.int16).tobytes());w.close()
 sp.run(['ffmpeg','-v','error','-y','-i','/tmp/mix-brut.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=7','-ar',str(SR),sys.argv[2]],check=True)
