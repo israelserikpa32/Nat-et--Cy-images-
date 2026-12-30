@@ -9,6 +9,7 @@
 - **Musique et bruitages pris sur Mixkit ou Pixabay, jamais générés par code.** Noter le titre, l'auteur et la licence dans `sources.md`.
 - **Voix off dynamique et captivante**, les mots à l'écran apparaissent quand ils sont prononcés.
 - Commencer par un scénario en images, animer après validation.
+- **Un seul fichier vidéo par livraison**, valable partout (TikTok, Facebook, WhatsApp). Pas de version WhatsApp séparée.
 
 ## Référence validée
 
