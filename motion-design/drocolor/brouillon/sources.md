@@ -17,3 +17,6 @@
     python3 preparer.py
     PYTHON=<python avec le paquet bpy> sh rendre.sh 1 2 3 4 5 6 7 8 9 10
     sh assembler.sh
+
+## Voix off
+ElevenLabs, voix « Liam », modèle eleven_v3 (voix/voix-off.py, prise 2). Formule gratuite présumée, comme pour Neuce : passer à une formule payante avant toute diffusion commerciale.

@@ -1,4 +1,4 @@
-"""Bande son du brouillon (sans voix off) : musique et bruitages Mixkit uniquement.
+"""Bande son : voix off ElevenLabs, musique et bruitages Mixkit.
 usage : python3 mix.py son/bande.wav"""
 import subprocess, sys, wave, pathlib, numpy as np
 H = pathlib.Path(__file__).resolve().parent / 'son'
@@ -63,7 +63,26 @@ t = np.arange(L) / SR
 pli = np.ones(L)
 for a in (.03, .98, 5.42, 20.36, 28.5):
     pli *= 1 - .45 * np.where(t >= a, np.exp(-(t - a) / .25), 0)
-o = (mus * pli[:, None] + fx * .42) * np.interp(t, [0, .002, 29.2, 30], [0, 1, 1, 0])[:, None]
+# voix off (prise 2 ElevenLabs) : une phrase par plan
+COUPES = [0, 1.37, 2.48, 4.78, 6.81, 8.83, 11.40, 14.40, 17.90, 18.80, 22.2]
+DEBUTS = [.05, 2.56, 5.08, 7.56, 10.06, 12.54, 15.10, 18.15, 22.75, 25.15]
+FINS   = [2.5, 5.0, 7.5, 10.0, 12.5, 15.0, 18.0, 22.5, 25.0, 29.6]
+def phrase(a, b, tempo=1.0):
+    f = ('silenceremove=start_periods=1:start_threshold=-38dB,areverse,'
+         'silenceremove=start_periods=1:start_threshold=-38dB,areverse,'
+         f'atempo={tempo:.3f},highpass=f=80,acompressor=threshold=-18dB:ratio=3:attack=5:release=80:makeup=2')
+    return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(a), '-to', str(b), '-i', str(H.parent / 'voix' / 'prise2.mp3'),
+        '-af', f, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
+vo = np.zeros((L, 2))
+for n, (a, b, d, fin) in enumerate(zip(COUPES, COUPES[1:], DEBUTS, FINS)):
+    v = phrase(a, b); tempo = max(1.0, len(v) / SR / (fin - d - .05))
+    if tempo > 1: v = phrase(a, b, tempo)
+    v /= np.sqrt((v ** 2).mean()) + 1e-9
+    q = int(d * SR); v = v[:L - q]; vo[q:q + len(v)] += v * .17
+    print(f'phrase {n + 1} : {d:.2f} -> {d + len(v) / SR:.2f} s, tempo {tempo:.2f}')
+present = np.convolve((np.abs(vo).mean(1) > .02).astype(float), np.ones(int(.25 * SR)) / int(.25 * SR), 'same').clip(0, 1)
+o = (mus * pli[:, None] * (1 - .55 * present)[:, None] + fx * .42 * (1 - .35 * present)[:, None] + vo)
+o *= np.interp(t, [0, .002, 29.6, 30], [0, 1, 1, 0])[:, None]
 o = np.tanh(o * 1.15)
 brut = str(H / 'brut.wav')
 w = wave.open(brut, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
