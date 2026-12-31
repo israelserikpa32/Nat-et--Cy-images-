@@ -6,7 +6,8 @@ import sys,glob,json,subprocess as sp,os,numpy as np,wave
 for d in 'fa':os.makedirs(f'{sys.argv[2]}/{d}',exist_ok=True)
 R,W=sys.argv[1:3];VX=sys.argv[3];V=1.08;FPS=30;SR=44100
 # prise, debut, fin (secondes dans le rush)
-SEG=[('192589',.28,3.76),('192591',0,2.56),('192587',.64,3.30),('192592',.66,3.84),('192594',.64,5.68),('192594',5.92,7.50),('192598',.80,4.26),('192596',.98,4.66),('192596',4.88,7.44),('192596',16.58,17.92)]
+# la prise 192587 (« j'en avais marre ») ouvre la video ; 0,3 s d'image avant la voix pour le choc d'entree
+SEG=[('192587',.35,3.30),('192589',.28,3.64),('192591',0,2.48),('192592',.66,3.72),('192594',.66,2.62),('192594',2.74,5.68),('192594',5.96,7.40),('192598',.83,4.22),('192596',1.03,4.70),('192596',4.93,6.07),('192596',6.38,7.44),('192596',16.64,17.88)]
 n=0;au=[];tl=[]
 for c,a,b in SEG:
     f=glob.glob(f'{R}/*{c}.mp4')[0];k=round((b-a)/V*FPS)

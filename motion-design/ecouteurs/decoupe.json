@@ -1,72 +1,86 @@
 [
  {
+  "prise": "192587",
+  "entree": 0.35,
+  "sortie": 3.3,
+  "debut": 0.0,
+  "duree": 2.733
+ },
+ {
   "prise": "192589",
   "entree": 0.28,
-  "sortie": 3.76,
-  "debut": 0.0,
-  "duree": 3.233
+  "sortie": 3.64,
+  "debut": 2.733,
+  "duree": 3.1
  },
  {
   "prise": "192591",
   "entree": 0,
-  "sortie": 2.56,
-  "debut": 3.233,
-  "duree": 2.367
- },
- {
-  "prise": "192587",
-  "entree": 0.64,
-  "sortie": 3.3,
-  "debut": 5.6,
-  "duree": 2.467
+  "sortie": 2.48,
+  "debut": 5.833,
+  "duree": 2.3
  },
  {
   "prise": "192592",
   "entree": 0.66,
-  "sortie": 3.84,
-  "debut": 8.067,
-  "duree": 2.933
+  "sortie": 3.72,
+  "debut": 8.133,
+  "duree": 2.833
  },
  {
   "prise": "192594",
-  "entree": 0.64,
+  "entree": 0.66,
+  "sortie": 2.62,
+  "debut": 10.967,
+  "duree": 1.8
+ },
+ {
+  "prise": "192594",
+  "entree": 2.74,
   "sortie": 5.68,
-  "debut": 11.0,
-  "duree": 4.667
+  "debut": 12.767,
+  "duree": 2.733
  },
  {
   "prise": "192594",
-  "entree": 5.92,
-  "sortie": 7.5,
-  "debut": 15.667,
-  "duree": 1.467
+  "entree": 5.96,
+  "sortie": 7.4,
+  "debut": 15.5,
+  "duree": 1.333
  },
  {
   "prise": "192598",
-  "entree": 0.8,
-  "sortie": 4.26,
-  "debut": 17.133,
-  "duree": 3.2
+  "entree": 0.83,
+  "sortie": 4.22,
+  "debut": 16.833,
+  "duree": 3.133
  },
  {
   "prise": "192596",
-  "entree": 0.98,
-  "sortie": 4.66,
-  "debut": 20.333,
+  "entree": 1.03,
+  "sortie": 4.7,
+  "debut": 19.967,
   "duree": 3.4
  },
  {
   "prise": "192596",
-  "entree": 4.88,
-  "sortie": 7.44,
-  "debut": 23.733,
-  "duree": 2.367
+  "entree": 4.93,
+  "sortie": 6.07,
+  "debut": 23.367,
+  "duree": 1.067
  },
  {
   "prise": "192596",
-  "entree": 16.58,
-  "sortie": 17.92,
-  "debut": 26.1,
-  "duree": 1.233
+  "entree": 6.38,
+  "sortie": 7.44,
+  "debut": 24.433,
+  "duree": 0.967
+ },
+ {
+  "prise": "192596",
+  "entree": 16.64,
+  "sortie": 17.88,
+  "debut": 25.4,
+  "duree": 1.133
  }
 ]

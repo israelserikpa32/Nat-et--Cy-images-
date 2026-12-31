@@ -20,8 +20,9 @@ Objets 3D : `python 3d/objets.py <objet> <sortie> <textures> <début> <fin> <tai
 
 Numéro WhatsApp de la carte de fin : constante `NUMERO` en haut de `scenes/video.js`.
 
-## Version 3 (scénario en attente de validation)
-- Icônes : découpées dans les photos du boîtier réel fournies par Christ (`3d/icones.py`), dans `objets/apps/`.
+## Version 3
+- Icônes : découpées dans les photos du boîtier réel fournies par Christ (`3d/icones.py`), dans `objets/apps/`. Elles composent aussi l'écran du boîtier 3D. Seuls logos ajoutés : WhatsApp (bouton) et Bluetooth (connexion).
 - Style : vidéo de référence Pinterest fournie par Christ (mise en forme seulement, aucun élément repris).
-- Police des planches : Poppins (npm `@fontsource/poppins`, licence OFL).
-- Planches : `scenario-v3-entree.jpg`, `scenario-v3-1.jpg`, `scenario-v3-2.jpg` (`scenes/scenario-v3.js`).
+- Police : Poppins (npm `@fontsource/poppins`, licence OFL, `fonts/Poppins-LICENSE.txt`).
+- Scénario validé : `scenario-v3-entree.jpg`, `scenario-v3-1.jpg`, `scenario-v3-2.jpg` (`scenes/scenario-v3.js`).
+- Montage : `scenes/v3.html` + `scenes/v3.js`, rendu avec `--to 29.8`. `conforme.py`, `decoupe.json` et `audio/mix.py` correspondent à cette version (v2 : voir l'historique git).
