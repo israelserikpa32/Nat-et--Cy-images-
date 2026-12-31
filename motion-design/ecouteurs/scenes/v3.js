@@ -163,7 +163,7 @@ window.renderAt=async t=>{
     if(t>8.95&&t<9.98){const o=oB(P(t,8.95,.3))*(1-iC(P(t,9.86,.1)));verre(540,1425,860,440,o);cy=1240;
       app('anc','ANC',150,950,oB(P(t,9.5,.25))*(t>9.88?0:1),-.09);app('ecouteurs','Écouteurs',930,950,oB(P(t,9.14,.25))*(t>9.88?0:1),.09);
       at(540,1575,o*(1-.08*clicP(t,9.66)),0,()=>{g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=20;g.shadowOffsetY=8;g.fillStyle=t>9.66?CY:'#fff';rr(-190,-46,380,92,18);g.fill();g.shadowColor='transparent';txt('Bluetooth',0,17,52,600,NR)});
-      onde(640,1590,P(t,9.66,.3));if(t>9.2)curseur(li(1150,640,oC(P(t,9.2,.4))),li(1950,1585,oC(P(t,9.2,.4))),clicP(t,9.66))}
+      onde(640,1590,P(t,9.66,.3));if(t>9.2&&t<9.9)curseur(li(1150,640,oC(P(t,9.2,.4))),li(1950,1585,oC(P(t,9.2,.4))),clicP(t,9.66))}
     vole(t,EC,10.2,.7,[-250,400],[1350,1700],800,.2,2.5);vole(t,'noeud0',10.5,.55,[1200,1500],[1500,-300],700,0,2)
   }else if(t<12.767){ // ---- connexion
     plein();der(()=>{if(t<11.76)return;const L=oC(P(t,12.0,.3)),e=1;g.save();g.lineCap='round';for(const[w,co]of[[20,'rgba(0,213,210,.45)'],[7,'#D8FFFD']]){g.lineWidth=w;g.strokeStyle=co;g.shadowColor='#00D5D2';g.shadowBlur=38;g.beginPath();g.moveTo(150,430);g.quadraticCurveTo(li(150,540,L),li(430,150,L),li(150,930,L),li(430,430,L));g.stroke()}g.restore()});vig();
