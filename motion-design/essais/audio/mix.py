@@ -40,6 +40,7 @@ k=np.minimum(1,np.sqrt(np.convolve(vo**2,np.ones(3000)/3000,'same'))/.05);R=np.e
 for i in range(0,L,32):x=k[i];y=x if x>y else y*R+x*(1-R);du[i:i+32]=y
 du=np.convolve(du,np.ones(1500)/1500,'same');ac=du>.8;ref=ac&(tt>24.6)&(tt<33.5)
 mu*=(1-.5*du)[:,None];mu*=.17*1.45/10**(13.5/20)/mu[ref].mean(1).std();am*=1.8*(1-.25*du)[:,None];fx*=(1-.4*du)[:,None]*.55
+mu*=.5;am*=.5;fx*=.7                                    # fond baissé à la demande de Christ : -6 dB, bruitages -3 dB
 f=lambda a,m:20*np.log10(a[m].std()+1e-9)
 for nm,a,b in(('intro',0,4.6),('foret',5,12),('desert',12.7,17.6),('plage',18.2,22.2),('personnage',24.6,33.5)):m=ac&(tt>a)&(tt<b);r=~(du>.3)&(tt>a)&(tt<b);V=f(vo*1.45,m);print(nm,'voix - musique %.1f | voix - ambiance %.1f | voix - bruitages %.1f dB'%(V-f(mu.mean(1),m),V-f(am.mean(1),m),V-f(fx.mean(1),m)))
 o=(mu+am+fx+cx+vo[:,None]*1.45)*env([(0,1),(D-.35,1),(D-.02,0)]);o=np.tanh(o*1.1)*.95
