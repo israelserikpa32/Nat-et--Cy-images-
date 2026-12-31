@@ -44,7 +44,12 @@ du=np.convolve(du,np.ones(1500)/1500,'same');ac=du>.8;ref=ac&(tt>24.6)&(tt<33.5)
 mu*=(1-.62*du)[:,None];mu*=.17*1.45/10**(13.5/20)/mu[ref].mean(1).std();am*=1.8*(1-.4*du)[:,None];fx*=(1-.4*du)[:,None]*.55
 mu*=.5;am*=.5;fx*=.7                                    # fond baissé à la demande de Christ : -6 dB, bruitages -3 dB
 f=lambda a,m:20*np.log10(a[m].std()+1e-9)
-for nm,a,b in(('intro',0,4.6),('foret',5,12),('desert',12.7,17.6),('plage',18.2,22.2),('personnage',24.6,33.5)):m=ac&(tt>a)&(tt<b);r=~(du>.3)&(tt>a)&(tt<b);V=f(vo*1.45,m);print(nm,'voix - musique %.1f | voix - ambiance %.1f | voix - bruitages %.1f dB'%(V-f(mu.mean(1),m),V-f(am.mean(1),m),V-f(fx.mean(1),m)))
-o=(mu+am+fx+cx+vo[:,None]*1.45)*env([(0,1),(D-.35,1),(D-.02,0)]);o=np.tanh(o*1.1)*.95
+for nm,a,b in(('intro',0,4.6),('foret',5,12),('desert',12.7,17.6),('plage',18.2,22.2),('personnage',24.6,33.5)):m=ac&(tt>a)&(tt<b);r=~(du>.3)&(tt>a)&(tt<b);V=f(vo*1.9,m);print(nm,'voix - musique %.1f | voix - ambiance %.1f | voix - bruitages %.1f dB'%(V-f(mu.mean(1),m),V-f(am.mean(1),m),V-f(fx.mean(1),m)))
+o=(mu+am+fx+cx+vo[:,None]*1.9)*env([(0,1),(D-.35,1),(D-.02,0)]);o*=.9/np.abs(o).max()
 w=wave.open(N+'/brut-mix.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((o*32767).astype(np.int16).tobytes());w.close()
-sp.run(['ffmpeg','-v','error','-y','-i',N+'/brut-mix.wav','-af','loudnorm=I=-10.5:TP=-1.5:LRA=9,alimiter=limit=0.84:level=0','-ar',str(SR),OUT],check=True)
+# gain fixe vers -9 LUFS, crêtes tenues par un limiteur (la voix garde le même niveau du début à la fin)
+import re
+lu=lambda f:float(re.findall(r'I:\s+(-?[\d.]+) LUFS',sp.run(['ffmpeg','-i',f,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr)[-1])
+g=-9-lu(N+'/brut-mix.wav')
+for _ in range(3):
+    sp.run(['ffmpeg','-v','error','-y','-i',N+'/brut-mix.wav','-af',f'volume={g:.2f}dB,aresample=176400,alimiter=limit=0.82:attack=4:release=80:level=0,aresample={SR}',OUT],check=True);g+=-9-lu(OUT)
