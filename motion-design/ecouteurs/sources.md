@@ -24,4 +24,4 @@ Numéro WhatsApp de la carte de fin : constante `NUMERO` en haut de `scenes/vide
 - Icônes : découpées dans les photos du boîtier réel fournies par Christ (`3d/icones.py`), dans `objets/apps/`.
 - Style : vidéo de référence Pinterest fournie par Christ (mise en forme seulement, aucun élément repris).
 - Police des planches : Poppins (npm `@fontsource/poppins`, licence OFL).
-- Planches : `scenario-v3-1.jpg`, `scenario-v3-2.jpg` (`scenes/scenario-v3.js`).
+- Planches : `scenario-v3-entree.jpg`, `scenario-v3-1.jpg`, `scenario-v3-2.jpg` (`scenes/scenario-v3.js`).
