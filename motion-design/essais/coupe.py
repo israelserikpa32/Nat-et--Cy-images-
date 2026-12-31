@@ -1,4 +1,4 @@
-"""Coupe les blancs, monte la voix et relie chaque image de sortie à l'instant du rush. usage : python3 coupe.py <travail> <voix_nettoyee.wav>
+"""Coupe les blancs, monte la voix et relie chaque image de sortie à l'instant du rush. usage : python3 coupe.py <travail> <voix.wav (audio/voix.py)>
 Sort : voix.wav, carte.json {tau:[instant du rush par image], seg:[...], mots:[[mot, t]]}"""
 import sys,json,subprocess as sp,numpy as np,wave
 N,VX=sys.argv[1:3];FPS=30;SR=44100;V=1.06
@@ -11,7 +11,7 @@ raw=np.frombuffer(sp.run(['ffmpeg','-v','error','-i',N+'/brut.wav','-ac','1','-a
 for a,b,v in SEG:
     k=round((b-a)/v*FPS);n0=len(tau);tau+=[a+j/FPS*v for j in range(k)]
     mu=''.join(f",volume=0:enable='between(t,{x-a:.3f},{y-a:.3f})'" for x,y in MUTE if a<=x<b)
-    ch=f"atrim={a}:{b},asetpts=PTS-STARTPTS{mu},atempo={v},highpass=f=75,equalizer=f=150:t=q:w=1:g=3,equalizer=f=380:t=q:w=1.1:g=-4,equalizer=f=3200:t=q:w=1.1:g=3.5,treble=g=3:f=8500,deesser=i=0.35,acompressor=threshold=-28dB:ratio=3:attack=6:release=120:makeup=4,acompressor=threshold=-14dB:ratio=5:attack=1.5:release=60:makeup=2"
+    ch=f"atrim={a}:{b},asetpts=PTS-STARTPTS{mu},atempo={v},highpass=f=75,agate=threshold=0.012:ratio=2:range=0.25:attack=3:release=140,deesser=i=0.3,acompressor=threshold=-26dB:ratio=3:attack=8:release=130:makeup=3,acompressor=threshold=-15dB:ratio=5:attack=2:release=70:makeup=2"
     x=np.frombuffer(sp.run(['ffmpeg','-v','error','-i',VX,'-af',ch,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy();L=k*SR//FPS;x=np.pad(x,(0,max(0,L-len(x))))[:L]
     if v>1.2:x*=0
     if a==64.86:x[int((65.70-a)*SR):]=0                      # le claquement vient de la prise brute, dans le mixage

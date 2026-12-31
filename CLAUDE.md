@@ -11,7 +11,7 @@
 - Commencer par un scénario en images, animer après validation.
 - **Un seul fichier vidéo par livraison**, valable partout (TikTok, Facebook, WhatsApp). Pas de version WhatsApp séparée.
 - **Éléments visuels réalistes, dans le style des vidéos de référence** : vraies photos détourées, logos officiels à plat, emojis, cartes photo, orbites lumineuses, mots clés soulignés. La 3D (Blender) est réservée au produit et à un ou deux objets clés, jamais partout. Pas d'objets dessinés en HTML/SVG.
-- **Voix au premier plan, qualité micro-cravate** : bruit et écho supprimés (DeepFilterNet), voix nettement au-dessus du fond : environ 18 dB au-dessus de la musique et 20 dB au-dessus des ambiances (demande du client : fond discret).
+- **Voix au premier plan, qualité micro-cravate** : bruit et écho supprimés (DeepFilterNet), voix nettement au-dessus du fond : environ 18 dB au-dessus de la musique et 20 dB au-dessus des ambiances (demande du client : fond discret). Timbre : `motion-design/essais/audio/voix.py` (corps et proximité, sans pousser les aigus).
 
 ## Référence validée
 

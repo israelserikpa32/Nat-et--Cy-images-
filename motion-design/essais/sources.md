@@ -3,7 +3,7 @@
 - Image et voix : une prise tournée par le client (non versée dans le dépôt), remise à l'endroit.
 - Décors : vidéos Mixkit n° 8619 (forêt et rivière), 4149 (dunes), 1564 (plage).
 - Personnage : sigle Digital Passion redessiné en 3D, `3d/perso.py` (Blender Cycles), jeu dans `anim.py`.
-- Détourage : Robust Video Matting. Voix : DeepFilterNet, puis `coupe.py`.
+- Détourage : Robust Video Matting. Voix : DeepFilterNet, timbre micro-cravate `audio/voix.py`, puis `coupe.py`.
 - Musique : « Funkee Monkeee », Mixkit n° 1140. Ambiances et bruitages Mixkit : numéro dans le nom de chaque fichier de `audio/mixkit/`.
 - Claquement de doigts : son réel de la prise.
 - Police : Poppins (OFL).
