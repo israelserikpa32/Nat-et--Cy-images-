@@ -4,7 +4,7 @@ import bpy,sys,math,json,os
 from mathutils import Vector
 PJ,OUT,RE,MO=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);SZ=int(sys.argv[5])if len(sys.argv)>5 else 760;SP=int(sys.argv[6])if len(sys.argv)>6 else 16
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;R=S.render
-R.engine='CYCLES';S.cycles.samples=SP;S.cycles.use_denoising=True;S.cycles.max_bounces=4;R.use_persistent_data=True;R.threads_mode='FIXED';R.threads=2;R.film_transparent=True;R.resolution_x=R.resolution_y=SZ;R.image_settings.file_format='PNG';R.image_settings.color_mode='RGBA';S.view_settings.view_transform='Standard'
+R.engine='CYCLES';S.cycles.samples=SP;S.cycles.use_denoising=True;S.cycles.max_bounces=4;R.threads_mode='FIXED';R.threads=2;R.film_transparent=True;R.resolution_x=R.resolution_y=SZ;R.image_settings.file_format='PNG';R.image_settings.color_mode='RGBA';S.view_settings.view_transform='Standard'
 w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;b=w.node_tree.nodes['Background'];b.inputs[0].default_value=(.85,.75,.75,1);b.inputs[1].default_value=.45
 def mat(n,c,r=.3,coat=.5,sub=0):
     M=bpy.data.materials.new(n);M.use_nodes=True;b=M.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(*c,1);b.inputs['Roughness'].default_value=r;b.inputs['Coat Weight'].default_value=coat;b.inputs['Subsurface Weight'].default_value=sub;b.inputs['Subsurface Radius'].default_value=(.1,.1,.1);return M
