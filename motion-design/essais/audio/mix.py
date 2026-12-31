@@ -4,7 +4,9 @@ N,OUT=sys.argv[1:3];SR=44100;D=1139/30;L=int(D*SR);tt=np.arange(L)/SR;MK=os.path
 def lire(f,ch=2):return np.frombuffer(sp.run(['ffmpeg','-v','error','-i',f,'-ac',str(ch),'-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,ch).astype(np.float64)
 mk=lambda n:lire(glob.glob(MK+n+'-*.mp3')[0])
 env=lambda p:np.interp(tt,*zip(*p))[:,None]
-v=lire(N+'/voix.wav',1)[:,0];vo=np.zeros(L);n=min(L,len(v));vo[:n]=v[:n];vo*=.17/np.sqrt((vo[np.abs(vo)>.01]**2).mean())
+# voix : clarté (2,5-5 kHz), mots faibles remontés
+sp.run(['ffmpeg','-v','error','-y','-i',N+'/voix.wav','-af','equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=0.9:g=2.5,equalizer=f=5000:t=q:w=1.2:g=1.5,dynaudnorm=f=200:g=7:p=0.8:m=3,acompressor=threshold=-20dB:ratio=3:attack=4:release=90:makeup=2',N+'/voix2.wav'],check=True)
+v=lire(N+'/voix2.wav',1)[:,0];vo=np.zeros(L);n=min(L,len(v));vo[:n]=v[:n];vo*=.17/np.sqrt((vo[np.abs(vo)>.01]**2).mean())
 def grave(x,fc):
     X=np.fft.rfft(x,axis=0);f=np.fft.rfftfreq(len(x),1/SR);return np.fft.irfft(X/np.sqrt(1+(f/fc)**4)[:,None],len(x),axis=0)
 # ---- ambiances : niveau efficace fixé, elles montent quand on les nomme
@@ -39,10 +41,10 @@ S('poof',36.40,.75,1.6,.06);S('baguette',36.55,.4,1.35,.1);S('tape',36.35,.5)
 k=np.minimum(1,np.sqrt(np.convolve(vo**2,np.ones(3000)/3000,'same'))/.05);R=np.exp(-32/(SR*.13));du=np.zeros(L);y=0.
 for i in range(0,L,32):x=k[i];y=x if x>y else y*R+x*(1-R);du[i:i+32]=y
 du=np.convolve(du,np.ones(1500)/1500,'same');ac=du>.8;ref=ac&(tt>24.6)&(tt<33.5)
-mu*=(1-.5*du)[:,None];mu*=.17*1.45/10**(13.5/20)/mu[ref].mean(1).std();am*=1.8*(1-.25*du)[:,None];fx*=(1-.4*du)[:,None]*.55
+mu*=(1-.62*du)[:,None];mu*=.17*1.45/10**(13.5/20)/mu[ref].mean(1).std();am*=1.8*(1-.4*du)[:,None];fx*=(1-.4*du)[:,None]*.55
 mu*=.5;am*=.5;fx*=.7                                    # fond baissé à la demande de Christ : -6 dB, bruitages -3 dB
 f=lambda a,m:20*np.log10(a[m].std()+1e-9)
 for nm,a,b in(('intro',0,4.6),('foret',5,12),('desert',12.7,17.6),('plage',18.2,22.2),('personnage',24.6,33.5)):m=ac&(tt>a)&(tt<b);r=~(du>.3)&(tt>a)&(tt<b);V=f(vo*1.45,m);print(nm,'voix - musique %.1f | voix - ambiance %.1f | voix - bruitages %.1f dB'%(V-f(mu.mean(1),m),V-f(am.mean(1),m),V-f(fx.mean(1),m)))
 o=(mu+am+fx+cx+vo[:,None]*1.45)*env([(0,1),(D-.35,1),(D-.02,0)]);o=np.tanh(o*1.1)*.95
 w=wave.open(N+'/brut-mix.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((o*32767).astype(np.int16).tobytes());w.close()
-sp.run(['ffmpeg','-v','error','-y','-i',N+'/brut-mix.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=9','-ar',str(SR),OUT],check=True)
+sp.run(['ffmpeg','-v','error','-y','-i',N+'/brut-mix.wav','-af','loudnorm=I=-12.5:TP=-1.5:LRA=9','-ar',str(SR),OUT],check=True)
