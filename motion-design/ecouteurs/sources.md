@@ -19,3 +19,9 @@ Objets 3D : `python 3d/objets.py <objet> <sortie> <textures> <début> <fin> <tai
 4. `node ../outils/render.js scenes/video.html --video image.mp4 --to 30.6`, puis assembler avec ffmpeg.
 
 Numéro WhatsApp de la carte de fin : constante `NUMERO` en haut de `scenes/video.js`.
+
+## Version 3 (scénario en attente de validation)
+- Icônes : découpées dans les photos du boîtier réel fournies par Christ (`3d/icones.py`), dans `objets/apps/`.
+- Style : vidéo de référence Pinterest fournie par Christ (mise en forme seulement, aucun élément repris).
+- Police des planches : Poppins (npm `@fontsource/poppins`, licence OFL).
+- Planches : `scenario-v3-1.jpg`, `scenario-v3-2.jpg` (`scenes/scenario-v3.js`).
